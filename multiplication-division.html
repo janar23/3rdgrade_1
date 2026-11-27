@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>⚡ Multiplication & Division Studio — Sanav & Sanha's 3rd Grade Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --bg-subtle: #F2F2F7;
+      --text-primary: #1D1D1F;
+      --text-secondary: #6E6E73;
+      --text-tertiary: #86868B;
+      --accent-blue: #0071E3;
+      --accent-blue-soft: rgba(0, 113, 227, 0.1);
+      --accent-teal: #00C7BE;
+      --accent-teal-soft: rgba(0, 199, 190, 0.12);
+      --accent-indigo: #5856D6;
+      --accent-indigo-soft: rgba(88, 86, 214, 0.1);
+      --accent-green: #34C759;
+      --accent-green-soft: rgba(52, 199, 89, 0.12);
+      --accent-amber: #FF9500;
+      --accent-amber-soft: rgba(255, 149, 0, 0.14);
+      --accent-pink: #FF2D55;
+      --accent-pink-soft: rgba(255, 45, 85, 0.1);
+      --accent-purple: #9333EA;
+      --border-hairline: rgba(0, 0, 0, 0.08);
+      --shadow-card: 0 10px 32px -10px rgba(0, 0, 0, 0.06), 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+      --shadow-float: 0 20px 48px -12px rgba(0, 0, 0, 0.10), 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --theme-active: var(--accent-blue);
+      --theme-soft: var(--accent-blue-soft);
+      --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Nunito", sans-serif;
+    }
+
+    body.sanha-active {
+      --theme-active: #9333EA;
+      --theme-soft: rgba(147, 51, 234, 0.12);
+      --bg-canvas: #FAF5FF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.3s ease;
+    }
+
+    /* Top Sticky Apple Navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 12px 24px;
+    }
+
+    .top-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0071E3 0%, #00C7BE 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    body.sanha-active .brand-icon {
+      background: linear-gradient(135deg, #9333EA 0%, #FF2D55 100%);
+      box-shadow: 0 4px 12px rgba(147, 51, 234, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Profile Switcher Pills */
+    .profile-switch-bar {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      gap: 4px;
+    }
+
+    .profile-pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .profile-pill-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    body.sanha-active .profile-pill-btn.active#btnProfileSanha {
+      color: #9333EA;
+    }
+
+    body:not(.sanha-active) .profile-pill-btn.active#btnProfileSanav {
+      color: #0071E3;
+    }
+
+    /* Actions and Metrics */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .hub-link:hover {
+      background: var(--bg-subtle);
+      transform: translateX(-2px);
+    }
+
+    .star-metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 13.5px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.1);
+    }
+
+    .round-control-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .round-control-btn:hover {
+      transform: scale(1.08);
+      background: var(--bg-subtle);
+    }
+
+    /* Main Container */
+    main.studio-main {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    /* Personal Welcome Banner */
+    .welcome-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(180deg, #0071E3, #00C7BE);
+      transition: background 0.3s ease;
+    }
+
+    body.sanha-active .welcome-card::before {
+      background: linear-gradient(180deg, #9333EA, #FF2D55);
+    }
+
+    .welcome-info h2 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .welcome-info p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    .profile-focus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--theme-soft);
+      color: var(--theme-active);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    /* Tabbed Navigation */
+    .section-nav-pills {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-surface);
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 24px;
+      overflow-x: auto;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .sec-tab-btn {
+      flex: 1;
+      min-width: 160px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .sec-tab-btn.active {
+      background: var(--theme-active);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
+    }
+
+    body.sanha-active .sec-tab-btn.active {
+      box-shadow: 0 4px 12px rgba(147, 51, 234, 0.25);
+    }
+
+    /* Tab Panes */
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+      animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sub-Module Cards & Grids */
+    .module-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .module-card {
+        padding: 20px 16px;
+      }
+    }
+
+    .module-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .module-title-group h3 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .module-title-group p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Fluency Arena Styling */
+    .fluency-arena {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .fluency-arena {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .flashcard-stage {
+      background: var(--bg-canvas);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-hairline);
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .flashcard-mode-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .mode-chip {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .mode-chip.active {
+      background: var(--text-primary);
+      color: #fff;
+      border-color: var(--text-primary);
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(0, 0, 0, 0.06);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #34C759, #FF9500, #FF3B30);
+      transition: width 0.1s linear;
+    }
+
+    .card-display {
+      font-size: clamp(38px, 6vw, 54px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin: 16px 0 24px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .card-display .unknown-box {
+      width: 60px;
+      height: 60px;
+      border: 2px dashed var(--theme-active);
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--theme-active);
+      background: var(--theme-soft);
+    }
+
+    /* Option Grid for Tablet-Friendly Tapping */
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto 16px;
+    }
+
+    @media (max-width: 480px) {
+      .option-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .opt-tap-btn {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      font-size: 22px;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: all 0.15s ease;
+    }
+
+    .opt-tap-btn:hover {
+      border-color: var(--theme-active);
+      transform: translateY(-2px);
+    }
+
+    .opt-tap-btn.correct {
+      background: var(--accent-green-soft) !important;
+      border-color: var(--accent-green) !important;
+      color: #145925 !important;
+    }
+
+    .opt-tap-btn.wrong {
+      background: rgba(255, 59, 48, 0.12) !important;
+      border-color: #FF3B30 !important;
+      color: #C0221B !important;
+    }
+
+    .fluency-sidebar {
+      background: var(--bg-canvas);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-hairline);
+      padding: 24px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 14px;
+    }
+
+    .stat-row:last-child {
+      border-bottom: none;
+    }
+
+    .stat-val {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .auto-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-green-soft);
+      color: #156F2C;
+    }
+
+    /* Conceptual Models Explorer */
+    .model-nav-pills {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .model-btn {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .model-btn.active {
+      background: var(--theme-active);
+      color: #FFFFFF;
+      border-color: var(--theme-active);
+    }
+
+    .model-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      background: var(--bg-subtle);
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+    }
+
+    .model-controls label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stepper-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .stepper-btn {
+      border: none;
+      background: transparent;
+      width: 36px;
+      height: 36px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+
+    .stepper-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .stepper-val {
+      padding: 0 14px;
+      font-weight: 800;
+      font-size: 16px;
+      min-width: 36px;
+      text-align: center;
+    }
+
+    .model-view-canvas {
+      min-height: 240px;
+      background: var(--bg-canvas);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-hairline);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Equal Groups Visual */
+    .groups-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .group-basket {
+      background: var(--bg-surface);
+      border: 2px solid var(--theme-active);
+      border-radius: 20px;
+      padding: 14px 18px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      position: relative;
+    }
+
+    .group-tag {
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: var(--theme-active);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .item-counter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF9500, #FF2D55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(255, 45, 85, 0.3);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .item-counter:hover {
+      transform: scale(1.2);
+    }
+
+    /* Array Grid Visual */
+    .array-grid-display {
+      display: inline-grid;
+      gap: 8px;
+      background: var(--bg-surface);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .array-cell {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--theme-soft);
+      border: 1.5px solid var(--theme-active);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--theme-active);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .array-cell.highlighted {
+      background: var(--theme-active);
+      color: white;
+    }
+
+    /* Area Model Visual */
+    .area-rect-model {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .area-dimension-label {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .area-box-graphic {
+      background: var(--theme-soft);
+      border: 2px solid var(--theme-active);
+      border-radius: 8px;
+      display: grid;
+      grid-template-rows: repeat(2, 36px);
+      gap: 2px;
+      padding: 4px;
+      background-image: repeating-linear-gradient(0deg, var(--border-hairline), var(--border-hairline) 1px, transparent 1px, transparent 36px),
+                        repeating-linear-gradient(90deg, var(--border-hairline), var(--border-hairline) 1px, transparent 1px, transparent 36px);
+    }
+
+    /* Number Line Visual */
+    .number-line-svg {
+      width: 100%;
+      max-width: 680px;
+      height: 120px;
+    }
+
+    /* Problem-Solving Arena (TEKS Word Problems) */
+    .problem-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-hairline);
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    .problem-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .teks-chip {
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .problem-text {
+      font-size: 17.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    /* Interactive Strip Diagram */
+    .strip-diagram-box {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .strip-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .strip-whole-bar {
+      background: var(--text-primary);
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .strip-parts-row {
+      display: flex;
+      gap: 4px;
+    }
+
+    .strip-cell {
+      flex: 1;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-hairline);
+      text-align: center;
+      padding: 10px 4px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    .strip-cell.unknown {
+      background: var(--accent-amber-soft);
+      border: 1.5px dashed var(--accent-amber);
+      color: #B45309;
+    }
+
+    /* Productive Struggle Hints */
+    .hints-accordion {
+      margin-bottom: 20px;
+    }
+
+    .hint-trigger-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-primary);
+    }
+
+    .hint-trigger-btn:hover {
+      background: var(--bg-canvas);
+    }
+
+    .hint-body {
+      display: none;
+      background: #EFF6FF;
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      font-size: 14.5px;
+      color: #1E3A8A;
+      margin-top: 10px;
+    }
+
+    .hint-body.open {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .choices-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .choices-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-card-btn {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .choice-card-btn:hover {
+      border-color: var(--theme-active);
+      background: var(--bg-subtle);
+    }
+
+    .choice-card-btn.correct {
+      background: var(--accent-green-soft) !important;
+      border-color: var(--accent-green) !important;
+      color: #145925 !important;
+    }
+
+    .choice-card-btn.wrong {
+      background: rgba(255, 59, 48, 0.1) !important;
+      border-color: #FF3B30 !important;
+      color: #B91C1C !important;
+    }
+
+    .prob-feedback-box {
+      display: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .prob-feedback-box.show-correct {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-green-soft);
+      color: #145925;
+    }
+
+    .prob-feedback-box.show-wrong {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 59, 48, 0.1);
+      color: #B91C1C;
+    }
+
+    /* Reading Quests Styling */
+    .quest-selector {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .quest-tab-btn {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .quest-tab-btn.active {
+      background: var(--text-primary);
+      color: #FFFFFF;
+      border-color: var(--text-primary);
+    }
+
+    .reader-pane {
+      background: var(--bg-canvas);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-hairline);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .reader-chunk {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-hairline);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .reader-chunk h4 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--theme-active);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .read-aloud-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-primary);
+    }
+
+    .read-aloud-btn:hover {
+      background: var(--theme-soft);
+      color: var(--theme-active);
+    }
+
+    /* Print Feature Mock Graphic Boxes */
+    .mock-feature-box {
+      background: #F8FAFC;
+      border: 1.5px dashed #CBD5E1;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    .mock-feature-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #64748B;
+      margin-bottom: 6px;
+    }
+
+    /* Energy Interactive Explorer Widget */
+    .energy-interactive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .energy-object-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .energy-object-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--theme-active);
+    }
+
+    .energy-object-icon {
+      font-size: 32px;
+      margin-bottom: 6px;
+    }
+
+    .energy-object-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    .energy-type-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-amber-soft);
+      color: #92400E;
+    }
+
+    /* Quiz Area */
+    .quiz-question-box {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-hairline);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-q-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    /* Word Study & Phonics Studio */
+    .word-study-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 800px) {
+      .word-study-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .word-card-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .word-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .syllable-chunk-buttons {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .syl-chunk-btn {
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .syl-chunk-btn:hover {
+      background: var(--theme-soft);
+      color: var(--theme-active);
+      border-color: var(--theme-active);
+      transform: translateY(-2px);
+    }
+
+    .syl-chunk-btn:active {
+      transform: scale(0.95);
+    }
+
+    .word-def-text {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Dictation Arena */
+    .dictation-arena-card {
+      background: var(--bg-canvas);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-hairline);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .dictation-input-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .dict-input {
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-hairline);
+      outline: none;
+      text-align: center;
+      max-width: 260px;
+      transition: border-color 0.2s ease;
+    }
+
+    .dict-input:focus {
+      border-color: var(--theme-active);
+    }
+
+    .dict-submit-btn {
+      background: var(--theme-active);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dict-submit-btn:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    /* Toast / Star Pop Animation */
+    .star-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #10B981;
+      color: white;
+      padding: 14px 22px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      z-index: 999;
+      animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes toastIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Footer */
+    footer.studio-footer {
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Frosted Apple Header -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="./index.html" class="brand" title="Return to Main Learning Hub">
+        <div class="brand-icon">2×</div>
+        <div class="brand-text">
+          <h1>Multiplication & Division Studio</h1>
+          <span>November 16–20 Curriculum • Prosper ISD</span>
+        </div>
+      </a>
+
+      <!-- Quick Profile Switcher -->
+      <div class="profile-switch-bar" aria-label="Profile Switcher">
+        <button type="button" class="profile-pill-btn active" id="btnProfileSanav" onclick="setProfile('sanav')">
+          <span>👦</span> Sanav
+        </button>
+        <button type="button" class="profile-pill-btn" id="btnProfileSanha" onclick="setProfile('sanha')">
+          <span>👧</span> Sanha
+        </button>
+      </div>
+
+      <!-- Actions & Persistent Stats -->
+      <div class="nav-actions">
+        <a href="./index.html" class="hub-link">
+          <span>←</span> Main Hub
+        </a>
+        <div class="star-metric-pill" title="Total Stars Earned">
+          <span>⭐</span>
+          <span id="starCounter">0 Stars</span>
+        </div>
+        <button type="button" class="round-control-btn" id="audioToggleBtn" title="Toggle Sound Effects" onclick="toggleAudio()">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-main">
+
+    <!-- Welcome / Personalization Banner -->
+    <section class="welcome-card">
+      <div class="welcome-info">
+        <h2 id="welcomeTitle">Welcome, Super Sanav! 🚀</h2>
+        <p id="welcomeDescription">
+          Master 2s Multiplication & Division automaticity, explore interactive visual models, tackle 6 TEKS word problems, and conquer your weekly reading & vocabulary quests!
+        </p>
+      </div>
+      <div class="profile-focus-badge" id="profileFocusBadge">
+        <span>🎯</span>
+        <span id="profileFocusText">Sanav Focus: Strip Diagrams, Missing Factors & 2-Step Equations</span>
+      </div>
+    </section>
+
+    <!-- Top Segmented Navigation -->
+    <nav class="section-nav-pills" aria-label="Curriculum Modules">
+      <button type="button" class="sec-tab-btn active" onclick="switchStudioTab('math')">
+        <span>🔢</span> Math Launchpad (2s Facts)
+      </button>
+      <button type="button" class="sec-tab-btn" onclick="switchStudioTab('reading')">
+        <span>📖</span> Reading & Science Quests
+      </button>
+      <button type="button" class="sec-tab-btn" onclick="switchStudioTab('words')">
+        <span>✍️</span> Word Study & Phonics
+      </button>
+    </nav>
+
+    <!-- =========================================================================
+         TAB 1: MATH LAUNCHPAD (FOCUS ON 2s FACTS)
+         ========================================================================= -->
+    <div class="tab-pane active" id="paneMath">
+      
+      <!-- Fact Fluency Arena -->
+      <section class="module-card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <h3><span>⚡</span> Fact Fluency Arena (2s Automaticity Challenge)</h3>
+            <p>Target: Solve each 2s fact in 2–3 seconds for lightning-fast automaticity!</p>
+          </div>
+          <div class="flashcard-mode-bar">
+            <button class="mode-chip active" id="chipModeAll" onclick="setFluencyMode('all')">All 2s Facts</button>
+            <button class="mode-chip" id="chipModeMult" onclick="setFluencyMode('mult')">Multiplication (×2)</button>
+            <button class="mode-chip" id="chipModeDiv" onclick="setFluencyMode('div')">Division (÷2)</button>
+          </div>
+        </div>
+
+        <div class="fluency-arena">
+          <div class="flashcard-stage">
+            <div class="timer-track" title="Automaticity countdown">
+              <div class="timer-fill" id="timerFill"></div>
+            </div>
+
+            <div style="font-size: 13.5px; font-weight: 600; color: var(--text-secondary);" id="streakIndicator">
+              🔥 Current Streak: 0
+            </div>
+
+            <div class="card-display" id="cardEquationDisplay">
+              2 × 6 = <span class="unknown-box">?</span>
+            </div>
+
+            <!-- Tablet Quick Tap Answer Grid -->
+            <div class="option-grid" id="optionGrid">
+              <!-- Dynamically populated buttons -->
+            </div>
+
+            <div style="min-height: 24px; font-weight: 700; font-size: 14px;" id="feedbackMessage"></div>
+          </div>
+
+          <!-- Fluency Performance Stats Sidebar -->
+          <div class="fluency-sidebar">
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 16px; display:flex; align-items:center; gap:8px;">
+              <span>📊</span> Session Tracker
+            </h4>
+            <div class="stat-row">
+              <span>Cards Completed</span>
+              <span class="stat-val" id="cardsCompletedCount">0</span>
+            </div>
+            <div class="stat-row">
+              <span>Accuracy</span>
+              <span class="stat-val" id="accuracyPercentage">100%</span>
+            </div>
+            <div class="stat-row">
+              <span>Avg Speed</span>
+              <span class="stat-val" id="avgSpeedDisplay">-- s</span>
+            </div>
+            <div class="stat-row">
+              <span>Fluency Rating</span>
+              <span class="auto-badge" id="fluencyRatingBadge">Warming Up 🌱</span>
+            </div>
+            <button class="hub-link" style="width:100%; justify-content:center; margin-top:16px; cursor:pointer;" onclick="nextFlashcard()">
+              Skip / Next Card →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conceptual Models Explorer -->
+      <section class="module-card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <h3><span>🧩</span> Conceptual Models Explorer</h3>
+            <p>Understand WHY 2s facts work across 4 core mathematical representations.</p>
+          </div>
+          <div class="model-nav-pills">
+            <button class="model-btn active" id="btnModGroups" onclick="setModelType('groups')">Equal Groups</button>
+            <button class="model-btn" id="btnModArrays" onclick="setModelType('arrays')">Arrays (Rows × Cols)</button>
+            <button class="model-btn" id="btnModArea" onclick="setModelType('area')">Area Grid Model</button>
+            <button class="model-btn" id="btnModNumberLine" onclick="setModelType('numberline')">Number Line Hops</button>
+          </div>
+        </div>
+
+        <div class="model-controls">
+          <label>
+            <span>Factor / Groups (N):</span>
+            <div class="stepper-group">
+              <button type="button" class="stepper-btn" onclick="changeModelFactor(-1)">−</button>
+              <span class="stepper-val" id="modelFactorDisplay">6</span>
+              <button type="button" class="stepper-btn" onclick="changeModelFactor(1)">+</button>
+            </div>
+          </label>
+          <div style="font-weight: 700; font-size: 15px; color: var(--theme-active);" id="modelEquationFormula">
+            6 groups of 2 = 12 &nbsp;•&nbsp; 6 × 2 = 12
+          </div>
+        </div>
+
+        <div class="model-view-canvas" id="modelCanvas">
+          <!-- Dynamic Model Visual Rendered Here -->
+        </div>
+      </section>
+
+      <!-- Problem-Solving Arena (6 TEKS-Aligned Problems) -->
+      <section class="module-card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <h3><span>🏆</span> TEKS Problem-Solving Arena</h3>
+            <p>6 multi-step and representation-based challenges with interactive strip diagrams and struggle hints.</p>
+          </div>
+          <div style="font-size: 13.5px; font-weight: 700; color: var(--text-secondary);">
+            Solved: <span id="solvedProblemsCount">0</span> / 6
+          </div>
+        </div>
+
+        <div id="wordProblemsContainer">
+          <!-- Rendered dynamically below -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =========================================================================
+         TAB 2: READING & COMPREHENSION QUESTS
+         ========================================================================= -->
+    <div class="tab-pane" id="paneReading">
+      
+      <section class="module-card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <h3><span>📚</span> Weekly Comprehension Quests</h3>
+            <p>Read non-fiction texts with chunked text-to-speech, then ace the 5-question mastery quizzes.</p>
+          </div>
+          <div class="quest-selector">
+            <button class="quest-tab-btn active" id="btnQuestElar" onclick="switchQuest('elar')">
+              <span>📑</span> ELAR: Print Features Detective
+            </button>
+            <button class="quest-tab-btn" id="btnQuestScience" onclick="switchQuest('science')">
+              <span>⚡</span> Science: Everyday Energy (M.E.L.T.S.)
+            </button>
+            <button class="quest-tab-btn" id="btnQuestSocial" onclick="switchQuest('social')">
+              <span>🌎</span> Social Studies: Community Culture
+            </button>
+          </div>
+        </div>
+
+        <!-- Quest Reader Container -->
+        <div id="questReaderContainer">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Quest Quiz Container -->
+        <div id="questQuizContainer">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =========================================================================
+         TAB 3: WORD STUDY & PHONICS STUDIO
+         ========================================================================= -->
+    <div class="tab-pane" id="paneWords">
+      
+      <section class="module-card">
+        <div class="module-header">
+          <div class="module-title-group">
+            <h3><span>✍️</span> Word Study & Phonics Studio</h3>
+            <p>Click syllable chunks to sound out words, hear them blended, and test your ears in the Dictation Arena!</p>
+          </div>
+          <div class="model-nav-pills">
+            <button class="model-btn active" id="btnWordCatMath" onclick="setWordCategory('math')">Math 2s Vocabulary</button>
+            <button class="model-btn" id="btnWordCatScience" onclick="setWordCategory('science')">Science M.E.L.T.S.</button>
+            <button class="model-btn" id="btnWordCatElar" onclick="setWordCategory('elar')">ELAR Print Features</button>
+            <button class="model-btn" id="btnWordCatPhonics" onclick="setWordCategory('phonics')">Final Stable Syllables (-le)</button>
+          </div>
+        </div>
+
+        <div class="word-study-grid">
+          <!-- Syllable Chunking Explorer -->
+          <div>
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 16px; display:flex; align-items:center; gap:8px;">
+              <span>🧩</span> Syllable Chunking & Blending
+            </h4>
+            <div id="wordListCardsContainer">
+              <!-- Cards rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Dictation Arena -->
+          <div>
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 16px; display:flex; align-items:center; gap:8px;">
+              <span>🎧</span> Dictation Arena (Listen & Spell)
+            </h4>
+            <div class="dictation-arena-card">
+              <div style="font-size: 48px; margin-bottom: 12px;">🎙️</div>
+              <p style="font-size: 14.5px; color: var(--text-secondary); margin-bottom: 16px;">
+                Listen to the teacher say the word, then type it with accurate spelling!
+              </p>
+              
+              <div style="display:flex; justify-content:center; gap:10px; margin-bottom:16px;">
+                <button class="read-aloud-btn" style="padding:10px 18px; font-size:14px;" onclick="playDictationWord()">
+                  🔊 Say Target Word
+                </button>
+                <button class="read-aloud-btn" style="padding:10px 18px; font-size:14px;" onclick="playDictationSentence()">
+                  💬 In a Sentence
+                </button>
+              </div>
+
+              <div class="dictation-input-row">
+                <input type="text" class="dict-input" id="dictationInput" placeholder="Type word here..." autocomplete="off" autocapitalize="none" spellcheck="false" />
+                <button class="dict-submit-btn" onclick="checkDictationAnswer()">Check ✨</button>
+              </div>
+
+              <div id="dictationFeedback" style="min-height: 28px; font-weight: 700; font-size: 15px;"></div>
+
+              <div style="margin-top: 20px; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:13px; color:var(--text-secondary);" id="dictationWordCounter">Word 1 of 8</span>
+                <button class="hub-link" style="border:none; cursor:pointer;" onclick="nextDictationWord()">Next Word →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Interactive Star Toast -->
+  <div class="star-toast" id="starToast">
+    <span>⭐</span>
+    <span id="starToastText">+1 Strategy Star Earned!</span>
+  </div>
+
+  <footer class="studio-footer">
+    <p>🌟 <strong>Sanav & Sanha's 3rd Grade Learning Hub</strong> • Prosper Independent School District • Somtherman Elementary</p>
+    <p style="margin-top: 6px; font-size: 12.5px;">November 16–20 Curriculum • TEKS 3.4D, 3.4E, 3.4K, 3.5B-D, 3.6A, 3.10C • Built for Offline Tablet Mastery</p>
+  </footer>
+
+  <!-- =========================================================================
+       JAVASCRIPT APPLICATION LOGIC
+       ========================================================================= -->
+  <script>
+    /* ==========================================
+       1. GLOBAL STATE & SOUND ENGINE
+       ========================================== */
+    let currentProfile = localStorage.getItem('active_child') || 'sanav';
+    let soundEnabled = true;
+
+    // Load persisted stars matching main hub keys
+    let stars = {
+      sanav: parseInt(localStorage.getItem('stars_sanav') || '14', 10),
+      sanha: parseInt(localStorage.getItem('stars_sanha') || '18', 10)
+    };
+
+    // Web Audio Synthesizer
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTone(freq, type = 'sine', duration = 0.15) {
+      if (!soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        console.warn('AudioContext error:', e);
+      }
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 'triangle', 0.1); // C5
+      setTimeout(() => playTone(659.25, 'triangle', 0.1), 80); // E5
+      setTimeout(() => playTone(783.99, 'triangle', 0.22), 160); // G5
+    }
+
+    function playWrongSound() {
+      playTone(260, 'sawtooth', 0.15);
+      setTimeout(() => playTone(220, 'sawtooth', 0.25), 120);
+    }
+
+    function playFanfareSound() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        setTimeout(() => playTone(freq, 'triangle', 0.18), idx * 100);
+      });
+    }
+
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('audioToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 0.92;
+        u.pitch = 1.05;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function addStar(amount = 1, reason = "Great Job!") {
+      stars[currentProfile] += amount;
+      localStorage.setItem(`stars_${currentProfile}`, stars[currentProfile]);
+      updateStarUI();
+      showStarToast(`+${amount} Star! ${reason}`);
+      playFanfareSound();
+    }
+
+    function updateStarUI() {
+      const el = document.getElementById('starCounter');
+      if (el) el.textContent = `${stars[currentProfile]} Stars`;
+    }
+
+    function showStarToast(msg) {
+      const t = document.getElementById('starToast');
+      const txt = document.getElementById('starToastText');
+      if (t && txt) {
+        txt.textContent = msg;
+        t.style.display = 'inline-flex';
+        setTimeout(() => {
+          t.style.display = 'none';
+        }, 2600);
+      }
+    }
+
+    /* ==========================================
+       2. PROFILE MANAGEMENT
+       ========================================== */
+    function setProfile(profile) {
+      currentProfile = profile;
+      localStorage.setItem('active_child', profile);
+
+      const isSanha = profile === 'sanha';
+      document.body.classList.toggle('sanha-active', isSanha);
+
+      document.getElementById('btnProfileSanav').classList.toggle('active', !isSanha);
+      document.getElementById('btnProfileSanha').classList.toggle('active', isSanha);
+
+      const welcomeTitle = document.getElementById('welcomeTitle');
+      const welcomeDesc = document.getElementById('welcomeDescription');
+      const focusText = document.getElementById('profileFocusText');
+
+      if (isSanha) {
+        welcomeTitle.textContent = "Welcome, Stellar Sanha! ✨";
+        welcomeDesc.textContent = "Explore equal groups with baskets of 2, array models, part-part-whole problem solving, and weekly literacy adventures!";
+        focusText.textContent = "Sanha Focus: Visual Equal Groups, Arrays & Part-Part-Whole Representation";
+      } else {
+        welcomeTitle.textContent = "Welcome, Super Sanav! 🚀";
+        welcomeDesc.textContent = "Master 2s Multiplication & Division automaticity, explore interactive strip diagrams, solve 2-step equations, and conquer reading quests!";
+        focusText.textContent = "Sanav Focus: Strip Diagrams, Missing Factors (2 × ? = 14) & 2-Step Equations";
+      }
+
+      updateStarUI();
+      renderConceptualModel();
+      renderWordProblems();
+    }
+
+    function switchStudioTab(tabId) {
+      document.querySelectorAll('.sec-tab-btn').forEach((btn, idx) => {
+        const tabs = ['math', 'reading', 'words'];
+        btn.classList.toggle('active', tabs[idx] === tabId);
+      });
+
+      document.getElementById('paneMath').classList.toggle('active', tabId === 'math');
+      document.getElementById('paneReading').classList.toggle('active', tabId === 'reading');
+      document.getElementById('paneWords').classList.toggle('active', tabId === 'words');
+    }
+
+    /* ==========================================
+       3. FACT FLUENCY ARENA (2s AUTOMATICITY)
+       ========================================== */
+    let fluencyMode = 'all'; // 'all', 'mult', 'div'
+    let currentFact = null;
+    let cardStartTime = null;
+    let sessionCount = 0;
+    let correctCount = 0;
+    let totalResponseTime = 0;
+    let streakCount = 0;
+    let timerInterval = null;
+
+    const multFacts = [];
+    for (let i = 0; i <= 12; i++) {
+      multFacts.push({ type: 'mult', a: 2, b: i, ans: 2 * i, display: `2 × ${i}` });
+      if (i !== 2) {
+        multFacts.push({ type: 'mult', a: i, b: 2, ans: i * 2, display: `${i} × 2` });
+      }
+    }
+
+    const divFacts = [];
+    for (let i = 0; i <= 12; i++) {
+      divFacts.push({ type: 'div', a: 2 * i, b: 2, ans: i, display: `${2 * i} ÷ 2` });
+    }
+
+    function setFluencyMode(mode) {
+      fluencyMode = mode;
+      document.getElementById('chipModeAll').classList.toggle('active', mode === 'all');
+      document.getElementById('chipModeMult').classList.toggle('active', mode === 'mult');
+      document.getElementById('chipModeDiv').classList.toggle('active', mode === 'div');
+      nextFlashcard();
+    }
+
+    function getFactPool() {
+      if (fluencyMode === 'mult') return multFacts;
+      if (fluencyMode === 'div') return divFacts;
+      return [...multFacts, ...divFacts];
+    }
+
+    function nextFlashcard() {
+      clearInterval(timerInterval);
+      const pool = getFactPool();
+      currentFact = pool[Math.floor(Math.random() * pool.length)];
+
+      const display = document.getElementById('cardEquationDisplay');
+      display.innerHTML = `${currentFact.display} = <span class="unknown-box">?</span>`;
+      document.getElementById('feedbackMessage').textContent = '';
+
+      // Generate 4 distinct choices
+      const correctAns = currentFact.ans;
+      const choices = new Set([correctAns]);
+      while (choices.size < 4) {
+        let fake = correctAns + (Math.floor(Math.random() * 9) - 4);
+        if (fake >= 0 && fake !== correctAns) {
+          choices.add(fake);
+        } else {
+          choices.add(Math.floor(Math.random() * 25));
+        }
+      }
+
+      const shuffled = Array.from(choices).sort(() => Math.random() - 0.5);
+      const grid = document.getElementById('optionGrid');
+      grid.innerHTML = '';
+
+      shuffled.forEach(val => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-tap-btn';
+        btn.textContent = val;
+        btn.onclick = () => submitFlashcardAnswer(val, btn);
+        grid.appendChild(btn);
+      });
+
+      // Start automaticity timer (3 seconds target)
+      cardStartTime = Date.now();
+      const timerFill = document.getElementById('timerFill');
+      timerFill.style.width = '100%';
+
+      const totalMs = 3000;
+      timerInterval = setInterval(() => {
+        const elapsed = Date.now() - cardStartTime;
+        const remain = Math.max(0, 100 - (elapsed / totalMs) * 100);
+        timerFill.style.width = `${remain}%`;
+        if (remain <= 0) {
+          clearInterval(timerInterval);
+        }
+      }, 50);
+    }
+
+    function submitFlashcardAnswer(chosen, btn) {
+      clearInterval(timerInterval);
+      const responseTimeSec = (Date.now() - cardStartTime) / 1000;
+      sessionCount++;
+      totalResponseTime += responseTimeSec;
+
+      const isCorrect = chosen === currentFact.ans;
+      const allBtns = document.querySelectorAll('.opt-tap-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const feedback = document.getElementById('feedbackMessage');
+
+      if (isCorrect) {
+        btn.classList.add('correct');
+        correctCount++;
+        streakCount++;
+        playCorrectSound();
+
+        let bonusMsg = "🎯 Correct!";
+        if (responseTimeSec <= 3.0) {
+          bonusMsg = `⚡ Lightning Fast (${responseTimeSec.toFixed(1)}s)! Automaticity Star!`;
+          addStar(1, "Automaticity Bonus");
+        } else {
+          bonusMsg = `👏 Correct in ${responseTimeSec.toFixed(1)}s!`;
+        }
+
+        feedback.innerHTML = `<span style="color:#10B981;">${bonusMsg}</span>`;
+
+        if (streakCount > 0 && streakCount % 5 === 0) {
+          addStar(2, `🔥 5-Streak in 2s Recall!`);
+        }
+      } else {
+        btn.classList.add('wrong');
+        streakCount = 0;
+        playWrongSound();
+        allBtns.forEach(b => {
+          if (parseInt(b.textContent, 10) === currentFact.ans) {
+            b.classList.add('correct');
+          }
+        });
+        feedback.innerHTML = `<span style="color:#EF4444;">Review: ${currentFact.display} = ${currentFact.ans}</span>`;
+      }
+
+      // Update sidebar metrics
+      document.getElementById('streakIndicator').textContent = `🔥 Current Streak: ${streakCount}`;
+      document.getElementById('cardsCompletedCount').textContent = sessionCount;
+      const acc = Math.round((correctCount / sessionCount) * 100);
+      document.getElementById('accuracyPercentage').textContent = `${acc}%`;
+      const avg = (totalResponseTime / sessionCount).toFixed(1);
+      document.getElementById('avgSpeedDisplay').textContent = `${avg} s`;
+
+      const badge = document.getElementById('fluencyRatingBadge');
+      if (avg <= 2.8 && acc >= 85) {
+        badge.textContent = "⚡ Master Auto! 🌟";
+        badge.style.background = "#D1FAE5";
+        badge.style.color = "#065F46";
+      } else if (acc >= 75) {
+        badge.textContent = "🚀 Building Speed";
+        badge.style.background = "#DBEAFE";
+        badge.style.color = "#1E40AF";
+      } else {
+        badge.textContent = "🌱 Practicing Facts";
+        badge.style.background = "#FEF3C7";
+        badge.style.color = "#92400E";
+      }
+
+      // Automatically advance after brief feedback delay
+      setTimeout(() => {
+        nextFlashcard();
+      }, isCorrect ? 900 : 1800);
+    }
+
+    /* ==========================================
+       4. CONCEPTUAL MODELS EXPLORER
+       ========================================== */
+    let currentModelType = 'groups'; // 'groups', 'arrays', 'area', 'numberline'
+    let currentModelFactor = 6;
+
+    function setModelType(type) {
+      currentModelType = type;
+      document.getElementById('btnModGroups').classList.toggle('active', type === 'groups');
+      document.getElementById('btnModArrays').classList.toggle('active', type === 'arrays');
+      document.getElementById('btnModArea').classList.toggle('active', type === 'area');
+      document.getElementById('btnModNumberLine').classList.toggle('active', type === 'numberline');
+      renderConceptualModel();
+    }
+
+    function changeModelFactor(delta) {
+      const next = currentModelFactor + delta;
+      if (next >= 1 && next <= 12) {
+        currentModelFactor = next;
+        document.getElementById('modelFactorDisplay').textContent = next;
+        renderConceptualModel();
+      }
+    }
+
+    function renderConceptualModel() {
+      const n = currentModelFactor;
+      const product = 2 * n;
+      const canvas = document.getElementById('modelCanvas');
+      const formula = document.getElementById('modelEquationFormula');
+
+      formula.textContent = `${n} groups of 2 = ${product}  •  ${n} × 2 = ${product}  •  ${product} ÷ 2 = ${n}`;
+
+      if (currentModelType === 'groups') {
+        let html = `<div class="groups-container">`;
+        for (let g = 1; g <= n; g++) {
+          html += `
+            <div class="group-basket" title="Group ${g} of 2 items">
+              <span class="group-tag">Group ${g}</span>
+              <div class="item-counter" onclick="playTone(440); speakText('${g * 2 - 1}')">●</div>
+              <div class="item-counter" onclick="playTone(520); speakText('${g * 2}')">●</div>
+            </div>`;
+        }
+        html += `</div>
+          <p style="font-size:13.5px; color:var(--text-secondary); text-align:center;">
+            💡 <strong>Equal Groups Model:</strong> Count by 2s: ${Array.from({length:n}, (_, i) => (i+1)*2).join(', ')}. Tap any circle counter to count aloud!
+          </p>`;
+        canvas.innerHTML = html;
+
+      } else if (currentModelType === 'arrays') {
+        let html = `
+          <div style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+            <div class="array-grid-display" style="grid-template-columns: repeat(${n}, 38px);">`;
+        
+        for (let row = 1; row <= 2; row++) {
+          for (let col = 1; col <= n; col++) {
+            const count = (row - 1) * n + col;
+            html += `<div class="array-cell" onclick="this.classList.toggle('highlighted'); playTone(300 + ${count * 20});">${count}</div>`;
+          }
+        }
+        html += `</div>
+            <div style="font-size:14px; font-weight:600; text-align:center;">
+              2 rows × ${n} columns = ${product} items in the array.<br>
+              <span style="font-size:12.5px; color:var(--text-secondary); font-weight:normal;">
+                Notice the Commutative Property: ${n} × 2 = 2 × ${n} = ${product}! Tap any box to highlight.
+              </span>
+            </div>
+          </div>`;
+        canvas.innerHTML = html;
+
+      } else if (currentModelType === 'area') {
+        const widthPx = Math.min(480, Math.max(120, n * 36));
+        let html = `
+          <div style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+            <div class="area-rect-model">
+              <div class="area-dimension-label" style="writing-mode: vertical-rl; transform: rotate(180deg);">Width: 2</div>
+              <div class="area-box-graphic" style="width:${widthPx}px; grid-template-columns: repeat(${n}, 1fr);">
+                ${Array.from({length: product}, (_, i) => `<div style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--theme-active);">${i+1}</div>`).join('')}
+              </div>
+            </div>
+            <div class="area-dimension-label">Length: ${n} units</div>
+            <div style="font-size:14px; font-weight:600; text-align:center; max-width:480px;">
+              📐 <strong>Area Model:</strong> Length (${n}) × Width (2) = <strong>${product} Square Units</strong>.<br>
+              <span style="font-size:12.5px; color:var(--text-secondary); font-weight:normal;">
+                Multiplication measures the total 2D space inside a rectangle partitioned into 1×1 unit squares.
+              </span>
+            </div>
+          </div>`;
+        canvas.innerHTML = html;
+
+      } else if (currentModelType === 'numberline') {
+        let svg = `
+          <svg class="number-line-svg" viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg">
+            <line x1="20" y1="90" x2="660" y2="90" stroke="#1D1D1F" stroke-width="2.5" />
+            <!-- Arrowheads -->
+            <polygon points="660,86 672,90 660,94" fill="#1D1D1F" />
+            <polygon points="20,86 8,90 20,94" fill="#1D1D1F" />`;
+
+        const maxVal = Math.max(product, 12) + 2;
+        const stepX = 620 / maxVal;
+
+        // Draw tick marks
+        for (let i = 0; i <= maxVal; i++) {
+          const x = 30 + i * stepX;
+          const isKey = i % 2 === 0;
+          svg += `<line x1="${x}" y1="84" x2="${x}" y2="96" stroke="${isKey ? '#0071E3' : '#9CA3AF'}" stroke-width="${isKey ? 2 : 1}" />`;
+          if (isKey && (i <= product || i <= 12)) {
+            svg += `<text x="${x}" y="112" font-size="11" font-weight="${i === product ? '800' : '600'}" text-anchor="middle" fill="${i === product ? '#0071E3' : '#4B5563'}">${i}</text>`;
+          }
+        }
+
+        // Draw Hops of +2
+        for (let hop = 0; hop < n; hop++) {
+          const x1 = 30 + (hop * 2) * stepX;
+          const x2 = 30 + ((hop + 1) * 2) * stepX;
+          const midX = (x1 + x2) / 2;
+          svg += `
+            <path d="M ${x1} 84 Q ${midX} 35 ${x2} 84" fill="none" stroke="#FF9500" stroke-width="2.5" stroke-dasharray="0" />
+            <text x="${midX}" y="42" font-size="11" font-weight="700" text-anchor="middle" fill="#D97706">+2</text>`;
+        }
+
+        svg += `</svg>`;
+        canvas.innerHTML = svg + `
+          <p style="font-size:13.5px; color:var(--text-secondary); text-align:center; margin-top:8px;">
+            🐰 <strong>Repeated Addition / Subtraction Hops:</strong> ${n} hops of +2 land at <strong>${product}</strong>! For division (${product} ÷ 2), start at ${product} and count backwards by 2s to zero (taking ${n} hops).
+          </p>`;
+      }
+    }
+
+    /* ==========================================
+       5. PROBLEM-SOLVING ARENA (6 TEKS PROBLEMS)
+       ========================================== */
+    const wordProblems = [
+      {
+        id: "p1",
+        teks: "TEKS 3.4D / 3.5B • Equal Groups",
+        scenario: "Sanha is making festive gift bags for 6 classmates. She places exactly 2 handmade friendship bracelets in each bag. How many friendship bracelets did Sanha use in all?",
+        whole: "?",
+        parts: ["2", "2", "2", "2", "2", "2"],
+        hints: [
+          "Step 1: Identify the groups and the size of each group. There are 6 bags (groups) and 2 bracelets in each bag.",
+          "Step 2: Equal groups mean multiplication: 6 groups of 2 bracelets = 6 × 2.",
+          "Step 3: Count by 2s six times: 2, 4, 6, 8, 10, 12! Total = 12 bracelets."
+        ],
+        choices: ["10 bracelets", "12 bracelets", "8 bracelets", "14 bracelets"],
+        answerIndex: 1,
+        explanation: "6 groups of 2 bracelets = 6 × 2 = 12 friendship bracelets in all."
+      },
+      {
+        id: "p2",
+        teks: "TEKS 3.4E / 3.5C • Array Representation",
+        scenario: "Sanav planted a vegetable garden with 2 rows of tomato plants. There are 8 tomato plants in each row. Which multiplication equation and total represents Sanav's garden?",
+        whole: "16 Plants",
+        parts: ["8", "8"],
+        hints: [
+          "Step 1: Visualize an array. An array has rows (horizontal) and columns (vertical).",
+          "Step 2: 2 rows with 8 plants each represents 2 × 8.",
+          "Step 3: Add the two rows: 8 + 8 = 16 tomato plants!"
+        ],
+        choices: ["2 × 8 = 16 plants", "2 + 8 = 10 plants", "8 ÷ 2 = 4 plants", "2 × 6 = 12 plants"],
+        answerIndex: 0,
+        explanation: "2 rows of 8 tomato plants = 2 × 8 = 16 plants in total."
+      },
+      {
+        id: "p3",
+        teks: "TEKS 3.4K / 3.5D • Fair Sharing Division",
+        scenario: "There are 18 clean socks coming out of the dryer. Sanav pairs them up into matching sets of 2 socks each. How many pairs of socks does he make?",
+        whole: "18 Socks",
+        parts: ["2", "2", "2", "2", "2", "2", "2", "2", "2"],
+        hints: [
+          "Step 1: You know the total (18 socks) and the size of each pair (2 socks). You need to find how many groups.",
+          "Step 2: Division equation: 18 ÷ 2 = ? or missing factor: ? × 2 = 18.",
+          "Step 3: Count by 2s until you hit 18: 2, 4, 6, 8, 10, 12, 14, 16, 18 (9 counts!)."
+        ],
+        choices: ["8 pairs", "9 pairs", "7 pairs", "10 pairs"],
+        answerIndex: 1,
+        explanation: "18 total socks ÷ 2 per pair = 9 pairs of socks."
+      },
+      {
+        id: "p4",
+        teks: "TEKS 3.5D • Strip Diagram Unknown Factor",
+        scenario: "A strip diagram shows a total of 14 divided into equal sections with 2 in each section. Which equation shows how to find the unknown number of sections (□)?",
+        whole: "14 Total",
+        parts: ["2", "2", "2", "2", "2", "2", "2"],
+        hints: [
+          "Step 1: Look at the strip diagram: Whole = 14, Each part = 2.",
+          "Step 2: The unknown is the number of boxes: 2 × □ = 14 or 14 ÷ 2 = □.",
+          "Step 3: What times 2 equals 14? 2 × 7 = 14, so □ = 7 sections."
+        ],
+        choices: ["2 × □ = 14 (□ = 7)", "14 + 2 = □ (□ = 16)", "14 × 2 = □ (□ = 28)", "□ − 2 = 14 (□ = 16)"],
+        answerIndex: 0,
+        explanation: "2 × □ = 14, where □ = 7 equal sections."
+      },
+      {
+        id: "p5",
+        teks: "TEKS 3.4K / 3.5B • Multi-Step Problem",
+        scenario: "Sanha bought 2 packages of sparkly hair clips. Each package contains 5 clips. Her mother then gave her 3 more clips. How many hair clips does Sanha have now?",
+        whole: "Total = ?",
+        parts: ["5", "5", "+3 Extra"],
+        hints: [
+          "Step 1: Solve Step 1 first! Find how many clips came in the packages: 2 packages of 5 = 2 × 5.",
+          "Step 2: 2 × 5 = 10 clips.",
+          "Step 3: Solve Step 2! Add the extra 3 clips: 10 + 3 = 13 total clips!"
+        ],
+        choices: ["10 clips", "13 clips", "15 clips", "8 clips"],
+        answerIndex: 1,
+        explanation: "Step 1: 2 × 5 = 10 clips. Step 2: 10 + 3 = 13 hair clips in all."
+      },
+      {
+        id: "p6",
+        teks: "TEKS 3.4K / 3.5B • Multi-Step Problem",
+        scenario: "Sanav has 2 boxes of baseball cards, with 9 cards in each box. He gave 4 cards away to his best friend. How many baseball cards does Sanav have remaining?",
+        whole: "Initial Total = 18",
+        parts: ["9", "9", "(−4 away)"],
+        hints: [
+          "Step 1: Calculate the total cards Sanav started with: 2 boxes × 9 cards = 18 cards.",
+          "Step 2: Giving cards away means subtraction: 18 − 4.",
+          "Step 3: 18 − 4 = 14 cards left!"
+        ],
+        choices: ["14 cards", "12 cards", "18 cards", "16 cards"],
+        answerIndex: 0,
+        explanation: "Step 1: 2 × 9 = 18 cards. Step 2: 18 − 4 = 14 cards remaining."
+      }
+    ];
+
+    let solvedProblems = new Set();
+
+    function renderWordProblems() {
+      const container = document.getElementById('wordProblemsContainer');
+      container.innerHTML = '';
+
+      wordProblems.forEach((prob, pIdx) => {
+        const card = document.createElement('div');
+        card.className = 'problem-card';
+        card.id = `prob_card_${prob.id}`;
+
+        const isSolved = solvedProblems.has(prob.id);
+
+        card.innerHTML = `
+          <div class="problem-badge-row">
+            <span class="teks-chip">${prob.teks}</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="read-aloud-btn" onclick="speakText('${prob.scenario.replace(/'/g, "\\'")}')">
+                🔊 Read Aloud
+              </button>
+              ${isSolved ? '<span style="color:#10B981; font-weight:700;">✅ Solved (+1 ⭐)</span>' : ''}
+            </div>
+          </div>
+
+          <div class="problem-text">
+            <strong>Problem ${pIdx + 1}:</strong> ${prob.scenario}
+          </div>
+
+          <!-- Interactive Strip Diagram -->
+          <div class="strip-diagram-box">
+            <div class="strip-label">📊 Strip Diagram Representation:</div>
+            <div class="strip-whole-bar">Whole: ${prob.whole}</div>
+            <div class="strip-parts-row">
+              ${prob.parts.map(pt => `<div class="strip-cell ${pt.includes('?') || pt.includes('Extra') ? 'unknown' : ''}">${pt}</div>`).join('')}
+            </div>
+          </div>
+
+          <!-- Hints Accordion -->
+          <div class="hints-accordion">
+            <button class="hint-trigger-btn" onclick="toggleHint('hint_${prob.id}')">
+              <span>💡</span> Need a Clue? (Struggle Coach)
+            </button>
+            <div class="hint-body" id="hint_${prob.id}">
+              ${prob.hints.map(h => `<p style="margin-bottom:6px;">${h}</p>`).join('')}
+            </div>
+          </div>
+
+          <!-- Choices -->
+          <div class="choices-row">
+            ${prob.choices.map((c, cIdx) => `
+              <button type="button" class="choice-card-btn ${isSolved && cIdx === prob.answerIndex ? 'correct' : ''}" 
+                onclick="submitProblemAnswer('${prob.id}', ${cIdx}, this)">
+                <span>${['A', 'B', 'C', 'D'][cIdx]}.</span> ${c}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="prob-feedback-box" id="feedback_${prob.id}"></div>
+        `;
+        container.appendChild(card);
+      });
+
+      document.getElementById('solvedProblemsCount').textContent = solvedProblems.size;
+    }
+
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    function submitProblemAnswer(probId, choiceIdx, btn) {
+      const prob = wordProblems.find(p => p.id === probId);
+      if (!prob) return;
+
+      const card = document.getElementById(`prob_card_${probId}`);
+      const fb = document.getElementById(`feedback_${probId}`);
+      const allBtns = card.querySelectorAll('.choice-card-btn');
+
+      if (choiceIdx === prob.answerIndex) {
+        allBtns.forEach(b => b.classList.remove('wrong'));
+        btn.classList.add('correct');
+        playCorrectSound();
+
+        fb.className = 'prob-feedback-box show-correct';
+        fb.innerHTML = `<span>🎉 Spot On!</span> ${prob.explanation}`;
+
+        if (!solvedProblems.has(probId)) {
+          solvedProblems.add(probId);
+          addStar(1, "Problem Solved!");
+          document.getElementById('solvedProblemsCount').textContent = solvedProblems.size;
+        }
+      } else {
+        btn.classList.add('wrong');
+        playWrongSound();
+        fb.className = 'prob-feedback-box show-wrong';
+        fb.innerHTML = `<span>🤔 Try again!</span> Review the hints above and check your calculation.`;
+      }
+    }
+
+    /* ==========================================
+       6. READING & COMPREHENSION QUESTS
+       ========================================== */
+    let currentQuest = 'elar'; // 'elar', 'science', 'social'
+
+    const questData = {
+      elar: {
+        title: "Print Features Detective: Navigating Non-Fiction",
+        subtitle: "3rd Grade Informational Text • Print & Graphic Features (TEKS 3.10C)",
+        chunks: [
+          {
+            title: "Section 1: Table of Contents & Headings",
+            text: "Informational texts don't need to be read straight through like stories! At the front, the TABLE OF CONTENTS lists chapters and starting page numbers. In each section, bold HEADINGS and SUBHEADINGS announce the big idea before you read.",
+            mock: `
+              <div class="mock-feature-box">
+                <div class="mock-feature-title">Table of Contents Sample</div>
+                <p>Chapter 1: Animal Habitats ................... Page 4</p>
+                <p>Chapter 2: Mammals of Texas ............... Page 12</p>
+                <p>Chapter 3: Conservation Heroes ............ Page 24</p>
+              </div>`
+          },
+          {
+            title: "Section 2: Bold, Italic & Color Text",
+            text: "Authors use BOLD and italicized words to call out critical academic vocabulary. When you see a word highlighted in bold print, slow down and check the GLOSSARY in the back of the book for its exact meaning.",
+            mock: `
+              <div class="mock-feature-box">
+                <div class="mock-feature-title">Text Feature in Action</div>
+                <p>The <strong>ecosystem</strong> relies on producers and consumers to thrive.</p>
+              </div>`
+          },
+          {
+            title: "Section 3: Captions & Labeled Diagrams",
+            text: "A CAPTION is a short sentence beside or beneath a photo that explains what is taking place. A DIAGRAM is a labeled drawing showing the internal or external parts of an object, like the pedals and gears on a bicycle.",
+            mock: `
+              <div class="mock-feature-box">
+                <div class="mock-feature-title">Labeled Diagram Sample</div>
+                <p>🚲 [Handlebars: Steer] ── [Frame: Supports] ── [Pedals: Mechanical Power]</p>
+                <p style="font-style:italic; font-size:12px; margin-top:4px;">Caption: Riders pump the pedals to transfer mechanical motion to the rear wheel.</p>
+              </div>`
+          },
+          {
+            title: "Section 4: Glossary vs. Index",
+            text: "Both live at the back of the book in ABC order! The GLOSSARY is a mini-dictionary that defines bold vocabulary terms. The INDEX is an alphabetical list of every person, place, or concept with the exact page numbers where each appears.",
+            mock: `
+              <div class="mock-feature-box">
+                <div class="mock-feature-title">Back-of-Book Comparison</div>
+                <p><strong>Glossary:</strong> Habitat (n.) — the natural home or environment of an organism.</p>
+                <p><strong>Index:</strong> Hawks, 14, 22, 28-30 &bull; Hibernation, 8, 16</p>
+              </div>`
+          }
+        ],
+        quiz: [
+          {
+            q: "Why do non-fiction authors place certain key terms in BOLD print?",
+            choices: ["To indicate a whispered line", "To signal an important vocabulary word that is often defined in the glossary", "Because the printer had too much ink", "To tell the reader to skip that word"],
+            ans: 1,
+            hint: "Bold print draws your eye to key academic vocabulary."
+          },
+          {
+            q: "You are researching Texas armadillos and want to find every page in a 120-page book where they are mentioned. Which tool should you use?",
+            choices: ["The Table of Contents", "The Index (alphabetical topics with exact page numbers)", "The Title Page", "The Cover Photo"],
+            ans: 1,
+            hint: "The index is in the back and lists exact page numbers for every topic."
+          },
+          {
+            q: "What is the primary role of a CAPTION under a photograph?",
+            choices: ["To give extra facts explaining who or what is shown", "To list the book's price", "To show rhyming poetry", "To provide a table of contents"],
+            ans: 0,
+            hint: "Captions explain the photograph or diagram."
+          },
+          {
+            q: "How does a GLOSSARY differ from an INDEX?",
+            choices: ["A glossary defines bold vocabulary words; an index lists topics with page numbers", "A glossary is at the front; an index is in the middle", "They are identical", "An index only contains photos"],
+            ans: 0,
+            hint: "Glossary = definitions (mini-dictionary); Index = topics + page numbers."
+          },
+          {
+            q: "Before reading a section, which print feature gives you a preview of the main idea of that section?",
+            choices: ["The page number", "Headings and subheadings", "The barcode", "The copyright year"],
+            ans: 1,
+            hint: "Headings tell you what the upcoming paragraphs are about."
+          }
+        ]
+      },
+      science: {
+        title: "Everyday Energy: M.E.L.T.S. in Action!",
+        subtitle: "3rd Grade Science • Forms of Energy (TEKS 3.6A)",
+        chunks: [
+          {
+            title: "Section 1: What is Energy? Meet M.E.L.T.S.",
+            text: "In science, ENERGY is the ability to do work or cause change! 3rd-grade scientists remember the five primary forms of everyday energy using the acronym M.E.L.T.S.: Mechanical, Electrical, Light, Thermal (Heat), and Sound.",
+            mock: `
+              <div class="mock-feature-box">
+                <div class="mock-feature-title">The M.E.L.T.S. Code</div>
+                <p><strong>M</strong> = Mechanical (motion/movement) &bull; <strong>E</strong> = Electrical (circuits/wires)</p>
+                <p><strong>L</strong> = Light (waves we can see) &bull; <strong>T</strong> = Thermal (heat particles)</p>
+                <p><strong>S</strong> = Sound (vibrations traveling in waves)</p>
+              </div>`
+          },
+          {
+            title: "Section 2: Mechanical & Electrical Energy",
+            text: "MECHANICAL energy is the energy of motion. Whenever Sanav kicks a soccer ball, Sanha pedals a bicycle, or wind turns a turbine, mechanical energy is at work! ELECTRICAL energy flows through wires to charge tablets and power classroom lights.",
+            mock: `
+              <div class="energy-interactive-grid">
+                <div class="energy-object-card" onclick="speakText('Bicycle uses Mechanical energy')">
+                  <div class="energy-object-icon">🚲</div>
+                  <div class="energy-object-name">Bicycle</div>
+                  <span class="energy-type-tag">Mechanical</span>
+                </div>
+                <div class="energy-object-card" onclick="speakText('Tablet uses Electrical energy to produce Light and Sound')">
+                  <div class="energy-object-icon">📱</div>
+                  <div class="energy-object-name">Tablet</div>
+                  <span class="energy-type-tag">Electrical</span>
+                </div>
+              </div>`
+          },
+          {
+            title: "Section 3: Light, Thermal & Sound Vibrations",
+            text: "LIGHT energy allows our eyes to see. The Sun is our major natural source of light! THERMAL energy is heat: faster particle motion means more heat (like baking cookies in an oven). SOUND energy is created whenever an object VIBRATES back and forth.",
+            mock: `
+              <div class="energy-interactive-grid">
+                <div class="energy-object-card" onclick="speakText('Campfire produces Thermal heat and Light energy')">
+                  <div class="energy-object-icon">🔥</div>
+                  <div class="energy-object-name">Campfire</div>
+                  <span class="energy-type-tag">Thermal & Light</span>
+                </div>
+                <div class="energy-object-card" onclick="speakText('Guitar string vibrates to produce Sound energy')">
+                  <div class="energy-object-icon">🎸</div>
+                  <div class="energy-object-name">Guitar</div>
+                  <span class="energy-type-tag">Sound</span>
+                </div>
+              </div>`
+          }
+        ],
+        quiz: [
+          {
+            q: "What physical action creates SOUND energy whenever a guitar string or drum is played?",
+            choices: ["Melting into liquid", "Rapid vibrations (moving back and forth quickly)", "Magnetic attraction", "Freezing into crystals"],
+            ans: 1,
+            hint: "All sound energy begins with vibrations."
+          },
+          {
+            q: "When a kitchen toaster is plugged into the wall and makes toast, which energy transformation occurs?",
+            choices: ["Electrical energy transforms into Thermal (heat) and Light energy", "Sound energy turns into magnetic energy", "Only wind energy is used", "Water energy turns into chemical energy"],
+            ans: 0,
+            hint: "The electrical plug heats up the glowing coils."
+          },
+          {
+            q: "Which form of energy is possessed by a rolling soccer ball, a spinning wind turbine, or a pedaled bicycle?",
+            choices: ["Thermal energy only", "Mechanical energy (energy of motion)", "Nuclear energy", "Chemical energy"],
+            ans: 1,
+            hint: "Moving objects demonstrate mechanical energy."
+          },
+          {
+            q: "What does the letter 'T' stand for in the science code word M.E.L.T.S.?",
+            choices: ["Telescope Energy", "Thermal (Heat) Energy", "Tornado Energy", "Triangle Energy"],
+            ans: 1,
+            hint: "M=Mechanical, E=Electrical, L=Light, T=Thermal, S=Sound."
+          },
+          {
+            q: "Which two forms of energy does our Sun provide to planet Earth?",
+            choices: ["Light energy and Thermal (heat) energy", "Only sound vibrations", "Electrical wires and batteries", "Mechanical pedals"],
+            ans: 0,
+            hint: "The sun warms the earth and gives daytime light."
+          }
+        ]
+      },
+      social: {
+        title: "Reflections of Culture in Our Community",
+        subtitle: "3rd Grade Social Studies • Traditions, Folktales & Veterans Day",
+        chunks: [
+          {
+            title: "Section 1: What is Culture & Heritage?",
+            text: "CULTURE is the shared way of life of a group of people. It includes languages spoken, food recipes, traditional clothing, celebrations, arts, and values passed down across generations as HERITAGE.",
+            mock: `
+              <div class="mock-feature-box">
+                <div class="mock-feature-title">Elements of Culture</div>
+                <p>🗣️ Languages &bull; 🍲 Traditional Recipes &bull; 🎨 Folktales & Art &bull; 🎺 Music & Dances</p>
+              </div>`
+          },
+          {
+            title: "Section 2: Celebrations, Art & Folktales",
+            text: "Communities express culture through festivals and stories! Whether lighting lamps for Diwali, sharing Día de los Muertos memories, dancing at Lunar New Year, or sharing Thanksgiving feasts, community celebrations honor heritage and bring neighbors together.",
+            mock: `
+              <div class="mock-feature-box">
+                <div class="mock-feature-title">Cultural Spotlights</div>
+                <p>🪔 Diwali: Festival of lights celebrating hope and knowledge.</p>
+                <p>🐉 Lunar New Year: Welcoming renewal with dragon dances and red envelopes.</p>
+              </div>`
+          },
+          {
+            title: "Section 3: Community Unity & Veterans Day",
+            text: "Every November, schools and communities honor VETERANS DAY. We express heartfelt gratitude to the brave service members who dedicated their lives to protect our freedom, country, and communities.",
+            mock: `
+              <div class="mock-feature-box">
+                <div class="mock-feature-title">Honoring Our Heroes</div>
+                <p>🎖️ Showing appreciation for military veterans through parades, letters, and ceremonies.</p>
+              </div>`
+          }
+        ],
+        quiz: [
+          {
+            q: "What do we call the customs, beliefs, food, and traditions passed down through generations?",
+            choices: ["Cultural heritage", "A perimeter", "An electric circuit", "A glossary"],
+            ans: 0,
+            hint: "Heritage and culture are passed down across generations."
+          },
+          {
+            q: "How do artists, writers, and musicians reflect the culture of their community?",
+            choices: ["By locking away all books", "Through folktales, paintings, dances, songs, and festivals", "By refusing to speak", "By copying math formulas only"],
+            ans: 1,
+            hint: "Culture is expressed through creative art, stories, and festivals."
+          },
+          {
+            q: "What is the primary purpose of our school community gathering for Veterans Day?",
+            choices: ["To honor and express gratitude to those who served in the armed forces", "To take an extra math test", "To buy new video games", "To measure the perimeter of the gym"],
+            ans: 0,
+            hint: "Veterans Day celebrates and honors military service members."
+          },
+          {
+            q: "Why is a community strengthened when people from diverse cultures share their traditions?",
+            choices: ["It helps neighbors learn from one another, build respect, and celebrate together", "It makes books impossible to read", "It causes schools to close", "It replaces the alphabet"],
+            ans: 0,
+            hint: "Diversity and sharing traditions foster empathy and unity."
+          },
+          {
+            q: "Which of the following is a traditional celebration honoring cultural heritage?",
+            choices: ["Diwali, Lunar New Year, or Harvest festivals", "Throwing trash on sidewalks", "Refusing to eat lunch", "Erasing library books"],
+            ans: 0,
+            hint: "Diwali, Lunar New Year, and harvest celebrations honor cultural heritage."
+          }
+        ]
+      }
+    };
+
+    function switchQuest(questKey) {
+      currentQuest = questKey;
+      document.getElementById('btnQuestElar').classList.toggle('active', questKey === 'elar');
+      document.getElementById('btnQuestScience').classList.toggle('active', questKey === 'science');
+      document.getElementById('btnQuestSocial').classList.toggle('active', questKey === 'social');
+      renderQuestContent();
+    }
+
+    function renderQuestContent() {
+      const q = questData[currentQuest];
+      const rContainer = document.getElementById('questReaderContainer');
+      const qContainer = document.getElementById('questQuizContainer');
+
+      // Render Reading Chunks
+      let rHtml = `
+        <div class="reader-pane">
+          <div style="margin-bottom:20px;">
+            <h3 style="font-size:22px; font-weight:800; color:var(--text-primary);">${q.title}</h3>
+            <p style="font-size:14px; color:var(--text-secondary); margin-top:4px;">${q.subtitle}</p>
+          </div>`;
+
+      q.chunks.forEach(chunk => {
+        rHtml += `
+          <div class="reader-chunk">
+            <h4>
+              <span>${chunk.title}</span>
+              <button class="read-aloud-btn" onclick="speakText('${chunk.text.replace(/'/g, "\\'")}')">
+                🔊 Listen
+              </button>
+            </h4>
+            <p>${chunk.text}</p>
+            ${chunk.mock}
+          </div>`;
+      });
+      rHtml += `</div>`;
+      rContainer.innerHTML = rHtml;
+
+      // Render 5 Quiz Questions
+      let qHtml = `<div style="margin-top:24px;"><h4 style="font-size:18px; font-weight:800; margin-bottom:16px;">🎯 5-Question Comprehension Check:</h4>`;
+      q.quiz.forEach((item, idx) => {
+        qHtml += `
+          <div class="quiz-question-box" id="quest_q_${currentQuest}_${idx}">
+            <div class="quiz-q-title">Question ${idx + 1}: ${item.q}</div>
+            <div class="choices-row">
+              ${item.choices.map((c, cIdx) => `
+                <button type="button" class="choice-card-btn" onclick="submitQuestAnswer('${currentQuest}', ${idx}, ${cIdx}, this)">
+                  <span>${['A', 'B', 'C', 'D'][cIdx]}.</span> ${c}
+                </button>
+              `).join('')}
+            </div>
+            <div class="prob-feedback-box" id="quest_fb_${currentQuest}_${idx}"></div>
+          </div>`;
+      });
+      qHtml += `</div>`;
+      qContainer.innerHTML = qHtml;
+    }
+
+    let completedQuestQuestions = new Set();
+
+    function submitQuestAnswer(questKey, qIdx, chosenIdx, btn) {
+      const item = questData[questKey].quiz[qIdx];
+      const box = document.getElementById(`quest_q_${questKey}_${qIdx}`);
+      const fb = document.getElementById(`quest_fb_${questKey}_${qIdx}`);
+      const allBtns = box.querySelectorAll('.choice-card-btn');
+
+      if (chosenIdx === item.ans) {
+        allBtns.forEach(b => b.classList.remove('wrong'));
+        btn.classList.add('correct');
+        playCorrectSound();
+        fb.className = 'prob-feedback-box show-correct';
+        fb.innerHTML = `<span>🎉 Excellent!</span> ${item.hint}`;
+
+        const key = `${questKey}_${qIdx}`;
+        if (!completedQuestQuestions.has(key)) {
+          completedQuestQuestions.add(key);
+          addStar(1, "Reading Quest Answered!");
+        }
+      } else {
+        btn.classList.add('wrong');
+        playWrongSound();
+        fb.className = 'prob-feedback-box show-wrong';
+        fb.innerHTML = `<span>💡 Hint:</span> ${item.hint}`;
+      }
+    }
+
+    /* ==========================================
+       7. WORD STUDY & PHONICS STUDIO
+       ========================================== */
+    let currentWordCategory = 'math';
+    let dictationIndex = 0;
+
+    const vocabData = {
+      math: [
+        { word: "multiply", chunks: ["mul", "ti", "ply"], pos: "verb", def: "To add equal groups repeatedly (e.g., 2 × 6 = 12).", sentence: "We can multiply 2 times 8 to find the total shoes in 8 pairs." },
+        { word: "division", chunks: ["di", "vi", "sion"], pos: "noun", def: "Separating a whole into equal groups or sets.", sentence: "Division helps us share 18 apples equally between 2 baskets." },
+        { word: "factor", chunks: ["fac", "tor"], pos: "noun", def: "A number being multiplied by another number.", sentence: "In the equation 2 times 7 equals 14, both 2 and 7 are factors." },
+        { word: "product", chunks: ["prod", "uct"], pos: "noun", def: "The answer to a multiplication equation.", sentence: "The product of 2 and 9 is 18." },
+        { word: "quotient", chunks: ["quo", "tient"], pos: "noun", def: "The answer when dividing one number by another.", sentence: "When 16 is divided by 2, the quotient is 8." },
+        { word: "dividend", chunks: ["div", "i", "dend"], pos: "noun", def: "The total number being divided up.", sentence: "In 14 divided by 2 equals 7, 14 is the dividend." },
+        { word: "array", chunks: ["ar", "ray"], pos: "noun", def: "An arrangement of objects in orderly rows and columns.", sentence: "The desks were arranged in an array of 2 rows." },
+        { word: "equal", chunks: ["e", "qual"], pos: "adj", def: "Having the exact same amount, size, or value.", sentence: "Each of the 2 groups had an equal number of markers." }
+      ],
+      science: [
+        { word: "mechanical", chunks: ["me", "chan", "i", "cal"], pos: "adj", def: "Energy of moving objects or parts in motion.", sentence: "Pedaling your bicycle uses mechanical energy." },
+        { word: "electrical", chunks: ["e", "lec", "tri", "cal"], pos: "adj", def: "Energy carried through wires and circuits by moving electric charge.", sentence: "Electrical energy powers our smartboards and tablets." },
+        { word: "thermal", chunks: ["ther", "mal"], pos: "adj", def: "Heat energy created by moving particles.", sentence: "The warm campfire produces thermal energy." },
+        { word: "vibration", chunks: ["vi", "bra", "tion"], pos: "noun", def: "Rapid back-and-forth movement that produces sound.", sentence: "Plucking the guitar string causes a rapid vibration." },
+        { word: "energy", chunks: ["en", "er", "gy"], pos: "noun", def: "The ability to do work or cause a change in matter.", sentence: "The sun provides abundant light and thermal energy." }
+      ],
+      elar: [
+        { word: "heading", chunks: ["head", "ing"], pos: "noun", def: "A title at the top of a section announcing its main topic.", sentence: "Read the heading before starting the chapter." },
+        { word: "caption", chunks: ["cap", "tion"], pos: "noun", def: "A sentence beneath a photograph explaining the image.", sentence: "The caption under the photo explained how penguins stay warm." },
+        { word: "diagram", chunks: ["di", "a", "gram"], pos: "noun", def: "A labeled drawing showing parts or steps.", sentence: "The science diagram showed all the parts of a plant." },
+        { word: "glossary", chunks: ["glos", "sa", "ry"], pos: "noun", def: "An alphabetical dictionary in the back of a non-fiction book.", sentence: "Look up the bold word in the glossary." },
+        { word: "index", chunks: ["in", "dex"], pos: "noun", def: "Alphabetical list of topics with page numbers at the book's end.", sentence: "Check the index to find every page about volcanoes." },
+        { word: "alphabetical", chunks: ["al", "pha", "bet", "i", "cal"], pos: "adj", def: "Arranged in the order of the letters of the alphabet.", sentence: "The words in a glossary are organized in alphabetical order." }
+      ],
+      phonics: [
+        { word: "bubble", chunks: ["bub", "ble"], pos: "noun", def: "Final stable syllable -ble word.", sentence: "The soap created a colorful bubble in the air." },
+        { word: "candle", chunks: ["can", "dle"], pos: "noun", def: "Final stable syllable -dle word.", sentence: "The birthday candle glowed on the cake." },
+        { word: "table", chunks: ["ta", "ble"], pos: "noun", def: "Final stable syllable -ble word.", sentence: "Place your notebook on the study table." },
+        { word: "circle", chunks: ["cir", "cle"], pos: "noun", def: "Final stable syllable -cle word.", sentence: "Draw a neat circle around the correct answer." },
+        { word: "puddle", chunks: ["pud", "dle"], pos: "noun", def: "Final stable syllable -dle word.", sentence: "The rain created a splashy puddle on the sidewalk." },
+        { word: "simple", chunks: ["sim", "ple"], pos: "adj", def: "Final stable syllable -ple word.", sentence: "Multiplying by 2 is simple when you count by twos." }
+      ]
+    };
+
+    function setWordCategory(cat) {
+      currentWordCategory = cat;
+      document.getElementById('btnWordCatMath').classList.toggle('active', cat === 'math');
+      document.getElementById('btnWordCatScience').classList.toggle('active', cat === 'science');
+      document.getElementById('btnWordCatElar').classList.toggle('active', cat === 'elar');
+      document.getElementById('btnWordCatPhonics').classList.toggle('active', cat === 'phonics');
+
+      dictationIndex = 0;
+      renderWordStudyList();
+      updateDictationArena();
+    }
+
+    function renderWordStudyList() {
+      const container = document.getElementById('wordListCardsContainer');
+      const words = vocabData[currentWordCategory];
+      container.innerHTML = '';
+
+      words.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'word-card-item';
+        card.innerHTML = `
+          <div class="word-card-header">
+            <div>
+              <span style="font-size:18px; font-weight:800; letter-spacing:-0.01em;">${item.word}</span>
+              <span style="font-size:12px; font-style:italic; color:var(--text-secondary); margin-left:6px;">(${item.pos})</span>
+            </div>
+            <button class="read-aloud-btn" onclick="speakText('${item.word}')">
+              🔊 Blend All
+            </button>
+          </div>
+          <div class="syllable-chunk-buttons">
+            ${item.chunks.map(chunk => `
+              <button class="syl-chunk-btn" onclick="playTone(400); speakText('${chunk}')">
+                [${chunk}]
+              </button>
+            `).join('')}
+          </div>
+          <div class="word-def-text">
+            <strong>Meaning:</strong> ${item.def}<br>
+            <span style="color:var(--text-primary); font-style:italic;">"${item.sentence}"</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function updateDictationArena() {
+      const words = vocabData[currentWordCategory];
+      const target = words[dictationIndex];
+      document.getElementById('dictationWordCounter').textContent = `Word ${dictationIndex + 1} of ${words.length}`;
+      document.getElementById('dictationInput').value = '';
+      document.getElementById('dictationFeedback').textContent = '';
+      playDictationWord();
+    }
+
+    function playDictationWord() {
+      const words = vocabData[currentWordCategory];
+      const target = words[dictationIndex];
+      speakText(`Spell the word: ${target.word}`);
+    }
+
+    function playDictationSentence() {
+      const words = vocabData[currentWordCategory];
+      const target = words[dictationIndex];
+      speakText(target.sentence);
+    }
+
+    function checkDictationAnswer() {
+      const words = vocabData[currentWordCategory];
+      const target = words[dictationIndex];
+      const input = document.getElementById('dictationInput').value.trim().toLowerCase();
+      const fb = document.getElementById('dictationFeedback');
+
+      if (!input) {
+        fb.innerHTML = `<span style="color:var(--text-secondary);">Type the spelling first!</span>`;
+        return;
+      }
+
+      if (input === target.word.toLowerCase()) {
+        fb.innerHTML = `<span style="color:#10B981;">🎉 Spot-on spelling! (${target.word})</span>`;
+        playCorrectSound();
+        addStar(1, "Spelling Champion!");
+      } else {
+        fb.innerHTML = `<span style="color:#EF4444;">Not quite! Listen again and sound out the chunks: [${target.chunks.join('] [')}]</span>`;
+        playWrongSound();
+      }
+    }
+
+    function nextDictationWord() {
+      const words = vocabData[currentWordCategory];
+      dictationIndex = (dictationIndex + 1) % words.length;
+      updateDictationArena();
+    }
+
+    /* ==========================================
+       8. INITIALIZATION
+       ========================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      setProfile(currentProfile);
+      setFluencyMode('all');
+      setModelType('groups');
+      renderWordProblems();
+      switchQuest('elar');
+      setWordCategory('math');
+
+      // Keypress enter support for dictation input
+      const dictInput = document.getElementById('dictationInput');
+      if (dictInput) {
+        dictInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') checkDictationAnswer();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

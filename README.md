@@ -74,6 +74,34 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
 
 ## 📅 Weekly Smore Curriculum Updates & Changelog
 
+### November 16–20, 2026 — Dedicated Multiplication & Division Studio (`multiplication-division.html`)
+* **Live Studio Link:** [`multiplication-division.html`](./multiplication-division.html)
+* **Design Philosophy:** Standalone zero-dependency, Apple/tablet-friendly design with frosted glass header, touch-friendly tap targets, custom sound effects, and persistent twin profiles for Sanav & Sanha.
+* **Core Curriculum Modules:**
+  1. **🔢 Math: Multiplication & Division Launchpad (Focus on 2s Facts):**
+     * **Fact Fluency Arena (2s Automaticity Challenge):** Fast-paced recall challenge with a 2–3s automaticity goal. Includes real-time timer countdown bar, multiple-choice tablet tap grid, streak tracker, and automaticity bonus stars. Modes cover All 2s Facts, Multiplication (×2), and Division (÷2).
+     * **Conceptual Models Explorer:** Dynamic interactive visualizer supporting 4 core mathematical representations across factors 1 to 12:
+       * *Equal Groups:* Baskets/plates with tactile counters for skip-counting by 2s.
+       * *Arrays (Rows × Columns):* Interactive 2-row grid with clickable cell highlighting and commutative property demonstration ($2 \times N = N \times 2$).
+       * *Area Grid Model:* Proportional 2D rectangle showing length, width (2), and total square units.
+       * *Number Line Hops:* Number line with forward hops of $+2$ for multiplication and backward hops of $-2$ for division.
+     * **Problem-Solving Arena:** 6 Texas TEKS-aligned word problems (TEKS 3.4D, 3.4E, 3.4K, 3.5B-D) with interactive strip diagrams, multi-stage productive struggle hints, audio read-aloud, instant feedback, and strategy stars.
+     * **Personalized Twin Focus:**
+       * *Sanav:* Strip diagrams for missing factors ($2 \times ? = 14$) and 2-step equations.
+       * *Sanha:* Visual equal groups (baskets of 2) and part-part-whole representations.
+  2. **📖 Reading & Comprehension Quests:**
+     * Interactive chunked e-reader with Web SpeechSynthesis read-aloud and 5-question comprehension quizzes:
+       * *ELAR:* **Print Features Detective** (Table of Contents, Headings, Subheadings, Bold/Italics, Captions, Diagrams, Glossary vs. Index).
+       * *Science:* **Everyday Energy: M.E.L.T.S. in Action!** (Mechanical, Electrical, Light, Thermal, Sound with interactive energy object cards).
+       * *Social Studies:* **Reflections of Culture in Our Community** (Traditions, folktales, festivals, and Veterans Day).
+  3. **✍️ Word Study & Phonics Studio:**
+     * **Syllable Chunking & Blending:** Interactive clickable syllable chunk buttons (`[mul] [ti] [ply]`, `[me] [chan] [i] [cal]`, `[glos] [sa] [ry]`, `[bub] [ble]`) with speech synthesis for individual chunks and full word blending.
+     * **Dictation Arena:** Audio-prompted spelling challenge ("Listen & Spell") with target sentence context and instant feedback across Math, Science, ELAR, and Phonics categories.
+  4. **🔄 Hub Integration & Navigation:**
+     * Prominent hero banner pills and top navigation buttons added to `index.html`.
+     * Seamless back navigation to `index.html` from `multiplication-division.html`.
+     * Star rewards persistently synchronized with `stars_sanav` and `stars_sanha` in `localStorage`.
+
 ### November 17, 2026 — Apple-Style Powerful Patterns Studio (`-le` Final Stable Syllables)
 * **Source:** Classroom *Powerful Patterns Practice* Phonics & Fluency Sheet
 * **Modules Added / Updated:**
