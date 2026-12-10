@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>⌨️ Typing Power-Up — Sanav & Sanha's 3rd Grade Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-canvas: #F5F5F7;
+    --bg-surface: #FFFFFF;
+    --bg-glass: rgba(255, 255, 255, 0.88);
+    --bg-subtle: #F2F2F7;
+    --text-primary: #1D1D1F;
+    --text-secondary: #6E6E73;
+    --text-tertiary: #86868B;
+    --accent-blue: #0071E3;
+    --accent-blue-soft: rgba(0, 113, 227, 0.1);
+    --accent-teal: #00C7BE;
+    --accent-green: #34C759;
+    --accent-green-soft: rgba(52, 199, 89, 0.12);
+    --accent-amber: #FF9500;
+    --accent-amber-soft: rgba(255, 149, 0, 0.14);
+    --accent-pink: #FF2D55;
+    --accent-red: #FF3B30;
+    --border-hairline: rgba(0, 0, 0, 0.08);
+    --shadow-card: 0 10px 32px -10px rgba(0, 0, 0, 0.06), 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+    --radius-xl: 26px;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-pill: 999px;
+    --theme-active: var(--accent-green);
+    --theme-soft: var(--accent-green-soft);
+    --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Nunito", sans-serif;
+  }
+  body.sanha-active { --theme-active: #9333EA; --theme-soft: rgba(147, 51, 234, 0.12); --bg-canvas: #FAF5FF; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+  body { font-family: var(--font-main); background-color: var(--bg-canvas); color: var(--text-primary); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+
+  .top-nav { position: sticky; top: 0; z-index: 100; background: var(--bg-glass); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border-hairline); padding: 12px 24px; }
+  .top-nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-primary); }
+  .brand-icon { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #34C759 0%, #30B0C7 100%); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; box-shadow: 0 4px 12px rgba(52,199,89,0.25); }
+  body.sanha-active .brand-icon { background: linear-gradient(135deg, #9333EA 0%, #FF2D55 100%); box-shadow: 0 4px 12px rgba(147,51,234,0.25); }
+  .brand-text h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-text span { display: block; font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+
+  .profile-switch-bar { display: inline-flex; background: var(--bg-subtle); padding: 4px; border-radius: var(--radius-pill); border: 1px solid var(--border-hairline); gap: 4px; }
+  .profile-pill-btn { border: none; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 14px; font-weight: 600; padding: 7px 16px; border-radius: var(--radius-pill); cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .profile-pill-btn.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+  .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .hub-link { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-surface); border: 1px solid var(--border-hairline); padding: 7px 14px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; color: var(--text-primary); text-decoration: none; }
+  .star-metric-pill { display: inline-flex; align-items: center; gap: 6px; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; padding: 7px 14px; border-radius: var(--radius-pill); font-weight: 700; font-size: 13.5px; }
+  .streak-pill { display: inline-flex; align-items: center; gap: 6px; background: #FFF1EB; border: 1px solid #FFD2BB; color: #B9400A; padding: 7px 14px; border-radius: var(--radius-pill); font-weight: 700; font-size: 13.5px; }
+
+  main.studio-main { flex: 1; max-width: 1120px; width: 100%; margin: 0 auto; padding: 24px 20px 80px; }
+
+  .welcome-card { background: var(--bg-surface); border-radius: var(--radius-xl); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-card); padding: 28px 32px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; position: relative; overflow: hidden; }
+  .welcome-card::before { content: ""; position: absolute; top: 0; left: 0; width: 6px; height: 100%; background: linear-gradient(180deg, #34C759, #30B0C7); }
+  body.sanha-active .welcome-card::before { background: linear-gradient(180deg, #9333EA, #FF2D55); }
+  .welcome-info h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .welcome-info p { font-size: 14px; color: var(--text-secondary); max-width: 640px; }
+  .profile-focus-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--theme-soft); color: var(--theme-active); padding: 8px 16px; border-radius: var(--radius-pill); font-weight: 700; font-size: 13px; white-space: nowrap; }
+
+  .section-nav-pills { display: flex; gap: 6px; background: var(--bg-surface); padding: 6px; border-radius: var(--radius-pill); border: 1px solid var(--border-hairline); margin-bottom: 24px; overflow-x: auto; }
+  .sec-tab-btn { flex: 1; min-width: 140px; border: none; background: transparent; font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--text-secondary); padding: 10px 14px; border-radius: var(--radius-pill); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+  .sec-tab-btn.active { background: var(--theme-active); color: #fff; }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .module-card { background: var(--bg-surface); border-radius: var(--radius-xl); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-card); padding: 28px; margin-bottom: 20px; }
+  @media (max-width: 640px) { .module-card { padding: 18px 16px; } }
+  .module-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+  .module-title-group h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+  .module-title-group p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+  .tp-touch-note { background: var(--accent-amber-soft); border: 1px solid #FFD9A8; color: #92400E; padding: 10px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+
+  /* Tips grid */
+  .tp-tips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 640px) { .tp-tips-grid { grid-template-columns: 1fr; } }
+  .tp-tip-card { background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 14px 16px; font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
+  .tp-tip-card .emoji { font-size: 20px; }
+
+  .tp-cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 18px 0; }
+  .tp-cta-btn { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #0071E3 0%, #00C7BE 100%); color: #fff; font-weight: 800; font-size: 17px; padding: 16px 28px; border-radius: var(--radius-pill); text-decoration: none; box-shadow: 0 8px 20px -6px rgba(0,113,227,0.4); min-height: 56px; }
+  .tp-reward-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tp-reward-link { display: inline-flex; align-items: center; gap: 8px; background: #FFF8E8; border: 1px solid #FDE9B0; color: #92400E; font-weight: 700; font-size: 13.5px; padding: 10px 16px; border-radius: var(--radius-pill); text-decoration: none; min-height: 44px; }
+
+  /* Keyboard + hands */
+  .tp-kb-wrap { display: inline-flex; flex-direction: column; gap: 6px; padding: 14px; background: var(--bg-canvas); border-radius: var(--radius-lg); border: 1px solid var(--border-hairline); }
+  .tp-kb-row { display: flex; gap: 5px; justify-content: center; }
+  .tp-key { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; text-transform: uppercase; color: #fff; background: #C7C7CC; position: relative; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .tp-key-bump::after { content: ""; position: absolute; bottom: 4px; width: 10px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.85); }
+  .tp-key-home { box-shadow: inset 0 0 0 2px rgba(255,255,255,0.6); }
+  .tp-key-active { transform: scale(1.18) translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.25); z-index: 2; }
+  .tp-key-space { width: 220px; text-transform: none; font-size: 12px; }
+  @media (max-width: 640px) { .tp-key { width: 28px; height: 28px; font-size: 11px; } .tp-key-space { width: 150px; } }
+
+  .tp-hands-wrap { display: flex; gap: 28px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .tp-hand-label { font-size: 12px; font-weight: 700; color: var(--text-secondary); text-align: center; margin-bottom: 6px; }
+  .tp-hand-fingers { display: flex; gap: 8px; }
+  .tp-finger-dot { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: transform 0.15s ease; }
+  .tp-finger-active { transform: scale(1.4); box-shadow: 0 0 0 4px rgba(0,0,0,0.08); }
+
+  .tp-finger-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tp-legend-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); background: var(--bg-canvas); border-radius: var(--radius-pill); padding: 4px 10px; }
+  .tp-legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* Lesson path */
+  .tp-lesson-path { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; }
+  .tp-lesson-chip { flex: 0 0 auto; min-width: 128px; border-radius: var(--radius-md); padding: 12px 14px; text-align: center; cursor: pointer; border: 2px solid transparent; background: var(--bg-canvas); font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+  .tp-lesson-chip.unlocked { background: var(--theme-soft); color: var(--theme-active); }
+  .tp-lesson-chip.active-lesson { border-color: var(--theme-active); }
+  .tp-lesson-chip.locked { opacity: 0.45; cursor: not-allowed; }
+  .tp-lesson-chip.done { background: var(--accent-green-soft); color: #1F8A3D; }
+
+  /* Drill */
+  .tp-drill-display { font-size: 26px; letter-spacing: 1px; line-height: 1.8; padding: 20px; background: var(--bg-canvas); border-radius: var(--radius-lg); min-height: 70px; word-wrap: break-word; }
+  @media (max-width: 640px) { .tp-drill-display { font-size: 19px; } }
+  .tp-char { color: var(--text-tertiary); }
+  .tp-char-correct { color: var(--accent-green); }
+  .tp-char-wrong { color: var(--accent-red); background: rgba(255,59,48,0.12); border-radius: 3px; }
+  .tp-drill-input { width: 100%; font-size: 20px; padding: 14px 16px; border-radius: var(--radius-md); border: 2px solid var(--border-hairline); margin-top: 12px; font-family: inherit; min-height: 54px; }
+  .tp-drill-input:focus { outline: none; border-color: var(--theme-active); }
+
+  .tp-stat-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  .tp-stat-pill { background: var(--bg-canvas); border-radius: var(--radius-md); padding: 10px 16px; font-size: 13px; font-weight: 700; color: var(--text-primary); border: 1px solid var(--border-hairline); min-width: 110px; text-align: center; }
+  .tp-stat-pill span.big { display: block; font-size: 22px; font-weight: 800; color: var(--theme-active); }
+
+  .tp-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1D1D1F; color: #fff; padding: 12px 22px; border-radius: var(--radius-pill); font-weight: 700; font-size: 14px; z-index: 300; box-shadow: 0 10px 30px rgba(0,0,0,0.25); display: none; }
+
+  .tp-celebrate { text-align: center; padding: 30px 10px; }
+  .tp-celebrate .big-emoji { font-size: 56px; }
+
+  .tp-badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  .tp-badge { flex: 0 0 auto; width: 84px; text-align: center; padding: 10px 6px; border-radius: var(--radius-md); background: var(--bg-canvas); color: var(--text-tertiary); font-size: 11.5px; font-weight: 700; opacity: 0.55; }
+  .tp-badge-earned { background: linear-gradient(135deg,#FFE27A,#FFC53D); color: #92400E; opacity: 1; box-shadow: 0 4px 12px rgba(255,197,61,0.4); }
+  .tp-badge .badge-emoji { font-size: 22px; display: block; margin-bottom: 4px; }
+
+  .tp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  .tp-table th, .tp-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-hairline); }
+  .tp-table th { color: var(--text-secondary); font-weight: 700; font-size: 12px; text-transform: uppercase; }
+
+  .tp-bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 140px; margin-top: 10px; overflow-x: auto; padding-bottom: 4px; }
+  .tp-bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 26px; }
+  .tp-bar { width: 18px; border-radius: 4px 4px 0 0; background: var(--theme-active); }
+  .tp-bar-label { font-size: 9.5px; color: var(--text-tertiary); margin-top: 4px; white-space: nowrap; }
+
+  .tp-heat-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
+  .tp-heat-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+
+  .tp-select { font-family: inherit; font-size: 14px; padding: 10px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-hairline); background: var(--bg-surface); min-height: 44px; }
+  .tp-textarea { width: 100%; min-height: 90px; font-family: inherit; font-size: 14px; padding: 10px; border-radius: var(--radius-md); border: 1px solid var(--border-hairline); margin-top: 8px; }
+  .tp-action-btn { background: var(--theme-active); color: #fff; border: none; font-weight: 700; font-size: 14px; padding: 12px 20px; border-radius: var(--radius-pill); cursor: pointer; min-height: 44px; }
+  .tp-ghost-btn { background: var(--bg-canvas); color: var(--text-primary); border: 1px solid var(--border-hairline); font-weight: 700; font-size: 14px; padding: 12px 20px; border-radius: var(--radius-pill); cursor: pointer; min-height: 44px; }
+
+  .tp-parent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .tp-parent-grid { grid-template-columns: 1fr; } }
+  .tp-parent-card { background: var(--bg-canvas); border-radius: var(--radius-lg); border: 1px solid var(--border-hairline); padding: 18px; }
+  .tp-parent-card h4 { font-size: 15px; margin-bottom: 10px; }
+  .tp-suggestion { font-size: 13.5px; padding: 8px 0; border-top: 1px dashed var(--border-hairline); }
+  .tp-ai-output { white-space: pre-wrap; font-size: 13.5px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 14px; margin-top: 10px; min-height: 40px; }
+
+  .tp-lesson-lines { display: flex; flex-direction: column; gap: 10px; }
+  .tp-line-result { font-size: 12.5px; font-weight: 700; color: var(--accent-green); }
+  .tp-eyes-up { background: var(--accent-blue-soft); color: #0A4E99; padding: 8px 14px; border-radius: var(--radius-md); font-size: 12.5px; font-weight: 700; display: inline-block; margin-bottom: 10px; }
+
+  @media (max-width: 768px) { .section-nav-pills { flex-wrap: nowrap; } }
+</style>
+</head>
+<body>
+
+<canvas id="tpConfetti" style="position:fixed; inset:0; pointer-events:none; z-index:250; display:none;"></canvas>
+
+<header class="top-nav">
+  <div class="top-nav-inner">
+    <a href="./index.html" class="brand" title="Return to Main Learning Hub">
+      <div class="brand-icon">⌨️</div>
+      <div class="brand-text">
+        <h1>Typing Power-Up</h1>
+        <span>10 minutes a day with TypingClub + Finger School + Coach</span>
+      </div>
+    </a>
+
+    <div class="profile-switch-bar" aria-label="Profile Switcher">
+      <button type="button" class="profile-pill-btn active" id="btnProfileSanav" onclick="setProfile('sanav')"><span>👦</span> Sanav</button>
+      <button type="button" class="profile-pill-btn" id="btnProfileSanha" onclick="setProfile('sanha')"><span>👧</span> Sanha</button>
+    </div>
+
+    <div class="nav-actions">
+      <a href="./index.html" class="hub-link"><span>←</span> Main Hub</a>
+      <div class="streak-pill" id="streakPill">🔥 0-day streak</div>
+      <div class="star-metric-pill" title="Total Stars Earned"><span>⭐</span><span id="starCounter">0 Stars</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="studio-main">
+
+  <section class="welcome-card">
+    <div class="welcome-info">
+      <h2 id="welcomeTitle">Welcome, Super Sanav! 🚀</h2>
+      <p id="welcomeDescription">Ten minutes a day on home row, Finger School, and Coach's Practice adds up fast — fingers find keys without looking, accuracy before speed!</p>
+    </div>
+    <div class="profile-focus-badge" id="nextStepBadge"><span>🧭</span><span id="nextStepText">Today: start with Finger School, Lesson 1!</span></div>
+  </section>
+
+  <nav class="section-nav-pills" aria-label="Typing Power-Up Modules">
+    <button type="button" class="sec-tab-btn active" onclick="tpSwitchTab('today')"><span>✨</span> Today's 10</button>
+    <button type="button" class="sec-tab-btn" onclick="tpSwitchTab('fingerschool')"><span>🖐️</span> Finger School</button>
+    <button type="button" class="sec-tab-btn" onclick="tpSwitchTab('practice')"><span>⌨️</span> Free Practice</button>
+    <button type="button" class="sec-tab-btn" onclick="tpSwitchTab('coach')"><span>🧭</span> Coach's Practice</button>
+    <button type="button" class="sec-tab-btn" onclick="tpSwitchTab('speed')"><span>⏱️</span> Speed Check</button>
+    <button type="button" class="sec-tab-btn" onclick="tpSwitchTab('parent')"><span>👪</span> Parent View</button>
+  </nav>
+
+  <!-- ============ TAB: TODAY'S 10 ============ -->
+  <section class="tab-pane active" id="paneToday">
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-title-group">
+          <h3><span>✨</span> Today's 10 Minutes</h3>
+          <p>Same three steps every day: a quick warm-up, your TypingClub lesson, then a fun reward round.</p>
+        </div>
+      </div>
+      <div class="tp-tips-grid">
+        <div class="tp-tip-card"><span class="emoji">🏠</span><div><strong>Home row home base:</strong> Left hand on A S D F, right hand on J K L ;. Feel the bumps on F and J!</div></div>
+        <div class="tp-tip-card"><span class="emoji">👀</span><div><strong>Eyes on the screen:</strong> Not on your fingers! Your fingers will learn to find keys on their own.</div></div>
+        <div class="tp-tip-card"><span class="emoji">🎯</span><div><strong>Accuracy before speed:</strong> Typing it right matters more than typing it fast. Speed comes later!</div></div>
+        <div class="tp-tip-card"><span class="emoji">🪑</span><div><strong>Sit up straight:</strong> Feet on the floor, back straight, wrists floating above the keys.</div></div>
+      </div>
+
+      <div class="tp-cta-row">
+        <a href="https://www.typingclub.com/" target="_blank" rel="noopener" class="tp-cta-btn"><span>⌨️</span> Open TypingClub (do your lesson!)</a>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">After your TypingClub lesson, pick a reward round:</p>
+      <div class="tp-reward-row">
+        <a href="https://www.nitrotype.com/" target="_blank" rel="noopener" class="tp-reward-link"><span>🏎️</span> Nitro Type (reward!)</a>
+        <a href="https://zty.pe/" target="_blank" rel="noopener" class="tp-reward-link"><span>🚀</span> ZType (reward!)</a>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-title-group">
+          <h3><span>🏠</span> Home Row Finger Chart</h3>
+          <p>Every key's color shows which finger presses it. Find the bumps on F and J without looking!</p>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:center;">
+        <div class="tp-kb-wrap" id="tpTodayKeyboard"></div>
+      </div>
+      <div class="tp-hands-wrap" id="tpTodayHands"></div>
+      <div class="tp-finger-legend" id="tpTodayLegend"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB: FINGER SCHOOL ============ -->
+  <section class="tab-pane" id="paneFingerschool">
+    <div id="tpFsTouchNote"></div>
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-title-group">
+          <h3><span>🖐️</span> Finger School</h3>
+          <p>Learn correct finger placement one key at a time. Score 90%+ on a lesson to unlock the next one!</p>
+        </div>
+      </div>
+      <div class="tp-lesson-path" id="tpLessonPath"></div>
+      <div id="tpLessonBody"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB: FREE PRACTICE ============ -->
+  <section class="tab-pane" id="panePractice">
+    <div id="tpPracticeTouchNote"></div>
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-title-group">
+          <h3><span>⌨️</span> Free Practice</h3>
+          <p>Pick a word list and type each word or sentence as it appears.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <select class="tp-select" id="tpListSelect" onchange="tpOnListChange()"></select>
+        <button type="button" class="tp-ghost-btn" onclick="tpStartPractice()">▶ Start / Restart List</button>
+      </div>
+      <div id="tpCustomListArea" style="display:none; margin-top:14px;">
+        <p style="font-size:12.5px; color:var(--text-secondary);">Ask a grown-up to paste a word list here (one word or short sentence per line):</p>
+        <textarea class="tp-textarea" id="tpCustomTextarea" placeholder="e.g.&#10;elapsed&#10;diagram&#10;The cat sat on the mat."></textarea>
+        <button type="button" class="tp-action-btn" style="margin-top:8px;" onclick="tpSaveCustomList()">💾 Save My List</button>
+      </div>
+
+      <div id="tpPracticeArea" style="margin-top:18px; display:none;">
+        <div class="tp-stat-row">
+          <div class="tp-stat-pill">Word <span class="big" id="tpPracticeWordIdx">0/0</span></div>
+          <div class="tp-stat-pill">Live WPM <span class="big" id="tpPracticeWpm">0</span></div>
+          <div class="tp-stat-pill">Accuracy <span class="big" id="tpPracticeAcc">100%</span></div>
+        </div>
+        <div class="tp-drill-display" id="tpPracticeDisplay"></div>
+        <input type="text" class="tp-drill-input" id="tpPracticeInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the word or sentence above...">
+      </div>
+      <div id="tpPracticeCelebrate"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB: COACH'S PRACTICE ============ -->
+  <section class="tab-pane" id="paneCoach">
+    <div id="tpCoachTouchNote"></div>
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-title-group">
+          <h3><span>🧭</span> Weak-Spot Map</h3>
+          <p>Green = strong, yellow = practice more, red = needs work. Gray = not enough tries yet.</p>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:center;">
+        <div class="tp-kb-wrap" id="tpHeatKeyboard"></div>
+      </div>
+      <div class="tp-heat-legend">
+        <span><span class="tp-heat-dot" style="background:#34C759;"></span>Strong</span>
+        <span><span class="tp-heat-dot" style="background:#FFD60A;"></span>Practice more</span>
+        <span><span class="tp-heat-dot" style="background:#FF3B30;"></span>Needs work</span>
+        <span><span class="tp-heat-dot" style="background:#E5E5EA;"></span>Not tried yet</span>
+      </div>
+      <p style="margin-top:14px; font-size:14px; font-weight:700;" id="tpFingerMsg"></p>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-title-group">
+          <h3><span>🎯</span> Coach's Practice</h3>
+          <p>A short drill built just for you: mostly your tricky keys, plus some mixed review.</p>
+        </div>
+      </div>
+      <button type="button" class="tp-action-btn" onclick="tpStartCoachSession()">▶ Start Coach's Practice</button>
+      <div id="tpCoachArea" style="margin-top:18px; display:none;">
+        <div class="tp-stat-row">
+          <div class="tp-stat-pill">Word <span class="big" id="tpCoachWordIdx">0/0</span></div>
+          <div class="tp-stat-pill">Accuracy <span class="big" id="tpCoachAcc">100%</span></div>
+        </div>
+        <div class="tp-drill-display" id="tpCoachDisplay"></div>
+        <input type="text" class="tp-drill-input" id="tpCoachInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the word above...">
+      </div>
+      <div id="tpCoachCelebrate"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB: SPEED CHECK ============ -->
+  <section class="tab-pane" id="paneSpeed">
+    <div id="tpSpeedTouchNote"></div>
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-title-group">
+          <h3><span>⏱️</span> 1-Minute Speed Check</h3>
+          <p>Who's typing? Press start, type for 60 seconds, see your words-per-minute and accuracy.</p>
+        </div>
+      </div>
+      <div class="profile-switch-bar" style="margin-bottom:14px;">
+        <button type="button" class="profile-pill-btn active" id="speedBtnSanav" onclick="setProfile('sanav')"><span>👦</span> Sanav</button>
+        <button type="button" class="profile-pill-btn" id="speedBtnSanha" onclick="setProfile('sanha')"><span>👧</span> Sanha</button>
+      </div>
+      <div class="tp-stat-row">
+        <div class="tp-stat-pill">Time Left <span class="big" id="tpSpeedTimer">1:00</span></div>
+        <div class="tp-stat-pill">Live WPM <span class="big" id="tpSpeedWpm">0</span></div>
+        <div class="tp-stat-pill">Accuracy <span class="big" id="tpSpeedAcc">100%</span></div>
+      </div>
+      <button type="button" class="tp-action-btn" id="tpSpeedStartBtn" onclick="tpStartSpeedCheck()">▶ Start 1-Minute Check</button>
+      <div class="tp-drill-display" id="tpSpeedDisplay" style="margin-top:14px;"></div>
+      <input type="text" class="tp-drill-input" id="tpSpeedInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" disabled placeholder="Press Start first...">
+      <div id="tpSpeedCelebrate"></div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-title-group">
+          <h3><span>🏅</span> Goal Badges</h3>
+          <p>Realistic 3rd grade goals — most kids reach 15 WPM after 6-8 weeks, 20-25 by the end of the year!</p>
+        </div>
+      </div>
+      <div class="tp-badge-row" id="tpBadgeRow"></div>
+      <div class="tp-badge-row" id="tpAccBadgeRow"></div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-title-group">
+          <h3><span>📊</span> Weekly Tracker</h3>
+          <p>Your last results, saved only on this device.</p>
+        </div>
+      </div>
+      <div class="tp-bar-chart" id="tpSpeedChart"></div>
+      <table class="tp-table" id="tpSpeedTable"></table>
+    </div>
+  </section>
+
+  <!-- ============ TAB: PARENT VIEW ============ -->
+  <section class="tab-pane" id="paneParent">
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-title-group">
+          <h3><span>👪</span> Parent View</h3>
+          <p>A plain-language weekly summary for each twin. All data stays on this device.</p>
+        </div>
+      </div>
+      <div class="tp-parent-grid" id="tpParentGrid"></div>
+    </div>
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-title-group">
+          <h3><span>🤖</span> Ask AI for Next Week's Plan (optional)</h3>
+          <p>Reuses the same Gemini key from the main hub's Parent AI Settings (⚙️). Sends only anonymous numbers — no names, no typed text.</p>
+        </div>
+      </div>
+      <button type="button" class="tp-ghost-btn" onclick="askAiWeeklyPlan()">🤖 Ask AI for Next Week's Plan</button>
+      <div class="tp-ai-output" id="tpAiPlanOutput">No plan yet.</div>
+    </div>
+  </section>
+
+</main>
+
+<div class="tp-toast" id="tpToast"></div>
+
+<script src="vocabulary-data.js"></script>
+<script>
+/* =========================================================
+   1. FINGER / KEYBOARD DATA
+   ========================================================= */
+const FINGER_COLORS = { lp:'#FF3B30', lr:'#FF9500', lm:'#FFCC00', li:'#34C759', ri:'#0071E3', rm:'#5856D6', rr:'#AF52DE', rp:'#FF2D55', rt:'#8E8E93' };
+const FINGER_NAMES = { lp:'Left Pinky', lr:'Left Ring', lm:'Left Middle', li:'Left Index', ri:'Right Index', rm:'Right Middle', rr:'Right Ring', rp:'Right Pinky', rt:'Thumb' };
+const KEY_FINGER = {
+  'q':'lp','a':'lp','z':'lp',
+  'w':'lr','s':'lr','x':'lr',
+  'e':'lm','d':'lm','c':'lm',
+  'r':'li','t':'li','f':'li','g':'li','v':'li','b':'li',
+  'y':'ri','u':'ri','h':'ri','j':'ri','n':'ri','m':'ri',
+  'i':'rm','k':'rm',',':'rm',
+  'o':'rr','l':'rr','.':'rr',
+  'p':'rp',';':'rp','/':'rp',
+  ' ':'rt'
+};
+const HOME_ROW = ['a','s','d','f','j','k','l',';'];
+const KB_ROWS = [
+  ['q','w','e','r','t','y','u','i','o','p'],
+  ['a','s','d','f','g','h','j','k','l',';'],
+  ['z','x','c','v','b','n','m',',','.','/']
+];
+
+function buildKeyboard(containerId, mode, highlightKey, introducedKeys) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = '';
+  KB_ROWS.forEach(row => {
+    const rowEl = document.createElement('div');
+    rowEl.className = 'tp-kb-row';
+    row.forEach(ch => {
+      const keyEl = document.createElement('div');
+      keyEl.className = 'tp-key';
+      keyEl.textContent = ch;
+      if (HOME_ROW.includes(ch)) keyEl.classList.add('tp-key-home');
+      if (ch === 'f' || ch === 'j') keyEl.classList.add('tp-key-bump');
+      if (highlightKey === ch) keyEl.classList.add('tp-key-active');
+      styleKey(keyEl, ch, mode, introducedKeys);
+      rowEl.appendChild(keyEl);
+    });
+    el.appendChild(rowEl);
+  });
+  const spaceRow = document.createElement('div');
+  spaceRow.className = 'tp-kb-row';
+  const spaceKey = document.createElement('div');
+  spaceKey.className = 'tp-key tp-key-space';
+  spaceKey.textContent = 'space';
+  if (highlightKey === ' ') spaceKey.classList.add('tp-key-active');
+  spaceKey.style.background = FINGER_COLORS.rt;
+  spaceRow.appendChild(spaceKey);
+  el.appendChild(spaceRow);
+}
+
+function styleKey(keyEl, ch, mode, introducedKeys) {
+  if (mode === 'heat') {
+    const rate = keyErrorRate(ch);
+    if (rate === null) { keyEl.style.background = '#E5E5EA'; keyEl.style.color = '#1D1D1F'; }
+    else if (rate <= 0.1) { keyEl.style.background = '#34C759'; }
+    else if (rate <= 0.3) { keyEl.style.background = '#FFD60A'; keyEl.style.color = '#1D1D1F'; }
+    else { keyEl.style.background = '#FF3B30'; }
+  } else if (mode === 'lesson') {
+    const finger = KEY_FINGER[ch];
+    const known = introducedKeys && introducedKeys.includes(ch);
+    keyEl.style.background = known ? FINGER_COLORS[finger] : '#E5E5EA';
+    keyEl.style.color = known ? '#fff' : '#AEAEB2';
+  } else {
+    const finger = KEY_FINGER[ch];
+    keyEl.style.background = FINGER_COLORS[finger] || '#C7C7CC';
+  }
+}
+
+function buildHands(containerId, activeKey) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = '';
+  const activeFinger = activeKey ? KEY_FINGER[activeKey] : null;
+  const makeHand = (fingers, label) => {
+    const hand = document.createElement('div');
+    const title = document.createElement('div');
+    title.className = 'tp-hand-label';
+    title.textContent = label;
+    hand.appendChild(title);
+    const row = document.createElement('div');
+    row.className = 'tp-hand-fingers';
+    fingers.forEach(f => {
+      const dot = document.createElement('div');
+      dot.className = 'tp-finger-dot';
+      dot.style.background = FINGER_COLORS[f];
+      dot.title = FINGER_NAMES[f];
+      if (f === activeFinger) dot.classList.add('tp-finger-active');
+      row.appendChild(dot);
+    });
+    hand.appendChild(row);
+    return hand;
+  };
+  el.appendChild(makeHand(['lp','lr','lm','li','rt'], '✋ Left Hand'));
+  el.appendChild(makeHand(['rt','ri','rm','rr','rp'], '🤚 Right Hand'));
+}
+
+function buildFingerLegend(containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = '';
+  Object.keys(FINGER_NAMES).forEach(f => {
+    const chip = document.createElement('span');
+    chip.className = 'tp-legend-chip';
+    chip.innerHTML = `<span class="tp-legend-dot" style="background:${FINGER_COLORS[f]};"></span>${FINGER_NAMES[f]}`;
+    el.appendChild(chip);
+  });
+}
+
+/* =========================================================
+   2. PROFILE / GLOBAL STATE
+   ========================================================= */
+let currentProfile = safeGet('active_child') || 'sanav';
+let stars = { sanav: parseInt(safeGet('stars_sanav') || '0', 10), sanha: parseInt(safeGet('stars_sanha') || '0', 10) };
+let coachData = loadCoach(currentProfile);
+let lastTypedChar = null;
+
+function safeGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+function safeSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+function safeGetJSON(key, fallback) { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; } }
+function safeSetJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+
+function setProfile(profile) {
+  currentProfile = profile;
+  safeSet('active_child', profile);
+  coachData = loadCoach(profile);
+  lastTypedChar = null;
+  const isSanha = profile === 'sanha';
+  document.body.classList.toggle('sanha-active', isSanha);
+  ['btnProfileSanav','speedBtnSanav'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.toggle('active', !isSanha); });
+  ['btnProfileSanha','speedBtnSanha'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.toggle('active', isSanha); });
+  document.getElementById('welcomeTitle').textContent = isSanha ? 'Welcome, Stellar Sanha! ✨' : 'Welcome, Super Sanav! 🚀';
+  document.getElementById('starCounter').textContent = `${stars[profile]} Stars`;
+  renderAllDynamic();
+}
+
+function addStar(amount, reason) {
+  stars[currentProfile] += amount;
+  safeSet(`stars_${currentProfile}`, stars[currentProfile]);
+  document.getElementById('starCounter').textContent = `${stars[currentProfile]} Stars`;
+  showToast(`+${amount} Star! ${reason || 'Great job!'}`);
+}
+
+function showToast(msg, ms) {
+  const t = document.getElementById('tpToast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(t._hideTimer);
+  t._hideTimer = setTimeout(() => { t.style.display = 'none'; }, ms || 2200);
+}
+
+function isTouchOnly() {
+  try { return window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(pointer: fine)').matches; }
+  catch (e) { return false; }
+}
+function touchNoteHTML() {
+  return '<div class="tp-touch-note">⌨️ This works best with a real keyboard plugged in or an on-screen keyboard open. On a touch-only device, typing may feel slow — that\'s okay, keep exploring the tips and keyboard chart!</div>';
+}
+
+/* =========================================================
+   3. TAB SWITCHING
+   ========================================================= */
+const TP_TABS = ['today','fingerschool','practice','coach','speed','parent'];
+function tpSwitchTab(tabId) {
+  TP_TABS.forEach((id, idx) => {
+    document.querySelectorAll('.sec-tab-btn')[idx].classList.toggle('active', id === tabId);
+    document.getElementById('pane' + capitalize(id)).classList.toggle('active', id === tabId);
+  });
+  window.tpOnWordBoundary = null;
+  window.tpOnProgress = null;
+  window.tpOnLiveUpdate = null;
+  ['tpFsInput', 'tpPracticeInput', 'tpCoachInput'].forEach(id => { const el = document.getElementById(id); if (el) el.oninput = null; });
+  if (tabId === 'fingerschool') { renderLessonPath(); openLesson(currentFsLessonIdx()); document.getElementById('tpFsTouchNote').innerHTML = isTouchOnly() ? touchNoteHTML() : ''; }
+  if (tabId === 'practice') { document.getElementById('tpPracticeTouchNote').innerHTML = isTouchOnly() ? touchNoteHTML() : ''; }
+  if (tabId === 'coach') { renderHeatMap(); document.getElementById('tpCoachTouchNote').innerHTML = isTouchOnly() ? touchNoteHTML() : ''; }
+  if (tabId === 'speed') { renderSpeedTab(); document.getElementById('tpSpeedTouchNote').innerHTML = isTouchOnly() ? touchNoteHTML() : ''; }
+  if (tabId === 'parent') { renderParentView(); }
+}
+function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+/* =========================================================
+   4. SMART COACH DATA TRACKING
+   ========================================================= */
+function loadCoach(child) {
+  return safeGetJSON('typing_coach_' + child, { keys: {}, pairs: {}, fingers: {}, streakDays: 0, lastPracticeDate: null, minutesByDate: {} });
+}
+function saveCoach(child, data) { safeSetJSON('typing_coach_' + child, data); }
+
+function recordKeystroke(expected, typed, correct, dtMs) {
+  if (!expected) return;
+  const k = expected.toLowerCase();
+  if (!coachData.keys[k]) coachData.keys[k] = { attempts: 0, errors: 0, recentAcc: [], mastered: false, sessionAttempts: 0, sessionErrors: 0 };
+  const ks = coachData.keys[k];
+  ks.attempts++;
+  ks.sessionAttempts = (ks.sessionAttempts || 0) + 1;
+  if (!correct) { ks.errors++; ks.sessionErrors = (ks.sessionErrors || 0) + 1; }
+  const finger = KEY_FINGER[k];
+  if (finger) {
+    if (!coachData.fingers[finger]) coachData.fingers[finger] = { attempts: 0, errors: 0 };
+    coachData.fingers[finger].attempts++;
+    if (!correct) coachData.fingers[finger].errors++;
+  }
+  if (lastTypedChar) {
+    const pair = lastTypedChar + k;
+    if (!coachData.pairs[pair]) coachData.pairs[pair] = { attempts: 0, errors: 0 };
+    coachData.pairs[pair].attempts++;
+    if (!correct) coachData.pairs[pair].errors++;
+  }
+  lastTypedChar = k;
+  saveCoach(currentProfile, coachData);
+}
+
+function closeCoachSession() {
+  Object.keys(coachData.keys).forEach(k => {
+    const ks = coachData.keys[k];
+    if (ks.sessionAttempts >= 4) {
+      const acc = Math.round(((ks.sessionAttempts - ks.sessionErrors) / ks.sessionAttempts) * 100);
+      ks.recentAcc = (ks.recentAcc || []).concat(acc).slice(-3);
+      ks.mastered = ks.recentAcc.length >= 3 && ks.recentAcc.every(a => a >= 95);
+    }
+    ks.sessionAttempts = 0; ks.sessionErrors = 0;
+  });
+  saveCoach(currentProfile, coachData);
+}
+
+function markPracticeSession(minutes) {
+  const today = new Date().toISOString().slice(0, 10);
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  if (coachData.lastPracticeDate !== today) {
+    coachData.streakDays = (coachData.lastPracticeDate === yesterday) ? (coachData.streakDays || 0) + 1 : 1;
+    coachData.lastPracticeDate = today;
+  }
+  coachData.minutesByDate = coachData.minutesByDate || {};
+  coachData.minutesByDate[today] = (coachData.minutesByDate[today] || 0) + minutes;
+  saveCoach(currentProfile, coachData);
+  document.getElementById('streakPill').textContent = `🔥 ${coachData.streakDays || 0}-day streak`;
+}
+
+function keyErrorRate(k) {
+  const ks = coachData.keys[k];
+  if (!ks || ks.attempts < 4) return null;
+  return ks.errors / ks.attempts;
+}
+function getWeakKeys(limit) {
+  const letters = Object.keys(KEY_FINGER).filter(c => /[a-z]/.test(c));
+  const scored = letters.map(k => ({ k, rate: keyErrorRate(k), mastered: coachData.keys[k] && coachData.keys[k].mastered }))
+    .filter(x => x.rate !== null && x.rate > 0.1 && !x.mastered);
+  scored.sort((a, b) => b.rate - a.rate);
+  return scored.slice(0, limit || 5).map(x => x.k);
+}
+function weakestFingerMessageFor(child) {
+  const data = child === currentProfile ? coachData : loadCoach(child);
+  let worst = null, rate = -1;
+  Object.keys(data.fingers || {}).forEach(f => {
+    const fs = data.fingers[f];
+    if (fs.attempts >= 6) { const r = fs.errors / fs.attempts; if (r > rate) { rate = r; worst = f; } }
+  });
+  if (!worst || rate < 0.12) return 'Looking good! Coach hasn\'t spotted a tricky finger yet.';
+  return `Your ${FINGER_NAMES[worst]} finger could use a little more practice.`;
+}
+
+/* =========================================================
+   5. DRILL ENGINE (shared by Finger School, Free Practice, Coach, Speed Check)
+   ========================================================= */
+const Drill = {
+  text: '', spans: [], input: null, display: null, startTime: 0, lastLen: 0, results: [], onComplete: null, lastKeyTime: 0,
+  start(text, inputEl, displayEl, onComplete) {
+    this.text = text; this.input = inputEl; this.display = displayEl;
+    this.results = []; this.lastLen = 0; this.startTime = performance.now(); this.lastKeyTime = this.startTime;
+    this.onComplete = onComplete;
+    displayEl.innerHTML = '';
+    this.spans = text.split('').map(ch => {
+      const s = document.createElement('span');
+      s.textContent = ch === ' ' ? ' ' : ch;
+      s.className = 'tp-char';
+      displayEl.appendChild(s);
+      return s;
+    });
+    inputEl.value = '';
+    inputEl.disabled = false;
+    inputEl.focus();
+    inputEl.oninput = () => this.handleInput();
+  },
+  handleInput() {
+    const val = this.input.value;
+    const now = performance.now();
+    if (val.length > this.lastLen) {
+      const idx = val.length - 1;
+      const expected = this.text[idx];
+      const typed = val[idx];
+      const correct = (typed || '').toLowerCase() === (expected || '').toLowerCase();
+      const dt = now - this.lastKeyTime;
+      this.lastKeyTime = now;
+      this.results[idx] = { expected, typed, correct, dt };
+      if (this.spans[idx]) this.spans[idx].className = 'tp-char ' + (correct ? 'tp-char-correct' : 'tp-char-wrong');
+      recordKeystroke(expected, typed, correct, dt);
+      if (expected === ' ' && typeof window.tpOnWordBoundary === 'function') window.tpOnWordBoundary();
+      if (typeof window.tpOnProgress === 'function') window.tpOnProgress(this.text[val.length] || null);
+    } else if (val.length < this.lastLen) {
+      for (let i = val.length; i < this.spans.length; i++) if (this.spans[i]) this.spans[i].className = 'tp-char';
+    }
+    this.lastLen = val.length;
+    if (typeof window.tpOnLiveUpdate === 'function') window.tpOnLiveUpdate(this.results, this.startTime);
+    if (val.length >= this.text.length) this.finish();
+  },
+  finish() {
+    if (this.input) this.input.oninput = null;
+    const elapsedMs = performance.now() - this.startTime;
+    let correctCount = 0;
+    this.results.forEach(r => { if (r && r.correct) correctCount++; });
+    const accuracy = this.text.length ? Math.round((correctCount / this.text.length) * 100) : 100;
+    const stats = { text: this.text, accuracy, elapsedMs, correctCount, results: this.results };
+    if (this.onComplete) this.onComplete(stats);
+  }
+};
+
+/* =========================================================
+   6. WORD BANKS
+   ========================================================= */
+const HOME_ROW_WORDS = ['a', 'as', 'ad', 'ads', 'add', 'sad', 'lad', 'dad', 'all', 'fall', 'flask', 'salad', 'flasks'];
+const SIGHT_WORDS = ['about', 'better', 'bring', 'carry', 'clean', 'done', 'draw', 'drink', 'eight', 'fall', 'far', 'full', 'grow', 'hold', 'hot', 'hurt', 'keep', 'kind', 'laugh', 'light', 'long', 'much', 'never', 'only', 'own', 'pick', 'seven', 'shall', 'show', 'six', 'small', 'start', 'together', 'try', 'warm'];
+const SIGHT_SENTENCES = ['The little friend can draw a map.', 'We try to keep our room clean and warm.', 'Today we grow together and start a new book.'];
+const COMMON_WORDS = ['happy', 'river', 'forest', 'mountain', 'yellow', 'orange', 'purple', 'summer', 'winter', 'autumn', 'spring', 'planet', 'rocket', 'castle', 'dragon', 'puzzle', 'basket', 'window', 'pencil', 'wonder'];
+
+function getWordPool() {
+  let pool = [...SIGHT_WORDS, ...COMMON_WORDS, ...HOME_ROW_WORDS];
+  if (window.HUB_VOCAB_LISTS) window.HUB_VOCAB_LISTS.forEach(u => pool.push(...u.words));
+  return [...new Set(pool.map(w => w.toLowerCase()))];
+}
+function loadCustomList() { return safeGetJSON('typing_custom_wordlist', []); }
+function saveCustomListWords(words) { safeSetJSON('typing_custom_wordlist', words); }
+
+function getAllWordLists() {
+  const lists = [
+    { id: 'homerow', title: '🏠 Home Row Warm-Up', words: HOME_ROW_WORDS },
+    { id: 'sight', title: '⭐ 3rd Grade Sight Words', words: SIGHT_WORDS },
+    { id: 'sightsentences', title: '📝 Sight Word Sentences', words: SIGHT_SENTENCES }
+  ];
+  (window.HUB_VOCAB_LISTS || []).forEach(u => lists.push({ id: 'vocab_' + u.title, title: '📚 ' + u.title, words: u.words }));
+  const custom = loadCustomList();
+  if (custom.length) lists.push({ id: 'custom', title: '✏️ My Own List', words: custom });
+  return lists;
+}
+
+/* =========================================================
+   7. TODAY'S 10 TAB
+   ========================================================= */
+function renderTodayTab() {
+  buildKeyboard('tpTodayKeyboard', 'chart', null, null);
+  buildHands('tpTodayHands', null);
+  buildFingerLegend('tpTodayLegend');
+}
+
+/* =========================================================
+   8. FINGER SCHOOL
+   ========================================================= */
+const FINGER_LESSONS = [
+  { title: 'Home Row', newKeys: ['a','s','d','f','j','k','l',';'], lines: ['asdf jkl;', 'fff jjj', 'ddd kkk', 'a sad lad', 'a dad asks; all fall'] },
+  { title: 'Add E & I', newKeys: ['e','i'], lines: ['ded kik', 'a kid', 'I like a sled', 'a lid; a disk', 'if a kid is sad'] },
+  { title: 'Add R & U', newKeys: ['r','u'], lines: ['frf juj', 'a fur rug', 'us; fur; dirt', 'a red fruit is sure'] },
+  { title: 'Add T, Y, G, H', newKeys: ['t','y','g','h'], lines: ['ftf jyj', 'the hat', 'a gas tag', 'high tags; gift jay'] },
+  { title: 'Add W, O, Q, P', newKeys: ['w','o','q','p'], lines: ['wow; pop; quit', 'owl; wasp; pool', 'a wild pig quit', 'slow pig flows'] },
+  { title: 'Add Z, X, C, V, B, N, M', newKeys: ['z','x','c','v','b','n','m'], lines: ['van; max; zoom', 'men can mix cabs', 'noon; mix; buzz', 'nine black cabs'] },
+  { title: 'Punctuation & Shift', newKeys: [',', '.'], lines: ['Sanav, Sanha.', 'I can jump, run, and swim.', 'Dad said, great job.'] }
+];
+
+function loadFingerSchool(child) { return safeGetJSON('typing_fingerschool_' + child, { unlocked: 0, best: {} }); }
+function saveFingerSchool(child, data) { safeSetJSON('typing_fingerschool_' + child, data); }
+function currentFsLessonIdx() {
+  const data = loadFingerSchool(currentProfile);
+  return Math.min(data.unlocked, FINGER_LESSONS.length - 1);
+}
+function cumulativeKeys(lessonIdx) {
+  let keys = [];
+  for (let i = 0; i <= lessonIdx; i++) keys = keys.concat(FINGER_LESSONS[i].newKeys);
+  return keys;
+}
+
+function renderLessonPath() {
+  const data = loadFingerSchool(currentProfile);
+  const el = document.getElementById('tpLessonPath');
+  el.innerHTML = '';
+  FINGER_LESSONS.forEach((lesson, idx) => {
+    const chip = document.createElement('div');
+    const locked = idx > data.unlocked;
+    const done = idx < data.unlocked;
+    chip.className = 'tp-lesson-chip ' + (locked ? 'locked' : (done ? 'done' : 'unlocked'));
+    chip.textContent = `${idx + 1}. ${lesson.title}`;
+    if (!locked) chip.onclick = () => openLesson(idx);
+    el.appendChild(chip);
+  });
+}
+
+let fsActiveLesson = 0;
+let fsLineIdx = 0;
+let fsLineAccuracies = [];
+
+function openLesson(idx) {
+  fsActiveLesson = idx;
+  fsLineIdx = 0;
+  fsLineAccuracies = [];
+  const lesson = FINGER_LESSONS[idx];
+  const introduced = cumulativeKeys(idx);
+  const body = document.getElementById('tpLessonBody');
+  body.innerHTML = `
+    <div class="tp-eyes-up">👀 Eyes up! Try not to look down at your fingers.</div>
+    <div style="display:flex; justify-content:center; margin:10px 0;">
+      <div class="tp-kb-wrap" id="tpFsKeyboard"></div>
+    </div>
+    <div class="tp-hands-wrap" id="tpFsHands"></div>
+    <p style="text-align:center; font-size:13px; color:var(--text-secondary); margin:10px 0 16px;">Lesson ${idx + 1}: ${lesson.title} &mdash; new keys: <strong>${lesson.newKeys.join(' ').toUpperCase()}</strong></p>
+    <div class="tp-stat-row">
+      <div class="tp-stat-pill">Line <span class="big" id="tpFsLineNum">1/${lesson.lines.length}</span></div>
+      <div class="tp-stat-pill">Accuracy <span class="big" id="tpFsAcc">100%</span></div>
+    </div>
+    <div class="tp-drill-display" id="tpFsDisplay"></div>
+    <input type="text" class="tp-drill-input" id="tpFsInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the line above...">
+    <div id="tpFsLineResult" class="tp-line-result" style="margin-top:8px;"></div>
+    <div id="tpFsSummary" style="margin-top:14px;"></div>
+  `;
+  buildKeyboard('tpFsKeyboard', 'lesson', null, introduced);
+  buildHands('tpFsHands', null);
+  window.tpOnWordBoundary = () => flashHomeRow('tpFsKeyboard');
+  window.tpOnProgress = (nextChar) => {
+    buildKeyboard('tpFsKeyboard', 'lesson', nextChar, introduced);
+    buildHands('tpFsHands', nextChar);
+  };
+  runFsLine();
+}
+
+function flashHomeRow(kbId) {
+  const el = document.getElementById(kbId);
+  if (!el) return;
+  el.querySelectorAll('.tp-key-home').forEach(k => {
+    k.style.boxShadow = '0 0 0 4px rgba(52,199,89,0.5)';
+    setTimeout(() => { k.style.boxShadow = ''; }, 420);
+  });
+  showToast('👉 Fingers back on home row!', 900);
+}
+
+function runFsLine() {
+  const lesson = FINGER_LESSONS[fsActiveLesson];
+  const line = lesson.lines[fsLineIdx];
+  document.getElementById('tpFsLineNum').textContent = `${fsLineIdx + 1}/${lesson.lines.length}`;
+  document.getElementById('tpFsLineResult').textContent = '';
+  Drill.start(line, document.getElementById('tpFsInput'), document.getElementById('tpFsDisplay'), (stats) => {
+    document.getElementById('tpFsAcc').textContent = stats.accuracy + '%';
+    fsLineAccuracies.push(stats.accuracy);
+    document.getElementById('tpFsLineResult').textContent = `✅ Line done — ${stats.accuracy}% accuracy!`;
+    fsLineIdx++;
+    if (fsLineIdx < lesson.lines.length) {
+      setTimeout(runFsLine, 1100);
+    } else {
+      finishLesson();
+    }
+  });
+}
+
+function finishLesson() {
+  const avg = Math.round(fsLineAccuracies.reduce((a, b) => a + b, 0) / fsLineAccuracies.length);
+  const data = loadFingerSchool(currentProfile);
+  data.best[fsActiveLesson] = Math.max(data.best[fsActiveLesson] || 0, avg);
+  const summary = document.getElementById('tpFsSummary');
+  closeCoachSession();
+  markPracticeSession(2);
+  if (avg >= 90) {
+    data.unlocked = Math.max(data.unlocked, Math.min(fsActiveLesson + 1, FINGER_LESSONS.length - 1));
+    saveFingerSchool(currentProfile, data);
+    addStar(2, 'Lesson passed!');
+    summary.innerHTML = `<div style="color:#1F8A3D; font-weight:800;">🎉 ${avg}% average — lesson passed! Next lesson unlocked.</div>
+      <button type="button" class="tp-action-btn" style="margin-top:10px;" onclick="renderLessonPath(); openLesson(${Math.min(fsActiveLesson + 1, FINGER_LESSONS.length - 1)})">Next Lesson →</button>`;
+    renderLessonPath();
+  } else {
+    saveFingerSchool(currentProfile, data);
+    summary.innerHTML = `<div style="color:#B9400A; font-weight:800;">You got ${avg}% — so close! Try for 90% to unlock the next lesson.</div>
+      <button type="button" class="tp-action-btn" style="margin-top:10px;" onclick="openLesson(${fsActiveLesson})">Try Again</button>`;
+  }
+  updateNextStepBanner();
+}
+
+/* =========================================================
+   9. FREE PRACTICE
+   ========================================================= */
+function tpPopulateListSelect() {
+  const sel = document.getElementById('tpListSelect');
+  sel.innerHTML = '';
+  getAllWordLists().forEach(l => {
+    const opt = document.createElement('option');
+    opt.value = l.id; opt.textContent = l.title;
+    sel.appendChild(opt);
+  });
+  const customOpt = document.createElement('option');
+  customOpt.value = '__addcustom__';
+  customOpt.textContent = '✏️ Paste a New List...';
+  sel.appendChild(customOpt);
+}
+function tpOnListChange() {
+  const sel = document.getElementById('tpListSelect');
+  document.getElementById('tpCustomListArea').style.display = sel.value === '__addcustom__' ? 'block' : 'none';
+}
+function tpSaveCustomList() {
+  const raw = document.getElementById('tpCustomTextarea').value;
+  const words = raw.split('\n').map(w => w.trim()).filter(Boolean);
+  if (!words.length) return;
+  saveCustomListWords(words);
+  tpPopulateListSelect();
+  document.getElementById('tpListSelect').value = 'custom';
+  tpOnListChange();
+  showToast('✅ List saved!');
+}
+
+let practiceWords = [];
+let practiceIdx = 0;
+let practiceCorrectChars = 0;
+let practiceTypedChars = 0;
+let practiceStart = 0;
+
+function tpStartPractice() {
+  const sel = document.getElementById('tpListSelect');
+  if (sel.value === '__addcustom__') { document.getElementById('tpCustomListArea').style.display = 'block'; return; }
+  const list = getAllWordLists().find(l => l.id === sel.value);
+  if (!list || !list.words.length) return;
+  practiceWords = [...list.words].sort(() => Math.random() - 0.5);
+  practiceIdx = 0; practiceCorrectChars = 0; practiceTypedChars = 0; practiceStart = performance.now();
+  document.getElementById('tpPracticeArea').style.display = 'block';
+  document.getElementById('tpPracticeCelebrate').innerHTML = '';
+  window.tpOnWordBoundary = null;
+  window.tpOnProgress = null;
+  window.tpOnLiveUpdate = (results) => {
+    let c = 0; results.forEach(r => { if (r && r.correct) c++; });
+    const mins = Math.max((performance.now() - practiceStart) / 60000, 1 / 60);
+    const wpm = Math.round(((practiceCorrectChars + c) / 5) / mins);
+    document.getElementById('tpPracticeWpm').textContent = wpm;
+  };
+  runPracticeWord();
+}
+function runPracticeWord() {
+  document.getElementById('tpPracticeWordIdx').textContent = `${practiceIdx + 1}/${practiceWords.length}`;
+  const word = practiceWords[practiceIdx];
+  Drill.start(word, document.getElementById('tpPracticeInput'), document.getElementById('tpPracticeDisplay'), (stats) => {
+    practiceCorrectChars += stats.correctCount;
+    practiceTypedChars += stats.text.length;
+    const accPct = practiceTypedChars ? Math.round((practiceCorrectChars / practiceTypedChars) * 100) : 100;
+    document.getElementById('tpPracticeAcc').textContent = accPct + '%';
+    practiceIdx++;
+    if (practiceIdx < practiceWords.length) {
+      setTimeout(runPracticeWord, 500);
+    } else {
+      closeCoachSession();
+      markPracticeSession(3);
+      const mins = Math.max((performance.now() - practiceStart) / 60000, 1 / 60);
+      const wpm = Math.round((practiceCorrectChars / 5) / mins);
+      addStar(1, 'List complete!');
+      document.getElementById('tpPracticeCelebrate').innerHTML = `
+        <div class="tp-celebrate"><div class="big-emoji">🎉</div>
+        <p style="font-size:18px; font-weight:800; margin-top:8px;">List complete! ${wpm} WPM • ${accPct}% accuracy</p>
+        <button type="button" class="tp-action-btn" style="margin-top:12px;" onclick="tpStartPractice()">Practice Again</button></div>`;
+      updateNextStepBanner();
+    }
+  });
+}
+
+/* =========================================================
+   10. COACH'S PRACTICE
+   ========================================================= */
+function buildCoachSession(count) {
+  count = count || 12;
+  const weak = getWeakKeys(5);
+  const pool = getWordPool();
+  let weakWords = weak.length ? pool.filter(w => weak.some(k => w.includes(k))) : [];
+  const otherWords = pool.filter(w => !weakWords.includes(w));
+  const session = [];
+  const weakCount = weak.length ? Math.round(count * 0.6) : 0;
+  for (let i = 0; i < weakCount && weakWords.length; i++) session.push(weakWords[Math.floor(Math.random() * weakWords.length)]);
+  for (let i = session.length; i < count && otherWords.length; i++) session.push(otherWords[Math.floor(Math.random() * otherWords.length)]);
+  return session.sort(() => Math.random() - 0.5);
+}
+
+let coachWords = [];
+let coachIdx = 0;
+let coachCorrectChars = 0;
+let coachTypedChars = 0;
+
+function tpStartCoachSession() {
+  coachWords = buildCoachSession(12);
+  coachIdx = 0; coachCorrectChars = 0; coachTypedChars = 0;
+  document.getElementById('tpCoachArea').style.display = 'block';
+  document.getElementById('tpCoachCelebrate').innerHTML = '';
+  window.tpOnWordBoundary = null;
+  window.tpOnProgress = null;
+  runCoachWord();
+}
+function runCoachWord() {
+  document.getElementById('tpCoachWordIdx').textContent = `${coachIdx + 1}/${coachWords.length}`;
+  const word = coachWords[coachIdx];
+  Drill.start(word, document.getElementById('tpCoachInput'), document.getElementById('tpCoachDisplay'), (stats) => {
+    coachCorrectChars += stats.correctCount;
+    coachTypedChars += stats.text.length;
+    const accPct = coachTypedChars ? Math.round((coachCorrectChars / coachTypedChars) * 100) : 100;
+    document.getElementById('tpCoachAcc').textContent = accPct + '%';
+    coachIdx++;
+    if (coachIdx < coachWords.length) {
+      setTimeout(runCoachWord, 500);
+    } else {
+      closeCoachSession();
+      markPracticeSession(3);
+      addStar(2, "Coach's Practice done!");
+      document.getElementById('tpCoachCelebrate').innerHTML = `
+        <div class="tp-celebrate"><div class="big-emoji">🧭</div>
+        <p style="font-size:18px; font-weight:800; margin-top:8px;">Great coaching session! ${accPct}% accuracy</p>
+        <button type="button" class="tp-action-btn" style="margin-top:12px;" onclick="tpStartCoachSession()">Another Round</button></div>`;
+      renderHeatMap();
+      updateNextStepBanner();
+    }
+  });
+}
+
+function renderHeatMap() {
+  buildKeyboard('tpHeatKeyboard', 'heat', null, null);
+  document.getElementById('tpFingerMsg').textContent = weakestFingerMessageFor(currentProfile);
+}
+
+/* =========================================================
+   11. SPEED CHECK
+   ========================================================= */
+const WPM_GOALS = [10, 15, 20, 25];
+function getSpeedLog(child) { return safeGetJSON('typing_speedlog_' + child, []); }
+function saveSpeedLog(child, log) { safeSetJSON('typing_speedlog_' + child, log.slice(-52)); }
+
+let speedTimerInterval = null;
+let speedSecondsLeft = 60;
+let speedCorrectChars = 0;
+let speedTypedChars = 0;
+let speedStart = 0;
+
+function buildSpeedText() {
+  const pool = [...SIGHT_WORDS, ...COMMON_WORDS];
+  const words = [];
+  for (let i = 0; i < 60; i++) words.push(pool[Math.floor(Math.random() * pool.length)]);
+  return words.join(' ');
+}
+
+function tpStartSpeedCheck() {
+  const input = document.getElementById('tpSpeedInput');
+  input.disabled = false;
+  speedSecondsLeft = 60;
+  speedCorrectChars = 0; speedTypedChars = 0;
+  speedStart = performance.now();
+  document.getElementById('tpSpeedTimer').textContent = '1:00';
+  document.getElementById('tpSpeedCelebrate').innerHTML = '';
+  document.getElementById('tpSpeedStartBtn').disabled = true;
+  window.tpOnLiveUpdate = (results) => {
+    let c = 0; results.forEach(r => { if (r) { if (r.correct) c++; } });
+    const minsElapsed = Math.max((performance.now() - speedStart) / 60000, 1 / 60);
+    const liveWpm = Math.round(((speedCorrectChars + c) / 5) / minsElapsed);
+    document.getElementById('tpSpeedWpm').textContent = liveWpm;
+    const typedSoFar = results.filter(Boolean).length;
+    const accPct = typedSoFar ? Math.round((c / typedSoFar) * 100) : 100;
+    document.getElementById('tpSpeedAcc').textContent = accPct + '%';
+  };
+  const runChunk = () => {
+    Drill.start(buildSpeedText(), input, document.getElementById('tpSpeedDisplay'), (stats) => {
+      speedCorrectChars += stats.correctCount;
+      speedTypedChars += stats.text.length;
+      if (speedSecondsLeft > 0) runChunk();
+    });
+  };
+  runChunk();
+  speedTimerInterval = setInterval(() => {
+    speedSecondsLeft--;
+    const m = Math.floor(speedSecondsLeft / 60), s = speedSecondsLeft % 60;
+    document.getElementById('tpSpeedTimer').textContent = `${m}:${String(s).padStart(2, '0')}`;
+    if (speedSecondsLeft <= 0) finishSpeedCheck();
+  }, 1000);
+}
+
+function finishSpeedCheck() {
+  clearInterval(speedTimerInterval);
+  const input = document.getElementById('tpSpeedInput');
+  input.oninput = null;
+  input.disabled = true;
+  document.getElementById('tpSpeedStartBtn').disabled = false;
+  let partialCorrect = 0;
+  Drill.results.forEach(r => { if (r && r.correct) partialCorrect++; });
+  speedCorrectChars += partialCorrect;
+  speedTypedChars += Drill.lastLen;
+  const wpm = Math.max(0, Math.round((speedCorrectChars / 5)));
+  const accPct = speedTypedChars ? Math.round((speedCorrectChars / speedTypedChars) * 100) : 100;
+  const log = getSpeedLog(currentProfile);
+  log.push({ date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), wpm, accuracy: accPct });
+  saveSpeedLog(currentProfile, log);
+  closeCoachSession();
+  markPracticeSession(1);
+  const newBadges = WPM_GOALS.filter(g => wpm >= g && !log.slice(0, -1).some(e => e.wpm >= g));
+  addStar(2, 'Speed check done!');
+  let badgeMsg = newBadges.length ? `New badge unlocked: ${newBadges.join(', ')} WPM! ` : '';
+  if (accPct >= 95) badgeMsg += 'Accuracy Ace (95%+)! ';
+  document.getElementById('tpSpeedCelebrate').innerHTML = `
+    <div class="tp-celebrate"><div class="big-emoji">⏱️</div>
+    <p style="font-size:18px; font-weight:800; margin-top:8px;">${wpm} WPM • ${accPct}% accuracy</p>
+    <p style="color:var(--theme-active); font-weight:700;">${badgeMsg || 'Keep practicing — every round helps!'}</p></div>`;
+  renderSpeedTab();
+  updateNextStepBanner();
+}
+
+function renderSpeedTab() {
+  const log = getSpeedLog(currentProfile);
+  const bestWpm = log.length ? Math.max(...log.map(e => e.wpm)) : 0;
+  const bestAcc = log.length ? Math.max(...log.map(e => e.accuracy)) : 0;
+
+  const badgeRow = document.getElementById('tpBadgeRow');
+  badgeRow.innerHTML = '';
+  WPM_GOALS.forEach(g => {
+    const earned = bestWpm >= g;
+    const b = document.createElement('div');
+    b.className = 'tp-badge' + (earned ? ' tp-badge-earned' : '');
+    b.innerHTML = `<span class="badge-emoji">🏅</span>${g} WPM`;
+    badgeRow.appendChild(b);
+  });
+  const accRow = document.getElementById('tpAccBadgeRow');
+  accRow.innerHTML = '';
+  const accBadge = document.createElement('div');
+  accBadge.className = 'tp-badge' + (bestAcc >= 95 ? ' tp-badge-earned' : '');
+  accBadge.innerHTML = `<span class="badge-emoji">🎯</span>Accuracy Ace (95%+)`;
+  accRow.appendChild(accBadge);
+
+  const chart = document.getElementById('tpSpeedChart');
+  chart.innerHTML = '';
+  const recent = log.slice(-12);
+  const maxWpm = Math.max(10, ...recent.map(e => e.wpm));
+  recent.forEach(e => {
+    const col = document.createElement('div');
+    col.className = 'tp-bar-col';
+    const bar = document.createElement('div');
+    bar.className = 'tp-bar';
+    bar.style.height = Math.max(4, (e.wpm / maxWpm) * 120) + 'px';
+    bar.title = `${e.wpm} WPM, ${e.accuracy}%`;
+    const label = document.createElement('div');
+    label.className = 'tp-bar-label';
+    label.textContent = e.date;
+    col.appendChild(bar); col.appendChild(label);
+    chart.appendChild(col);
+  });
+
+  const table = document.getElementById('tpSpeedTable');
+  table.innerHTML = '<tr><th>Date</th><th>WPM</th><th>Accuracy</th></tr>' +
+    recent.slice().reverse().map(e => `<tr><td>${e.date}</td><td>${e.wpm}</td><td>${e.accuracy}%</td></tr>`).join('');
+}
+
+/* =========================================================
+   12. NEXT-STEP BANNER
+   ========================================================= */
+function updateNextStepBanner() {
+  const fs = loadFingerSchool(currentProfile);
+  const lessonIdx = Math.min(fs.unlocked, FINGER_LESSONS.length - 1);
+  const weak = getWeakKeys(2);
+  let msg;
+  if (weak.length) {
+    msg = `Today: 5 min Finger School (Lesson ${lessonIdx + 1}), then 3 min Coach's Practice on ${weak.join(' & ').toUpperCase()}.`;
+  } else {
+    msg = `Today: 5 min Finger School (Lesson ${lessonIdx + 1}), then a round of Free Practice to warm up!`;
+  }
+  document.getElementById('nextStepText').textContent = msg;
+}
+
+/* =========================================================
+   13. PARENT VIEW
+   ========================================================= */
+function minutesPracticedLast7(child) {
+  const data = loadCoach(child);
+  const map = data.minutesByDate || {};
+  let total = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+    total += map[d] || 0;
+  }
+  return total;
+}
+function computeWeakKeysForChild(child, limit) {
+  const data = child === currentProfile ? coachData : loadCoach(child);
+  const letters = Object.keys(KEY_FINGER).filter(c => /[a-z]/.test(c));
+  const scored = letters.map(k => {
+    const ks = data.keys[k];
+    if (!ks || ks.attempts < 4 || ks.mastered) return null;
+    return { k, rate: ks.errors / ks.attempts };
+  }).filter(Boolean).filter(x => x.rate > 0.1);
+  scored.sort((a, b) => b.rate - a.rate);
+  return scored.slice(0, limit || 3).map(x => x.k.toUpperCase());
+}
+function buildSuggestions(child) {
+  const log = getSpeedLog(child);
+  const latest = log.length ? log[log.length - 1] : { wpm: 0, accuracy: 0 };
+  const data = loadCoach(child);
+  const tips = [];
+  if (log.length && latest.accuracy < 90) tips.push('Accuracy dipped below 90% last check — slow down and focus on getting it right before fast.');
+  const nextGoal = WPM_GOALS.find(g => latest.wpm < g);
+  if (nextGoal && nextGoal - latest.wpm <= 3) tips.push(`Close to the ${nextGoal} WPM badge — a couple more sessions should do it!`);
+  if (!data.streakDays) tips.push('No practice streak yet — even 5 minutes a day builds the habit.');
+  const weak = computeWeakKeysForChild(child, 1);
+  if (weak.length) tips.push(`${weak[0]} is the trickiest key right now — Coach's Practice targets it automatically.`);
+  if (!tips.length) tips.push('Steady progress — keep up the daily 10 minutes!');
+  return tips;
+}
+function renderParentView() {
+  const grid = document.getElementById('tpParentGrid');
+  grid.innerHTML = '';
+  ['sanav', 'sanha'].forEach(child => {
+    const log = getSpeedLog(child);
+    const latest = log.length ? log[log.length - 1] : null;
+    const prev = log.length > 1 ? log[log.length - 2] : null;
+    const weak = computeWeakKeysForChild(child, 3);
+    const minutes = minutesPracticedLast7(child);
+    const card = document.createElement('div');
+    card.className = 'tp-parent-card';
+    const trend = latest && prev ? (latest.wpm > prev.wpm ? '📈 improving' : (latest.wpm < prev.wpm ? '📉 dipped' : '➡️ steady')) : '—';
+    card.innerHTML = `
+      <h4>${child === 'sanav' ? '👦 Sanav' : '👧 Sanha'}</h4>
+      <p style="font-size:13.5px;">Latest: <strong>${latest ? latest.wpm + ' WPM, ' + latest.accuracy + '% accuracy' : 'No speed check yet'}</strong> ${latest ? '(' + trend + ')' : ''}</p>
+      <p style="font-size:13.5px;">Top weak keys: <strong>${weak.length ? weak.join(', ') : 'None flagged yet'}</strong></p>
+      <p style="font-size:13.5px;">Minutes practiced this week: <strong>${minutes}</strong></p>
+      ${buildSuggestions(child).map(t => `<div class="tp-suggestion">💡 ${t}</div>`).join('')}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function anonymizedSummary(child, label) {
+  const log = getSpeedLog(child);
+  const latest = log.length ? log[log.length - 1] : { wpm: 0, accuracy: 0 };
+  const weak = computeWeakKeysForChild(child, 3);
+  const minutes = minutesPracticedLast7(child);
+  return `${label}: latest speed ${latest.wpm} WPM at ${latest.accuracy}% accuracy, weak keys [${weak.join(', ') || 'none'}], minutes practiced this week: ${minutes}.`;
+}
+
+async function askAiWeeklyPlan() {
+  const out = document.getElementById('tpAiPlanOutput');
+  const key = safeGet('gemini_api_key');
+  if (!key || key.trim().length < 10) {
+    out.textContent = "Add a Gemini API key in the main hub's Parent AI Settings (⚙️ on index.html) first — this feature reuses that same key.";
+    return;
+  }
+  out.textContent = 'Thinking...';
+  const a = anonymizedSummary('sanav', 'Child A');
+  const b = anonymizedSummary('sanha', 'Child B');
+  const prompt = `You are a kind elementary typing coach. Using ONLY these anonymous weekly numbers, write a short plain-text plan (4-6 sentences) for next week's 10-minute daily typing practice for two children. Do not invent facts beyond these numbers.\n\n${a}\n${b}\n\nGive one encouraging sentence, then concrete next-step suggestions per child (refer to them only as Child A and Child B).`;
+  try {
+    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(key.trim())}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    });
+    const data = await resp.json();
+    const text = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text) || 'No response from AI service.';
+    out.textContent = text;
+  } catch (e) {
+    out.textContent = 'Could not reach the AI service right now. Try again later.';
+  }
+}
+
+/* =========================================================
+   14. INIT
+   ========================================================= */
+function renderAllDynamic() {
+  document.getElementById('streakPill').textContent = `🔥 ${coachData.streakDays || 0}-day streak`;
+  updateNextStepBanner();
+  renderTodayTab();
+  tpPopulateListSelect();
+  if (document.getElementById('paneFingerschool').classList.contains('active')) { renderLessonPath(); openLesson(currentFsLessonIdx()); }
+  if (document.getElementById('paneCoach').classList.contains('active')) renderHeatMap();
+  if (document.getElementById('paneSpeed').classList.contains('active')) renderSpeedTab();
+  if (document.getElementById('paneParent').classList.contains('active')) renderParentView();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  document.body.classList.toggle('sanha-active', currentProfile === 'sanha');
+  document.getElementById('btnProfileSanav').classList.toggle('active', currentProfile !== 'sanha');
+  document.getElementById('btnProfileSanha').classList.toggle('active', currentProfile === 'sanha');
+  document.getElementById('speedBtnSanav').classList.toggle('active', currentProfile !== 'sanha');
+  document.getElementById('speedBtnSanha').classList.toggle('active', currentProfile === 'sanha');
+  document.getElementById('welcomeTitle').textContent = currentProfile === 'sanha' ? 'Welcome, Stellar Sanha! ✨' : 'Welcome, Super Sanav! 🚀';
+  document.getElementById('starCounter').textContent = `${stars[currentProfile]} Stars`;
+  renderAllDynamic();
+});
+</script>
+</body>
+</html>
