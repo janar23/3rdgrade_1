@@ -98,15 +98,21 @@
   .tp-key { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; text-transform: uppercase; color: #fff; background: #C7C7CC; position: relative; transition: transform 0.15s ease, box-shadow 0.15s ease; }
   .tp-key-bump::after { content: ""; position: absolute; bottom: 4px; width: 10px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.85); }
   .tp-key-home { box-shadow: inset 0 0 0 2px rgba(255,255,255,0.6); }
-  .tp-key-active { transform: scale(1.18) translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.25); z-index: 2; }
+  .tp-key-active { transform: scale(1.18) translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.25); z-index: 2; animation: tpKeyPulse 1s ease-in-out infinite; }
+  @keyframes tpKeyPulse { 0%, 100% { box-shadow: 0 6px 14px rgba(0,0,0,0.25); } 50% { box-shadow: 0 6px 22px rgba(0,113,227,0.55); } }
+  .tp-key-flash-correct { box-shadow: 0 0 0 4px rgba(52,199,89,0.7) !important; }
+  .tp-key-flash-wrong { box-shadow: 0 0 0 4px rgba(255,59,48,0.7) !important; animation: tpKeyShake 0.3s; }
+  @keyframes tpKeyShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
   .tp-key-space { width: 220px; text-transform: none; font-size: 12px; }
   @media (max-width: 640px) { .tp-key { width: 28px; height: 28px; font-size: 11px; } .tp-key-space { width: 150px; } }
 
   .tp-hands-wrap { display: flex; gap: 28px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
   .tp-hand-label { font-size: 12px; font-weight: 700; color: var(--text-secondary); text-align: center; margin-bottom: 6px; }
-  .tp-hand-fingers { display: flex; gap: 8px; }
-  .tp-finger-dot { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: transform 0.15s ease; }
-  .tp-finger-active { transform: scale(1.4); box-shadow: 0 0 0 4px rgba(0,0,0,0.08); }
+  .tp-hand-svg { display: block; }
+  .tp-finger-g { transition: transform 0.15s ease; transform-box: fill-box; transform-origin: 50% 25%; cursor: default; }
+  .tp-finger-g-active { transform: scale(1.3); }
+  .tp-finger-g-active circle { stroke: #1D1D1F; stroke-width: 3; }
+  .tp-next-key-label { text-align: center; font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-top: 8px; min-height: 18px; }
 
   .tp-finger-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .tp-legend-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); background: var(--bg-canvas); border-radius: var(--radius-pill); padding: 4px 10px; }
@@ -123,9 +129,11 @@
   /* Drill */
   .tp-drill-display { font-size: 26px; letter-spacing: 1px; line-height: 1.8; padding: 20px; background: var(--bg-canvas); border-radius: var(--radius-lg); min-height: 70px; word-wrap: break-word; }
   @media (max-width: 640px) { .tp-drill-display { font-size: 19px; } }
-  .tp-char { color: var(--text-tertiary); }
+  .tp-char { color: var(--text-tertiary); position: relative; }
   .tp-char-correct { color: var(--accent-green); }
   .tp-char-wrong { color: var(--accent-red); background: rgba(255,59,48,0.12); border-radius: 3px; }
+  .tp-char-cursor::after { content: ''; position: absolute; left: 1px; right: 1px; bottom: -4px; height: 3px; border-radius: 2px; background: var(--theme-active); animation: tpBlink 1s step-start infinite; }
+  @keyframes tpBlink { 50% { opacity: 0.15; } }
   .tp-drill-input { width: 100%; font-size: 20px; padding: 14px 16px; border-radius: var(--radius-md); border: 2px solid var(--border-hairline); margin-top: 12px; font-family: inherit; min-height: 54px; }
   .tp-drill-input:focus { outline: none; border-color: var(--theme-active); }
 
@@ -431,7 +439,7 @@
 /* =========================================================
    1. FINGER / KEYBOARD DATA
    ========================================================= */
-const FINGER_COLORS = { lp:'#FF3B30', lr:'#FF9500', lm:'#FFCC00', li:'#34C759', ri:'#0071E3', rm:'#5856D6', rr:'#AF52DE', rp:'#FF2D55', rt:'#8E8E93' };
+const FINGER_COLORS = { lp:'#FF3B30', rp:'#FF3B30', lr:'#FF9500', rr:'#FF9500', lm:'#FFCC00', rm:'#FFCC00', li:'#34C759', ri:'#34C759', rt:'#8E8E93' };
 const FINGER_NAMES = { lp:'Left Pinky', lr:'Left Ring', lm:'Left Middle', li:'Left Index', ri:'Right Index', rm:'Right Middle', rr:'Right Ring', rp:'Right Pinky', rt:'Thumb' };
 const KEY_FINGER = {
   'q':'lp','a':'lp','z':'lp',
@@ -462,6 +470,7 @@ function buildKeyboard(containerId, mode, highlightKey, introducedKeys) {
       const keyEl = document.createElement('div');
       keyEl.className = 'tp-key';
       keyEl.textContent = ch;
+      keyEl.dataset.key = ch;
       if (HOME_ROW.includes(ch)) keyEl.classList.add('tp-key-home');
       if (ch === 'f' || ch === 'j') keyEl.classList.add('tp-key-bump');
       if (highlightKey === ch) keyEl.classList.add('tp-key-active');
@@ -475,10 +484,33 @@ function buildKeyboard(containerId, mode, highlightKey, introducedKeys) {
   const spaceKey = document.createElement('div');
   spaceKey.className = 'tp-key tp-key-space';
   spaceKey.textContent = 'space';
+  spaceKey.dataset.key = ' ';
   if (highlightKey === ' ') spaceKey.classList.add('tp-key-active');
   spaceKey.style.background = FINGER_COLORS.rt;
   spaceRow.appendChild(spaceKey);
   el.appendChild(spaceRow);
+}
+
+function flashKeyPress(containerId, ch, correct) {
+  const el = document.getElementById(containerId);
+  if (!el || ch === null || ch === undefined) return;
+  el.querySelectorAll('.tp-key').forEach(k => {
+    if (k.dataset.key !== ch) return;
+    k.classList.remove('tp-key-flash-correct', 'tp-key-flash-wrong');
+    void k.offsetWidth;
+    k.classList.add(correct ? 'tp-key-flash-correct' : 'tp-key-flash-wrong');
+    clearTimeout(k._flashTimer);
+    k._flashTimer = setTimeout(() => k.classList.remove('tp-key-flash-correct', 'tp-key-flash-wrong'), 350);
+  });
+}
+
+function updateNextKeyLabel(labelId, ch) {
+  const el = document.getElementById(labelId);
+  if (!el) return;
+  if (!ch) { el.textContent = ''; return; }
+  const finger = KEY_FINGER[ch];
+  const display = ch === ' ' ? 'Space' : ch.toUpperCase();
+  el.textContent = finger ? `Next: ${display} — ${FINGER_NAMES[finger]} finger` : `Next: ${display}`;
 }
 
 function styleKey(keyEl, ch, mode, introducedKeys) {
@@ -499,32 +531,48 @@ function styleKey(keyEl, ch, mode, introducedKeys) {
   }
 }
 
+const HAND_ORDER = { left: ['lp','lr','lm','li','rt'], right: ['rt','ri','rm','rr','rp'] };
+const FINGER_LEN = { lp:38, rp:38, lr:60, rr:60, lm:74, rm:74, li:56, ri:56, rt:40 };
+
+function handSVG(side, activeFinger) {
+  const order = HAND_ORDER[side];
+  const slotW = 24, gap = 4;
+  const totalW = order.length * slotW + (order.length - 1) * gap;
+  const vbW = totalW + 20, vbH = 150;
+  const palmTop = 90, palmH = 50, palmRx = 22;
+  let fingers = '';
+  order.forEach((fKey, i) => {
+    const x = 10 + i * (slotW + gap);
+    const len = FINGER_LEN[fKey];
+    const top = palmTop - len;
+    const isActive = fKey === activeFinger;
+    const color = FINGER_COLORS[fKey];
+    const name = FINGER_NAMES[fKey];
+    fingers += `<g class="tp-finger-g${isActive ? ' tp-finger-g-active' : ''}" data-finger="${fKey}">
+        <rect x="${x}" y="${top + 14}" width="${slotW}" height="${len - 14}" rx="${slotW / 2}" fill="#F2D9B8" stroke="rgba(0,0,0,0.08)" />
+        <circle cx="${x + slotW / 2}" cy="${top + 10}" r="12" fill="${color}" stroke="#fff" stroke-width="2" />
+        <title>${name}</title>
+      </g>`;
+  });
+  return `<svg viewBox="0 0 ${vbW} ${vbH}" width="${vbW}" height="${vbH}" class="tp-hand-svg" role="img" aria-label="${side === 'left' ? 'Left' : 'Right'} hand, palm down">
+    <rect x="5" y="${palmTop}" width="${totalW + 10}" height="${palmH}" rx="${palmRx}" fill="#FBE4C4" stroke="rgba(0,0,0,0.08)" />
+    ${fingers}
+  </svg>`;
+}
+
 function buildHands(containerId, activeKey) {
   const el = document.getElementById(containerId);
   if (!el) return;
-  el.innerHTML = '';
   const activeFinger = activeKey ? KEY_FINGER[activeKey] : null;
-  const makeHand = (fingers, label) => {
-    const hand = document.createElement('div');
-    const title = document.createElement('div');
-    title.className = 'tp-hand-label';
-    title.textContent = label;
-    hand.appendChild(title);
-    const row = document.createElement('div');
-    row.className = 'tp-hand-fingers';
-    fingers.forEach(f => {
-      const dot = document.createElement('div');
-      dot.className = 'tp-finger-dot';
-      dot.style.background = FINGER_COLORS[f];
-      dot.title = FINGER_NAMES[f];
-      if (f === activeFinger) dot.classList.add('tp-finger-active');
-      row.appendChild(dot);
-    });
-    hand.appendChild(row);
-    return hand;
-  };
-  el.appendChild(makeHand(['lp','lr','lm','li','rt'], '✋ Left Hand'));
-  el.appendChild(makeHand(['rt','ri','rm','rr','rp'], '🤚 Right Hand'));
+  el.innerHTML = `
+    <div>
+      <div class="tp-hand-label">✋ Left Hand</div>
+      ${handSVG('left', activeFinger)}
+    </div>
+    <div>
+      <div class="tp-hand-label">🤚 Right Hand</div>
+      ${handSVG('right', activeFinger)}
+    </div>`;
 }
 
 function buildFingerLegend(containerId) {
@@ -601,6 +649,7 @@ function tpSwitchTab(tabId) {
   window.tpOnWordBoundary = null;
   window.tpOnProgress = null;
   window.tpOnLiveUpdate = null;
+  window.tpOnKeyPress = null;
   ['tpFsInput', 'tpPracticeInput', 'tpCoachInput'].forEach(id => { const el = document.getElementById(id); if (el) el.oninput = null; });
   if (tabId === 'fingerschool') { renderLessonPath(); openLesson(currentFsLessonIdx()); document.getElementById('tpFsTouchNote').innerHTML = isTouchOnly() ? touchNoteHTML() : ''; }
   if (tabId === 'practice') { document.getElementById('tpPracticeTouchNote').innerHTML = isTouchOnly() ? touchNoteHTML() : ''; }
@@ -696,9 +745,11 @@ function weakestFingerMessageFor(child) {
    ========================================================= */
 const Drill = {
   text: '', spans: [], input: null, display: null, startTime: 0, lastLen: 0, results: [], onComplete: null, lastKeyTime: 0,
-  start(text, inputEl, displayEl, onComplete) {
+  strict: false, pos: 0, errorCount: 0,
+  start(text, inputEl, displayEl, onComplete, strict) {
     this.text = text; this.input = inputEl; this.display = displayEl;
-    this.results = []; this.lastLen = 0; this.startTime = performance.now(); this.lastKeyTime = this.startTime;
+    this.results = []; this.lastLen = 0; this.pos = 0; this.errorCount = 0; this.strict = !!strict;
+    this.startTime = performance.now(); this.lastKeyTime = this.startTime;
     this.onComplete = onComplete;
     displayEl.innerHTML = '';
     this.spans = text.split('').map(ch => {
@@ -711,9 +762,15 @@ const Drill = {
     inputEl.value = '';
     inputEl.disabled = false;
     inputEl.focus();
+    if (this.strict) this.updateCursor();
     inputEl.oninput = () => this.handleInput();
   },
+  updateCursor() {
+    this.spans.forEach(s => s.classList.remove('tp-char-cursor'));
+    if (this.spans[this.pos]) this.spans[this.pos].classList.add('tp-char-cursor');
+  },
   handleInput() {
+    if (this.strict) { this.handleStrictInput(); return; }
     const val = this.input.value;
     const now = performance.now();
     if (val.length > this.lastLen) {
@@ -732,16 +789,60 @@ const Drill = {
       for (let i = val.length; i < this.spans.length; i++) if (this.spans[i]) this.spans[i].className = 'tp-char';
     }
     this.lastLen = val.length;
-    if (typeof window.tpOnLiveUpdate === 'function') window.tpOnLiveUpdate(this.results, this.startTime);
+    if (typeof window.tpOnLiveUpdate === 'function') window.tpOnLiveUpdate(this.results, this.startTime, this);
     if (val.length >= this.text.length) this.finish();
+  },
+  handleStrictInput() {
+    const val = this.input.value;
+    const now = performance.now();
+    if (val.length > this.pos) {
+      const idx = this.pos;
+      const expected = this.text[idx];
+      const typed = val[idx];
+      const correct = (typed || '').toLowerCase() === (expected || '').toLowerCase();
+      const dt = now - this.lastKeyTime;
+      this.lastKeyTime = now;
+      this.results[idx] = { expected, typed, correct, dt };
+      recordKeystroke(expected, typed, correct, dt);
+      if (typeof window.tpOnKeyPress === 'function') window.tpOnKeyPress(typed, correct, expected);
+      if (correct) {
+        if (this.spans[idx]) this.spans[idx].className = 'tp-char tp-char-correct';
+        this.pos++;
+        if (expected === ' ' && typeof window.tpOnWordBoundary === 'function') window.tpOnWordBoundary();
+      } else {
+        this.errorCount++;
+        if (this.spans[idx]) {
+          const span = this.spans[idx];
+          span.className = 'tp-char tp-char-wrong';
+          clearTimeout(span._wrongTimer);
+          span._wrongTimer = setTimeout(() => { if (this.pos === idx) span.className = 'tp-char'; }, 260);
+        }
+      }
+      this.input.value = this.text.slice(0, this.pos);
+      this.updateCursor();
+      if (typeof window.tpOnProgress === 'function') window.tpOnProgress(this.text[this.pos] || null);
+    } else if (val.length < this.pos) {
+      this.input.value = this.text.slice(0, this.pos);
+    }
+    this.lastLen = this.input.value.length;
+    if (typeof window.tpOnLiveUpdate === 'function') window.tpOnLiveUpdate(this.results, this.startTime, this);
+    if (this.pos >= this.text.length) this.finish();
   },
   finish() {
     if (this.input) this.input.oninput = null;
     const elapsedMs = performance.now() - this.startTime;
-    let correctCount = 0;
-    this.results.forEach(r => { if (r && r.correct) correctCount++; });
-    const accuracy = this.text.length ? Math.round((correctCount / this.text.length) * 100) : 100;
-    const stats = { text: this.text, accuracy, elapsedMs, correctCount, results: this.results };
+    let correctCount, errorCount;
+    if (this.strict) {
+      correctCount = this.text.length;
+      errorCount = this.errorCount;
+    } else {
+      correctCount = 0;
+      this.results.forEach(r => { if (r && r.correct) correctCount++; });
+      errorCount = this.text.length - correctCount;
+    }
+    const total = correctCount + errorCount;
+    const accuracy = total ? Math.round((correctCount / total) * 100) : 100;
+    const stats = { text: this.text, accuracy, elapsedMs, correctCount, errorCount, results: this.results };
     if (this.onComplete) this.onComplete(stats);
   }
 };
@@ -787,7 +888,7 @@ function renderTodayTab() {
    8. FINGER SCHOOL
    ========================================================= */
 const FINGER_LESSONS = [
-  { title: 'Home Row', newKeys: ['a','s','d','f','j','k','l',';'], lines: ['asdf jkl;', 'fff jjj', 'ddd kkk', 'a sad lad', 'a dad asks; all fall'] },
+  { title: 'Home Row', newKeys: ['a','s','d','f','j','k','l',';'], lines: ['asdf jkl;', 'asdf ;lkj', 'fdsa jkl;', 'fff jjj', 'ddd kkk', 'a sad lad', 'a dad asks; all fall'] },
   { title: 'Add E & I', newKeys: ['e','i'], lines: ['ded kik', 'a kid', 'I like a sled', 'a lid; a disk', 'if a kid is sad'] },
   { title: 'Add R & U', newKeys: ['r','u'], lines: ['frf juj', 'a fur rug', 'us; fur; dirt', 'a red fruit is sure'] },
   { title: 'Add T, Y, G, H', newKeys: ['t','y','g','h'], lines: ['ftf jyj', 'the hat', 'a gas tag', 'high tags; gift jay'] },
@@ -840,6 +941,7 @@ function openLesson(idx) {
       <div class="tp-kb-wrap" id="tpFsKeyboard"></div>
     </div>
     <div class="tp-hands-wrap" id="tpFsHands"></div>
+    <div class="tp-next-key-label" id="tpFsNextLabel"></div>
     <p style="text-align:center; font-size:13px; color:var(--text-secondary); margin:10px 0 16px;">Lesson ${idx + 1}: ${lesson.title} &mdash; new keys: <strong>${lesson.newKeys.join(' ').toUpperCase()}</strong></p>
     <div class="tp-stat-row">
       <div class="tp-stat-pill">Line <span class="big" id="tpFsLineNum">1/${lesson.lines.length}</span></div>
@@ -856,6 +958,14 @@ function openLesson(idx) {
   window.tpOnProgress = (nextChar) => {
     buildKeyboard('tpFsKeyboard', 'lesson', nextChar, introduced);
     buildHands('tpFsHands', nextChar);
+    updateNextKeyLabel('tpFsNextLabel', nextChar);
+  };
+  window.tpOnKeyPress = (typed, correct) => {
+    flashKeyPress('tpFsKeyboard', (typed || '').toLowerCase(), correct);
+  };
+  window.tpOnLiveUpdate = (results, startTime, drill) => {
+    const total = drill.pos + drill.errorCount;
+    document.getElementById('tpFsAcc').textContent = (total ? Math.round((drill.pos / total) * 100) : 100) + '%';
   };
   runFsLine();
 }
@@ -885,7 +995,8 @@ function runFsLine() {
     } else {
       finishLesson();
     }
-  });
+  }, true);
+  if (typeof window.tpOnProgress === 'function') window.tpOnProgress(line[0] || null);
 }
 
 function finishLesson() {
@@ -944,7 +1055,7 @@ function tpSaveCustomList() {
 let practiceWords = [];
 let practiceIdx = 0;
 let practiceCorrectChars = 0;
-let practiceTypedChars = 0;
+let practiceErrorChars = 0;
 let practiceStart = 0;
 
 function tpStartPractice() {
@@ -953,16 +1064,19 @@ function tpStartPractice() {
   const list = getAllWordLists().find(l => l.id === sel.value);
   if (!list || !list.words.length) return;
   practiceWords = [...list.words].sort(() => Math.random() - 0.5);
-  practiceIdx = 0; practiceCorrectChars = 0; practiceTypedChars = 0; practiceStart = performance.now();
+  practiceIdx = 0; practiceCorrectChars = 0; practiceErrorChars = 0; practiceStart = performance.now();
   document.getElementById('tpPracticeArea').style.display = 'block';
   document.getElementById('tpPracticeCelebrate').innerHTML = '';
   window.tpOnWordBoundary = null;
   window.tpOnProgress = null;
-  window.tpOnLiveUpdate = (results) => {
-    let c = 0; results.forEach(r => { if (r && r.correct) c++; });
+  window.tpOnKeyPress = null;
+  window.tpOnLiveUpdate = (results, startTime, drill) => {
     const mins = Math.max((performance.now() - practiceStart) / 60000, 1 / 60);
-    const wpm = Math.round(((practiceCorrectChars + c) / 5) / mins);
+    const wpm = Math.round(((practiceCorrectChars + drill.pos) / 5) / mins);
     document.getElementById('tpPracticeWpm').textContent = wpm;
+    const totalCorrect = practiceCorrectChars + drill.pos;
+    const totalAttempts = totalCorrect + practiceErrorChars + drill.errorCount;
+    document.getElementById('tpPracticeAcc').textContent = (totalAttempts ? Math.round((totalCorrect / totalAttempts) * 100) : 100) + '%';
   };
   runPracticeWord();
 }
@@ -971,8 +1085,8 @@ function runPracticeWord() {
   const word = practiceWords[practiceIdx];
   Drill.start(word, document.getElementById('tpPracticeInput'), document.getElementById('tpPracticeDisplay'), (stats) => {
     practiceCorrectChars += stats.correctCount;
-    practiceTypedChars += stats.text.length;
-    const accPct = practiceTypedChars ? Math.round((practiceCorrectChars / practiceTypedChars) * 100) : 100;
+    practiceErrorChars += stats.errorCount;
+    const accPct = Math.round((practiceCorrectChars / (practiceCorrectChars + practiceErrorChars)) * 100);
     document.getElementById('tpPracticeAcc').textContent = accPct + '%';
     practiceIdx++;
     if (practiceIdx < practiceWords.length) {
@@ -989,7 +1103,7 @@ function runPracticeWord() {
         <button type="button" class="tp-action-btn" style="margin-top:12px;" onclick="tpStartPractice()">Practice Again</button></div>`;
       updateNextStepBanner();
     }
-  });
+  }, true);
 }
 
 /* =========================================================
@@ -1011,15 +1125,21 @@ function buildCoachSession(count) {
 let coachWords = [];
 let coachIdx = 0;
 let coachCorrectChars = 0;
-let coachTypedChars = 0;
+let coachErrorChars = 0;
 
 function tpStartCoachSession() {
   coachWords = buildCoachSession(12);
-  coachIdx = 0; coachCorrectChars = 0; coachTypedChars = 0;
+  coachIdx = 0; coachCorrectChars = 0; coachErrorChars = 0;
   document.getElementById('tpCoachArea').style.display = 'block';
   document.getElementById('tpCoachCelebrate').innerHTML = '';
   window.tpOnWordBoundary = null;
   window.tpOnProgress = null;
+  window.tpOnKeyPress = null;
+  window.tpOnLiveUpdate = (results, startTime, drill) => {
+    const totalCorrect = coachCorrectChars + drill.pos;
+    const totalAttempts = totalCorrect + coachErrorChars + drill.errorCount;
+    document.getElementById('tpCoachAcc').textContent = (totalAttempts ? Math.round((totalCorrect / totalAttempts) * 100) : 100) + '%';
+  };
   runCoachWord();
 }
 function runCoachWord() {
@@ -1027,8 +1147,8 @@ function runCoachWord() {
   const word = coachWords[coachIdx];
   Drill.start(word, document.getElementById('tpCoachInput'), document.getElementById('tpCoachDisplay'), (stats) => {
     coachCorrectChars += stats.correctCount;
-    coachTypedChars += stats.text.length;
-    const accPct = coachTypedChars ? Math.round((coachCorrectChars / coachTypedChars) * 100) : 100;
+    coachErrorChars += stats.errorCount;
+    const accPct = Math.round((coachCorrectChars / (coachCorrectChars + coachErrorChars)) * 100);
     document.getElementById('tpCoachAcc').textContent = accPct + '%';
     coachIdx++;
     if (coachIdx < coachWords.length) {
@@ -1044,7 +1164,7 @@ function runCoachWord() {
       renderHeatMap();
       updateNextStepBanner();
     }
-  });
+  }, true);
 }
 
 function renderHeatMap() {
