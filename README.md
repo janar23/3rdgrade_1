@@ -1,7 +1,7 @@
 # 🌟 Sanav & Sanha's 3rd Grade Learning Hub
 
 **Live Web Application:** <https://janar23.github.io/3rdgrade_1/>\
-**School:** Smotherman Elementary School • Prosper Independent School District (Prosper, TX)\
+**School:** Smothermon Elementary School • Prosper Independent School District (Prosper, TX)\
 **Grade Level:** 3rd Grade (Foundational Math & Literacy Curriculum)
 
 ---
