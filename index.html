@@ -1822,6 +1822,9 @@
       <button type="button" class="apple-studio-launch-btn" onclick="openApplePatternsStudio()" title="Launch Apple-Style Powerful Patterns Practice (-le Words)">
         <span>🍎</span> Powerful Patterns (-le)
       </button>
+      <a href="./typing-powerup.html" class="apple-studio-launch-btn" style="text-decoration:none; background:linear-gradient(135deg, #34C759 0%, #30B0C7 100%); color:white;" title="Launch Typing Power-Up Studio">
+        <span>⌨️</span> Typing Power-Up
+      </a>
       <div class="stat-badge">
         <span>⭐</span>
         <span id="starCounter">0 Stars</span>
@@ -1856,17 +1859,21 @@
     <section class="welcome-banner">
       <div>
         <h2 id="welcomeHeading">Welcome back, Super Sanav! 🌟</h2>
-        <p id="welcomeSubtext"><strong>This Week's Focus (Nov 16–20):</strong> Multiplication &amp; Division (2s Facts) • Powerful Patterns (-le Syllables) • Perimeter &amp; Elapsed Time • Print Features • Everyday Energy!</p>
+        <p id="welcomeSubtext"><strong>This Week's Focus (Dec 4–11 Catch-Up):</strong> Animal Research • Wild Weather • Impactful People &amp; Culture • Unit 2 Math Reteach • VCCV &amp; Silent Letters! (Prior studios preserved below.)</p>
       </div>
       <div class="target-boost-tags" id="profilePills">
         <a href="./multiplication-division.html" class="boost-pill" style="text-decoration:none; background:linear-gradient(135deg, #0071E3 0%, #00C7BE 100%); color:white; font-weight:800; box-shadow:0 4px 14px rgba(0,113,227,0.35);">⚡ New: Multiplication &amp; Division Studio</a>
         <button type="button" class="apple-studio-launch-btn" onclick="openApplePatternsStudio()">🍎 Powerful Patterns Studio (-le Words)</button>
+        <a href="./typing-powerup.html" class="boost-pill" style="text-decoration:none; background:linear-gradient(135deg, #34C759 0%, #30B0C7 100%); color:white; font-weight:800; box-shadow:0 4px 14px rgba(52,199,89,0.3);">⌨️ New: Typing Power-Up Studio</a>
         <a href="./sanav/index.html" class="boost-pill" style="text-decoration:none; background:#0066CC; color:white; box-shadow:0 4px 12px rgba(0,102,204,0.25);">🚀 Sanav Math Studio</a>
         <a href="./sanha/index.html" class="boost-pill" style="text-decoration:none; background:#FF2D55; color:white; box-shadow:0 4px 12px rgba(255,45,85,0.25);">✨ Sanha Math Studio</a>
-        <button type="button" class="boost-pill" style="border:none; cursor:pointer;" onclick="switchTab('math'); filterMathWeek('nov2');">⏱️ Perimeter & Time</button>
-        <button type="button" class="boost-pill" style="border:none; cursor:pointer;" onclick="switchTab('missions'); selectBook(0);">📑 Print Features</button>
-        <button type="button" class="boost-pill" style="border:none; cursor:pointer;" onclick="switchTab('missions'); selectBook(1);">⚡ Everyday Energy</button>
-        <button type="button" class="boost-pill" style="border:none; cursor:pointer;" onclick="switchTab('reading'); selectPhonicsUnit(0);">✍️ Powerful Patterns Literacy</button>
+        <button type="button" class="boost-pill" style="border:none; cursor:pointer; background:linear-gradient(135deg,#EA580C 0%,#F59E0B 100%); color:white; font-weight:800;" onclick="switchTab('math'); filterMathWeek('decreteach');">🎯 Dec Reteach &amp; ×/÷</button>
+        <button type="button" class="boost-pill" style="border:none; cursor:pointer;" onclick="switchTab('missions'); selectBook(0);">🐾 Animal Research</button>
+        <button type="button" class="boost-pill" style="border:none; cursor:pointer;" onclick="switchTab('missions'); selectBook(1);">🌦️ Wild Weather</button>
+        <button type="button" class="boost-pill" style="border:none; cursor:pointer;" onclick="switchTab('missions'); selectBook(2);">🤝 Impactful People</button>
+        <button type="button" class="boost-pill" style="border:none; cursor:pointer;" onclick="switchTab('reading'); selectPhonicsUnit(0);">✍️ Dec 4–11 VCCV Literacy</button>
+        <button type="button" class="boost-pill" style="border:none; cursor:pointer;" onclick="switchTab('math'); filterMathWeek('nov2');">⏱️ Perimeter &amp; Time</button>
+        <button type="button" class="boost-pill" style="border:none; cursor:pointer;" onclick="switchTab('reading'); selectPhonicsUnit(1);">📖 Powerful Patterns (-le)</button>
       </div>
     </section>
 
@@ -1982,7 +1989,8 @@
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span style="font-size:0.8rem; font-weight:800; color:#1E40AF; text-transform:uppercase;">📅 Choose Math Unit:</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="phonics-unit-btn active" id="mathFilterBtnAll" onclick="filterMathWeek('all')">🌟 All Math Power-Ups (8)</button>
+              <button type="button" class="phonics-unit-btn active" id="mathFilterBtnAll" onclick="filterMathWeek('all')">🌟 All Math Power-Ups (9)</button>
+              <button type="button" class="phonics-unit-btn" id="mathFilterBtnDecReteach" onclick="filterMathWeek('decreteach')">🎯 Dec Reteach &amp; ×/÷ (3)</button>
               <button type="button" class="phonics-unit-btn" id="mathFilterBtnNov2" onclick="filterMathWeek('nov2')">⏱️ Nov 2–6 • Perimeter & Elapsed Time (2)</button>
               <button type="button" class="phonics-unit-btn" id="mathFilterBtnOct26" onclick="filterMathWeek('oct26')">📏 Oct 26–30 • Perimeter & Data Intervals (2)</button>
               <button type="button" class="phonics-unit-btn" id="mathFilterBtnPlaceVal" onclick="filterMathWeek('placeval')">🔢 Unit 1 • Place Value to 100,000 (5)</button>
@@ -1995,12 +2003,12 @@
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
           <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-              <span id="mathUnitBadge" style="background:#2563EB; color:white; font-size:0.75rem; font-weight:800; padding:4px 10px; border-radius:20px; text-transform:uppercase;">Nov 2–6 • This Week</span>
-              <span style="color:var(--text-muted); font-size:0.85rem; font-weight:700;">Weekly Smore Newsletter Alignment</span>
+              <span id="mathUnitBadge" style="background:#EA580C; color:white; font-size:0.75rem; font-weight:800; padding:4px 10px; border-radius:20px; text-transform:uppercase;">Dec 4–11 • Catch-Up</span>
+              <span style="color:var(--text-muted); font-size:0.85rem; font-weight:700;">Weekly Smore &amp; Unit 2 Reteach Alignment</span>
             </div>
-            <h2 id="mathHubTitle" style="color:#1E3A8A; font-size:1.4rem; margin-bottom:4px;">Perimeter Architect & Elapsed Time Navigator 📐⏱️</h2>
+            <h2 id="mathHubTitle" style="color:#1E3A8A; font-size:1.4rem; margin-bottom:4px;">Unit 2 Math Reteach Gauntlet &amp; ×/÷ Launchpad 🎯📐</h2>
             <p id="mathTargetSkillLabel" style="color:#1D4ED8; font-size:0.95rem; font-weight:600;">
-              <strong>Target Skills:</strong> Polygon Perimeter & Missing Sides • Elapsed Time on Number Lines & Clocks • Data Intervals & Place Value
+              <strong>Target Skills:</strong> 3-Digit Subtraction &amp; Regrouping • Estimation • Missing-Side Perimeter • 2-Step Bar Models • Multiplication &amp; Division
             </p>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -2013,13 +2021,41 @@
 
       <div class="module-grid">
 
-        <!-- NEW CARD A: Perimeter Architect (Nov 2-6 & Oct 26-30 Weekly Focus) -->
+        <!-- NEW CARD: Unit 2 Math Reteach Gauntlet (Dec 4–11 Catch-Up) -->
+        <div class="card" id="cardUnit2Reteach" style="border: 2px solid #EA580C; grid-column: 1 / -1;">
+          <div>
+            <div class="card-header">
+              <div class="card-icon" style="background:#FFEDD5; color:#C2410C;">🎯</div>
+              <div class="card-title">
+                <h3>Unit 2 Math Reteach Gauntlet <span style="background:#EA580C; color:white; font-size:0.7rem; padding:2px 8px; border-radius:10px; vertical-align:middle;">DEC 4–11 • THIS WEEK</span></h3>
+                <span>Ms. Otankis's Dec 2 Canva Review Word Problems • Subtraction, Estimation, Perimeter &amp; 2-Step Check</span>
+              </div>
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">
+              <strong>Problem-Solving Routine:</strong> ① Circle the key numbers &nbsp;•&nbsp; ② Draw a bar model / strip diagram &nbsp;•&nbsp; ③ Double-check Step 2 before picking your answer!
+            </p>
+
+            <div class="game-box">
+              <div id="unit2ReteachVisualBox" style="background:#FFF7ED; border:2px dashed #FB923C; border-radius:14px; padding:14px; margin-bottom:10px; font-weight:800; color:#9A3412; font-size:0.95rem;">
+                <!-- Visual bar model rendered by JS -->
+              </div>
+              <div id="unit2ReteachQuestion" style="font-weight:700; font-size:1.05rem; color:var(--text-main); min-height:44px;">
+                Loading Unit 2 Reteach problem...
+              </div>
+              <div class="option-grid" id="unit2ReteachOptions"></div>
+              <div class="feedback-msg" id="unit2ReteachFeedback"></div>
+            </div>
+          </div>
+          <button class="action-btn" style="background:linear-gradient(135deg,#EA580C 0%,#F59E0B 100%);" onclick="generateUnit2ReteachQuestion()">Next Unit 2 Reteach Problem 🎯</button>
+        </div>
+
+        <!-- PRIOR CARD A: Perimeter Architect (Nov 2-6 & Oct 26-30 Review) -->
         <div class="card" id="cardPerimeter" style="border: 2px solid var(--primary);">
           <div>
             <div class="card-header">
               <div class="card-icon" style="background:#DBEAFE; color:#1D4ED8;">📏</div>
               <div class="card-title">
-                <h3>Perimeter Architect <span style="background:#EEF2FF; color:var(--primary); font-size:0.7rem; padding:2px 8px; border-radius:10px; vertical-align:middle;">THIS WEEK</span></h3>
+                <h3>Perimeter Architect <span style="background:#E0E7FF; color:#3730A3; font-size:0.7rem; padding:2px 8px; border-radius:10px; vertical-align:middle;">NOV 2–6 REVIEW</span></h3>
                 <span>Add All Outer Sides & Missing Side Mysteries</span>
               </div>
             </div>
@@ -3178,11 +3214,278 @@
        ========================================================================== */
     const inAppBooks = [
       {
+        id: "book_who_would_win_research",
+        title: "\u201CWho Would Win?\u201D Animal Research Battle Book",
+        author: "3rd Grade ELAR • This Week's Focus (Dec 11)",
+        type: "Grade 3 Animal Research • Compare & Contrast Argument",
+        badge: "🌟 DEC 4–11 • ELAR FOCUS",
+        badgeClass: "badge-storyline",
+        youtubeEmbed: "https://www.youtube-nocookie.com/embed/3mAl9QMJJTo",
+        vocab: ["Fact vs. Opinion", "Habitat", "Predator & Defense", "Comparison Argument"],
+        pages: [
+          {
+            page: 1,
+            clue: "Fact vs. Opinion in Research",
+            text: "Before you write a \u201CWho Would Win?\u201D animal battle book, think like a real researcher! A FACT is a statement you can prove true with measurements, science books, or observation—for example, 'A polar bear has a thick layer of blubber and fur to stay warm in freezing Arctic water.' An OPINION is what someone thinks or feels—like 'Polar bears are the coolest animals on Earth.' Strong comparison essays always use verified facts as evidence, not just opinions!"
+          },
+          {
+            page: 2,
+            clue: "Habitats Shape How Animals Survive",
+            text: "Every animal lives in a HABITAT that gives it food, water, shelter, and space to survive. Desert reptiles handle blazing heat with tough scales and burrow underground during the hottest hours. Ocean hunters like sharks use streamlined fins and sharp senses to glide swiftly through deep water. When comparing two animals, always ask: Where would this battle happen—land, water, or ice? Home-field habitat can completely change who has the advantage!"
+          },
+          {
+            page: 3,
+            clue: "Predators, Armor & Clever Defenses",
+            text: "In nature, a PREDATOR hunts for food, while prey animals rely on clever DEFENSES to escape or protect themselves. Some animals use speed, camouflage, or sharp claws. Others have built-in armor like shells, thick hides, or quills. A great researcher compares BOTH offense (strength, bite, speed) and defense (camouflage, armor, agility) side by side in a chart before deciding who comes out on top."
+          },
+          {
+            page: 4,
+            clue: "Writing a Comparison Argument",
+            text: "Now it is time to write your argument! Start with a clear CLAIM naming your winner. Next, back up your claim with at least two or three concrete FACTS from your research chart, using transition words like 'however,' 'in contrast,' 'both,' and 'as a result.' Finish with a punchy conclusion that explains why your animal's habitat advantage and defenses seal the victory!"
+          }
+        ],
+        questions: [
+          {
+            q: "Which sentence is a FACT you could prove in a research book?",
+            opts: [
+              "Grizzly bears are the most awesome animals in the forest.",
+              "A grizzly bear has strong curved claws used for digging and catching fish.",
+              "Sharks are way scarier than every land animal.",
+              "Tiger stripes look much cooler than lion manes."
+            ],
+            ans: 1,
+            hint: "A fact can be checked and proven with science sources—grizzly bear claws are measurable and observable!"
+          },
+          {
+            q: "Why does an animal's HABITAT matter when predicting the winner of a comparison?",
+            opts: [
+              "Because an animal's body and defenses are built to survive in its own habitat",
+              "Because all animals live in the exact same place",
+              "Because habitats never affect speed or temperature",
+              "Because research books skip habitat facts"
+            ],
+            ans: 0,
+            hint: "An animal adapted for deep water has a huge advantage in the ocean compared to a land animal!"
+          },
+          {
+            q: "What should a researcher put in a comparison chart before choosing a winner?",
+            opts: [
+              "Only cute nicknames for each animal",
+              "Only opinions from friends",
+              "Verified facts about both animals' size, habitat, predator tools, and defenses",
+              "A list of imaginary superpowers"
+            ],
+            ans: 2,
+            hint: "Comparing offense, defense, size, and habitat side by side gives solid evidence for your claim!"
+          },
+          {
+            q: "Which set of transition words helps show how two animals are similar or different?",
+            opts: [
+              "Both, however, in contrast, while",
+              "Purple, yellow, quickly, loudly",
+              "Yesterday, tomorrow, maybe, never",
+              "Once upon a time, the end"
+            ],
+            ans: 0,
+            hint: "Words like 'both,' 'however,' 'in contrast,' and 'while' signal comparison and contrast!"
+          },
+          {
+            q: "What makes the strongest conclusion in a 'Who Would Win?' argument?",
+            opts: [
+              "Adding a brand-new animal you never researched",
+              "Restating your claim and summarizing how the key facts prove your winner",
+              "Writing 'I just picked this one because I like it'",
+              "Skipping the ending altogether"
+            ],
+            ans: 1,
+            hint: "A strong conclusion ties your claim directly back to your researched evidence!"
+          }
+        ]
+      },
+      {
+        id: "book_wild_weather_watchers",
+        title: "Wild Weather Watchers",
+        author: "3rd Grade Science • This Week's Focus (Dec 11)",
+        type: "Grade 3 Science • Weather Tools, Patterns & Forecasting",
+        badge: "🌦️ DEC 4–11 • SCIENCE FOCUS",
+        badgeClass: "badge-storyline",
+        youtubeEmbed: "https://www.youtube-nocookie.com/embed/3mAl9QMJJTo",
+        vocab: ["Temperature", "Precipitation", "Wind Speed & Direction", "Forecast & Climate"],
+        pages: [
+          {
+            page: 1,
+            clue: "What Is Weather vs. Climate?",
+            text: "Every morning in Prosper, TX, you check the sky before heading to school—is it sunny, windy, rainy, or chilly? That day-to-day condition of the atmosphere outside is called WEATHER! Weather can change in just a few hours when a cold front rolls in. CLIMATE, on the other hand, is the usual weather pattern in a place measured over many years, such as hot summers and mild winters."
+          },
+          {
+            page: 2,
+            clue: "Temperature & Thermometers",
+            text: "TEMPERATURE tells us how warm or cool the air is. Meteorologists measure temperature using a THERMOMETER. Thermal energy from the Sun warms the Earth's surface during the day, causing the liquid or digital reading inside a thermometer to rise. At night, when the Sun goes down, the air cools and the temperature drops."
+          },
+          {
+            page: 3,
+            clue: "Wind Speed, Direction & Tools",
+            text: "Moving air is called WIND, and scientists measure both how fast it blows and which way it comes from! A WIND VANE (or weather vane) points to the direction the wind is blowing FROM—such as North, South, East, or West. An ANEMOMETER has spinning cups that measure wind speed. Faster wind spins the cups more quickly!"
+          },
+          {
+            page: 4,
+            clue: "Precipitation & Weather Forecasts",
+            text: "Water that falls from clouds to Earth is called PRECIPITATION—including rain, snow, sleet, and hail! A RAIN GAUGE collects falling rain so scientists can measure how many inches fell. By tracking temperature, wind, air pressure, and precipitation over several days, meteorologists spot weather patterns and build a FORECAST to help families plan safely."
+          }
+        ],
+        questions: [
+          {
+            q: "Which weather tool measures how warm or cool the air is outside?",
+            opts: [
+              "Rain gauge",
+              "Thermometer",
+              "Wind vane",
+              "Compass"
+            ],
+            ans: 1,
+            hint: "Think of 'thermal' = heat! A thermometer measures temperature."
+          },
+          {
+            q: "What does a wind vane show meteorologists?",
+            opts: [
+              "How many inches of rain fell",
+              "How hot the sidewalk is",
+              "The direction the wind is blowing from",
+              "How many clouds are in Texas"
+            ],
+            ans: 2,
+            hint: "A wind vane points into the wind to show direction (N, S, E, W), while an anemometer measures speed!"
+          },
+          {
+            q: "Which list includes ONLY examples of precipitation?",
+            opts: [
+              "Rain, snow, sleet, hail",
+              "Wind, sunshine, rocks, sand",
+              "Thunder, lightning, shadows, heat",
+              "Clouds, mountains, rivers, soil"
+            ],
+            ans: 0,
+            hint: "Precipitation is water falling from clouds in liquid or frozen form!"
+          },
+          {
+            q: "How is WEATHER different from CLIMATE?",
+            opts: [
+              "Weather happens over many years, while climate changes every hour",
+              "Weather is day-to-day atmospheric conditions, while climate is the long-term pattern",
+              "They mean the exact same thing",
+              "Only deserts have climate"
+            ],
+            ans: 1,
+            hint: "Weather is what you see today; climate is the usual pattern over decades."
+          },
+          {
+            q: "How do meteorologists make a weather forecast?",
+            opts: [
+              "By guessing without looking outside",
+              "By only checking last summer's photos",
+              "By collecting measurements with weather tools and looking for patterns",
+              "By spinning a toy wheel"
+            ],
+            ans: 2,
+            hint: "Forecasts rely on data patterns from thermometers, rain gauges, wind vanes, and anemometers!"
+          }
+        ]
+      },
+      {
+        id: "book_impactful_people_culture",
+        title: "Impactful People & Culture",
+        author: "3rd Grade Social Studies • This Week's Focus (Dec 4 & 11)",
+        type: "Grade 3 Social Studies • Heritage, Traditions & Inspiring Leaders",
+        badge: "🌎 DEC 4–11 • SOCIAL STUDIES",
+        badgeClass: "badge-storyline",
+        youtubeEmbed: "https://www.youtube-nocookie.com/embed/3mAl9QMJJTo",
+        vocab: ["Culture", "Heritage", "Tradition", "Community Leader"],
+        pages: [
+          {
+            page: 1,
+            clue: "What Makes Up Culture?",
+            text: "Walk through any neighborhood in Texas and you will see wonderful CULTURE all around you! Culture is the shared way of life of a group of people—including the languages they speak, the foods they cook, the music they play, the stories they tell, and the holidays they celebrate. Sharing culture helps neighbors understand and respect one another."
+          },
+          {
+            page: 2,
+            clue: "Heritage & Family Traditions",
+            text: "HERITAGE is the history, values, and customs passed down from grandparents and ancestors to younger generations. A TRADITION is a special celebration or activity a family or community repeats year after year—like lighting candles, baking a favorite dish, attending a parade, or telling family stories during winter gatherings."
+          },
+          {
+            page: 3,
+            clue: "Inspiring Leaders Shape Communities",
+            text: "Throughout history, IMPACTFUL PEOPLE have stepped up to solve problems, protect fairness, and help others. Some leaders—like scientists, doctors, and inventors—create tools that keep families healthy and safe. Others—like teachers, volunteers, and civic heroes—bring people together to build stronger schools, parks, and neighborhoods."
+          },
+          {
+            page: 4,
+            clue: "How 3rd Graders Can Make an Impact",
+            text: "You don't have to be famous or grown up to be a community leader! When you show kindness to a new classmate, listen to someone's family traditions with curiosity, help keep your school clean, or work hard as a team partner, you are making a positive impact right here at Smotherman Elementary. Every small act of respect helps our community shine!"
+          }
+        ],
+        questions: [
+          {
+            q: "What is CULTURE?",
+            opts: [
+              "Only the weather in a town",
+              "The shared way of life of a group, including foods, music, languages, and celebrations",
+              "A list of math equations",
+              "The tallest building in a city"
+            ],
+            ans: 1,
+            hint: "Culture covers daily traditions, foods, art, language, stories, and celebrations!"
+          },
+          {
+            q: "Which is the BEST example of a family TRADITION?",
+            opts: [
+              "Cooking a special grandparent's recipe together every holiday season",
+              "Checking the thermometer once on Tuesday",
+              "Dropping a pencil in class",
+              "Forgetting your homework folder"
+            ],
+            ans: 0,
+            hint: "Traditions are meaningful customs repeated and passed down over time!"
+          },
+          {
+            q: "What does HERITAGE refer to?",
+            opts: [
+              "Only video games invented this year",
+              "The history, customs, and values passed down from earlier generations",
+              "Tomorrow's weather forecast",
+              "A type of cloud"
+            ],
+            ans: 1,
+            hint: "Heritage connects us to the people and stories that came before us!"
+          },
+          {
+            q: "How do impactful community leaders help society?",
+            opts: [
+              "By refusing to listen to anyone",
+              "By solving problems, inventing helpful tools, and working to make life better for others",
+              "By keeping every good idea a secret",
+              "By ignoring their neighborhood"
+            ],
+            ans: 1,
+            hint: "Impactful people leave their communities safer, fairer, and stronger!"
+          },
+          {
+            q: "How can a 3rd grader make a positive impact at school?",
+            opts: [
+              "By welcoming new students, respecting different traditions, and helping teammates",
+              "By interrupting during read-alouds",
+              "By leaving trash on the playground",
+              "By only working alone"
+            ],
+            ans: 0,
+            hint: "Kindness, respect, and teamwork make a big difference right in your own classroom!"
+          }
+        ]
+      },
+      {
         id: "book_print_features",
         title: "Print Features Detective: Navigating Non-Fiction",
-        author: "3rd Grade ELAR • This Week's Focus (Nov 2–6)",
+        author: "3rd Grade ELAR • Nov 2–6 Review",
         type: "Grade 3 Informational Text • Print & Graphic Features",
-        badge: "🌟 THIS WEEK: ELAR",
+        badge: "📅 REVIEW • NOV 2–6",
         badgeClass: "badge-storyline",
         youtubeEmbed: "https://www.youtube-nocookie.com/embed/3mAl9QMJJTo",
         vocab: ["Table of Contents", "Heading & Subheading", "Caption & Diagram", "Glossary & Index"],
@@ -3258,9 +3561,9 @@
       {
         id: "book_everyday_energy",
         title: "Everyday Energy: M.E.L.T.S. in Action!",
-        author: "3rd Grade Science • This Week's Focus (Nov 2–6)",
+        author: "3rd Grade Science • Nov 2–6 Review",
         type: "Grade 3 Science • Forms of Energy (TX TEKS 3.6A)",
-        badge: "⚡ THIS WEEK: SCIENCE",
+        badge: "📅 REVIEW • NOV 2–6",
         badgeClass: "badge-raz",
         youtubeEmbed: "https://www.youtube-nocookie.com/embed/fjuvatIoSzY",
         vocab: ["Mechanical", "Electrical", "Light & Thermal", "Sound Vibrations"],
@@ -3336,9 +3639,9 @@
       {
         id: "book_culture_reflection",
         title: "Reflections of Culture in Our Community",
-        author: "3rd Grade Social Studies • This Week's Focus (Nov 2–6)",
+        author: "3rd Grade Social Studies • Nov 2–6 Review",
         type: "Grade 3 Social Studies • Culture & Veterans Day",
-        badge: "🌎 THIS WEEK: SOCIAL STUDIES",
+        badge: "📅 REVIEW • NOV 2–6",
         badgeClass: "badge-storyline",
         youtubeEmbed: "https://www.youtube-nocookie.com/embed/RwSYrsjTiW4",
         vocab: ["Culture", "Tradition", "Heritage", "Veterans Day"],
@@ -3920,6 +4223,12 @@
       document.getElementById('profileEmoji').textContent = isSanav ? '🚀' : '✨';
       document.getElementById('hubTitle').textContent = isSanav ? "Sanav's 3rd Grade Hub" : "Sanha's 3rd Grade Hub";
       document.getElementById('welcomeHeading').textContent = isSanav ? "Welcome back, Super Sanav! 🌟" : "Welcome back, Star Sanha! 💖";
+      const subEl = document.getElementById('welcomeSubtext');
+      if (subEl) {
+        subEl.innerHTML = isSanav
+          ? "<strong>This Week's Focus (Dec 4–11 Catch-Up):</strong> Animal Research • Wild Weather • Impactful People &amp; Culture • Unit 2 Math Reteach (Bar Models &amp; 2-Step Check!) • VCCV &amp; Silent Letters!"
+          : "<strong>This Week's Focus (Dec 4–11 Catch-Up):</strong> Animal Research • Wild Weather • Impactful People &amp; Culture • Unit 2 Math Reteach (Circle Numbers &amp; Regrouping!) • VCCV &amp; Silent Letters!";
+      }
       
       updateUI();
       renderSavedWords();
@@ -4460,17 +4769,93 @@
       if (word) speakText(word);
     }
 
+    const unit2ReteachQuestions = [
+      {
+        visual: "🍑 Bar Model: [ Total Peach Trees: 822 ]  =  [ Sold: 457 ] + [ Left: ? ]  •  Circle: 822, 457",
+        q: "Problem 1 (Peach Trees Subtraction): An orchard grew 822 peach trees. After a big fall sale, 457 peach trees were sold. How many peach trees are left in the orchard?",
+        options: ["365 peach trees", "375 peach trees", "435 peach trees", "1,279 peach trees"],
+        ans: "365 peach trees",
+        hint: "Circle 822 and 457, then subtract: 822 − 457. Regroup the tens and hundreds: 12−7=5, 11−5=6, 7−4=3 → 365! Check Step 2: 365 + 457 = 822!"
+      },
+      {
+        visual: "🖼️ Estimation Strip: [ 47 ≈ 50 ] + [ 86 ≈ 90 ] + [ 112 ≈ 110 ]  •  Round each to the nearest TEN!",
+        q: "Problem 2 (3 Posters Estimation): Three classes made 47, 86, and 112 posters for the Culture Fair. Round each number to the nearest ten to estimate the total number of posters.",
+        options: ["250 posters", "230 posters", "200 posters", "260 posters"],
+        ans: "250 posters",
+        hint: "Circle 47, 86, and 112. Round to the nearest ten: 47 → 50, 86 → 90, 112 → 110. Add: 50 + 90 + 110 = 250! (Exact total is 245, so 250 is super close!)"
+      },
+      {
+        visual: "🚩 Rectangle Flag: Perimeter P = 50 in  •  Top = ?  |  Bottom = ?  |  Left = 5 in  |  Right = 5 in",
+        q: "Problem 3 (Flag Missing-Side Perimeter): A rectangular school flag has a total perimeter of 50 inches. Its width is 5 inches. What is the length of one long side?",
+        options: ["20 inches", "40 inches", "25 inches", "15 inches"],
+        ans: "20 inches",
+        hint: "Draw the rectangle! Two short sides = 5 + 5 = 10 in. Subtract from total perimeter: 50 − 10 = 40 in left for BOTH long sides. Step 2: split in half → 40 ÷ 2 = 20 inches!"
+      },
+      {
+        visual: "🌭 Bar Model: [ Started: 292 Hot Dogs ]  =  [ Sold: 96 ] + [ Remaining: ? ]  •  Watch regrouping!",
+        q: "Problem 4 (Hot Dogs Regrouping): The concession stand had 292 hot dogs at the start of the game. They sold 96 hot dogs before halftime. How many hot dogs remain?",
+        options: ["196 hot dogs", "204 hot dogs", "186 hot dogs", "206 hot dogs"],
+        ans: "196 hot dogs",
+        hint: "Circle 292 and 96. Regroup twice carefully: 292 − 96 → (292 − 100) + 4 = 192 + 4 = 196! Check Step 2: 196 + 96 = 292!"
+      },
+      {
+        visual: "✈️ 2-Step Bar Model: Step 1 [ 194 + 546 = ? ]  →  Step 2 [ Total − 734 = ? ]",
+        q: "Problem 5 (Wanda's Flights 2-Step): Wanda flew 194 miles on her first flight and 546 miles on her second flight. Her friend flew 734 miles total. How many MORE miles did Wanda fly than her friend?",
+        options: ["6 miles", "16 miles", "12 miles", "740 miles"],
+        ans: "6 miles",
+        hint: "Two-step check! Step 1: Add Wanda's flights: 194 + 546 = 740 miles. Step 2: Subtract her friend's miles: 740 − 734 = 6 miles! Don't stop after Step 1!"
+      }
+    ];
+    let currentUnit2ReteachIdx = 0;
+
+    function generateUnit2ReteachQuestion() {
+      const item = unit2ReteachQuestions[currentUnit2ReteachIdx % unit2ReteachQuestions.length];
+      currentUnit2ReteachIdx++;
+      const visEl = document.getElementById('unit2ReteachVisualBox');
+      const qEl = document.getElementById('unit2ReteachQuestion');
+      if (visEl) visEl.textContent = item.visual;
+      if (qEl) qEl.textContent = item.q;
+      const fb = document.getElementById('unit2ReteachFeedback');
+      if (fb) fb.textContent = '';
+
+      const optsContainer = document.getElementById('unit2ReteachOptions');
+      if (!optsContainer) return;
+      optsContainer.innerHTML = '';
+      item.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (opt === item.ans) {
+            btn.classList.add('correct');
+            fb.textContent = `🎯 Reteach Master! ${item.hint} (+1 Star)`;
+            fb.style.color = '#10B981';
+            addStars(1);
+          } else {
+            btn.classList.add('wrong');
+            fb.textContent = `💡 Hint: ${item.hint}`;
+            fb.style.color = '#EF4444';
+            playSound('wrong');
+          }
+        };
+        optsContainer.appendChild(btn);
+      });
+    }
+
     function filterMathWeek(mode) {
+      const decReteachCards = ['cardUnit2Reteach', 'cardPerimeter', 'cardElapsedTime'];
       const nov2Cards = ['cardPerimeter', 'cardElapsedTime'];
       const oct26Cards = ['cardPerimeter', 'cardDataIntervals'];
       const placeValCards = ['card10x', 'cardRegroup', 'cardBlocks', 'cardSwat', 'cardRollIt'];
-      const allCards = ['cardPerimeter', 'cardElapsedTime', 'cardDataIntervals', ...placeValCards];
+      const allCards = ['cardUnit2Reteach', 'cardPerimeter', 'cardElapsedTime', 'cardDataIntervals', ...placeValCards];
 
       const btnAll = document.getElementById('mathFilterBtnAll');
+      const btnDecReteach = document.getElementById('mathFilterBtnDecReteach');
       const btnNov2 = document.getElementById('mathFilterBtnNov2');
       const btnOct26 = document.getElementById('mathFilterBtnOct26');
       const btnPlaceVal = document.getElementById('mathFilterBtnPlaceVal');
       if (btnAll) btnAll.classList.toggle('active', mode === 'all');
+      if (btnDecReteach) btnDecReteach.classList.toggle('active', mode === 'decreteach');
       if (btnNov2) btnNov2.classList.toggle('active', mode === 'nov2');
       if (btnOct26) btnOct26.classList.toggle('active', mode === 'oct26');
       if (btnPlaceVal) btnPlaceVal.classList.toggle('active', mode === 'placeval');
@@ -4479,6 +4864,7 @@
         const el = document.getElementById(id);
         if (!el) return;
         let show = (mode === 'all');
+        if (mode === 'decreteach' && decReteachCards.includes(id)) show = true;
         if (mode === 'nov2' && nov2Cards.includes(id)) show = true;
         if (mode === 'oct26' && oct26Cards.includes(id)) show = true;
         if (mode === 'placeval' && placeValCards.includes(id)) show = true;
@@ -4488,22 +4874,31 @@
       const badge = document.getElementById('mathUnitBadge');
       const title = document.getElementById('mathHubTitle');
       const skills = document.getElementById('mathTargetSkillLabel');
-      if (mode === 'nov2') {
-        badge.textContent = 'Nov 2–6 • This Week';
+      if (mode === 'decreteach') {
+        badge.textContent = 'Dec 4–11 • Catch-Up';
+        badge.style.background = '#EA580C';
+        title.textContent = 'Dec 4–11: Unit 2 Math Reteach & ×/÷ Launchpad 🎯📐';
+        skills.innerHTML = '<strong>Target Skills:</strong> Subtraction &amp; Regrouping • Estimation • Missing-Side Perimeter • 2-Step Bar Models (Pair with Multiplication &amp; Division Studio!)';
+      } else if (mode === 'nov2') {
+        badge.textContent = 'Nov 2–6 • Review';
+        badge.style.background = '#2563EB';
         title.textContent = 'Nov 2–6: Perimeter & Elapsed Time Lab 📐⏱️';
         skills.innerHTML = '<strong>Target Skills:</strong> Polygon Perimeter • Missing Side Lengths • Elapsed Time on a Number Line (Start, End & Duration)';
       } else if (mode === 'oct26') {
         badge.textContent = 'Oct 26–30 • Review';
+        badge.style.background = '#2563EB';
         title.textContent = 'Oct 26–30: Perimeter & Data Intervals Lab 📐📊';
         skills.innerHTML = '<strong>Target Skills:</strong> Polygon Perimeter • Missing Side Lengths • Scaled Bar Graph Intervals (2s, 4s, 5s, 10s)';
       } else if (mode === 'placeval') {
         badge.textContent = 'Unit 1 • Place Value';
+        badge.style.background = '#2563EB';
         title.textContent = 'Place Value to 100,000 Power-Ups 🔢';
         skills.innerHTML = '<strong>Target Skills:</strong> 10× Relationships • Regrouping • Base-10 Blocks • Expanded Notation';
       } else {
-        badge.textContent = 'All Units • 8 Games';
-        title.textContent = 'Perimeter, Elapsed Time, Data & Place Value Lab 📐⏱️📊';
-        skills.innerHTML = '<strong>Target Skills:</strong> Polygon Perimeter • Elapsed Time Number Lines • Bar Graph Intervals • Place Value Mastery';
+        badge.textContent = 'All Units • 9 Games';
+        badge.style.background = '#EA580C';
+        title.textContent = 'Unit 2 Reteach, Perimeter, Elapsed Time, Data & Place Value Lab 🎯📐⏱️📊';
+        skills.innerHTML = '<strong>Target Skills:</strong> 2-Step Bar Models • Subtraction &amp; Estimation • Polygon Perimeter • Elapsed Time • Place Value Mastery';
       }
       playSound('pop');
     }
@@ -4512,6 +4907,134 @@
        5. WEEKLY PHONICS, BLENDING LINES, DICTATION & READING IN CONTEXT
        ========================================================================== */
     const weeklyPhonicsUnits = [
+      {
+        id: "dec4_11_vccv_weather_research",
+        unitTitle: "Dec 4–11 • VCCV, Weather & Research",
+        targetSkills: "G3 U1&2 VCCV Syllable Division • Silent-Letter Heart Words • Weather & Climate • Animal Research & Culture (42 Words)",
+        categories: [
+          {
+            id: "all",
+            name: "🌟 All 42 Words",
+            rule: "Spot the VCCV consonant bridge (split between the two consonants: VC/CV), watch for silent letters, and blend multisyllabic science/research words!",
+            badge: "ALL 42 WORDS",
+            words: []
+          },
+          {
+            id: "vccv_double_ic",
+            name: "🧩 VCCV Patterns (Set 1)",
+            rule: "Divide between the two middle consonants (VC / CV). Short vowels stay closed!",
+            badge: "VCCV • SET 1",
+            words: [
+              { word: "plastic", chunks: ["plas", "tic"], pattern: "VCCV split s/t + closed '-tic'", hint: "2 syllables: plas + tic" },
+              { word: "elastic", chunks: ["e", "las", "tic"], pattern: "Open 'e' + VCCV split s/t", hint: "3 syllables: e + las + tic" },
+              { word: "muffin", chunks: ["muf", "fin"], pattern: "VCCV double consonant f/f", hint: "2 syllables: muf + fin" },
+              { word: "puffin", chunks: ["puf", "fin"], pattern: "VCCV double consonant f/f (sea bird)", hint: "2 syllables: puf + fin" },
+              { word: "mitten", chunks: ["mit", "ten"], pattern: "VCCV double consonant t/t", hint: "2 syllables: mit + ten" },
+              { word: "mutton", chunks: ["mut", "ton"], pattern: "VCCV double consonant t/t", hint: "2 syllables: mut + ton" },
+              { word: "rabbit", chunks: ["rab", "bit"], pattern: "VCCV double consonant b/b", hint: "2 syllables: rab + bit" },
+              { word: "ribbit", chunks: ["rib", "bit"], pattern: "VCCV double consonant b/b (frog sound)", hint: "2 syllables: rib + bit" }
+            ]
+          },
+          {
+            id: "vccv_split_endings",
+            name: "🔤 VCCV & Endings (Set 2)",
+            rule: "Split double consonants and spot '-ed' / '-ing' / '-s' suffixes!",
+            badge: "VCCV • SET 2",
+            words: [
+              { word: "butter", chunks: ["but", "ter"], pattern: "VCCV double t/t + r-controlled '-er'", hint: "2 syllables: but + ter" },
+              { word: "batter", chunks: ["bat", "ter"], pattern: "VCCV double t/t + r-controlled '-er'", hint: "2 syllables: bat + ter" },
+              { word: "retreated", chunks: ["re", "treat", "ed"], pattern: "Prefix 're-' + vowel team 'ea' + '-ed'", hint: "3 syllables: re + treat + ed" },
+              { word: "blankets", chunks: ["blan", "kets"], pattern: "Blend 'bl-' + VCCV n/k + plural '-s'", hint: "2 syllables: blan + kets" },
+              { word: "ringing", chunks: ["ring", "ing"], pattern: "Welded '-ng' + suffix '-ing'", hint: "2 syllables: ring + ing" },
+              { word: "comforted", chunks: ["com", "fort", "ed"], pattern: "VCCV m/f + r-controlled 'or' + '-ed'", hint: "3 syllables: com + fort + ed" },
+              { word: "raccoon", chunks: ["rac", "coon"], pattern: "VCCV double c/c + vowel team 'oo'", hint: "2 syllables: rac + coon" },
+              { word: "shampoo", chunks: ["sham", "poo"], pattern: "Digraph 'sh' + VCCV m/p + 'oo'", hint: "2 syllables: sham + poo" }
+            ]
+          },
+          {
+            id: "vccv_compound_r",
+            name: "🧱 Compound & R-Controlled VCCV",
+            rule: "Chunk compound words and prefix 'dis-' / 'em-' words cleanly!",
+            badge: "COMPOUND • VCCV",
+            words: [
+              { word: "embark", chunks: ["em", "bark"], pattern: "VCCV m/b + r-controlled 'ar'", hint: "2 syllables: em + bark" },
+              { word: "disembark", chunks: ["dis", "em", "bark"], pattern: "Prefix 'dis-' + 'em' + 'bark'", hint: "3 syllables: dis + em + bark" },
+              { word: "chairperson", chunks: ["chair", "per", "son"], pattern: "Compound word: 'chair' + 'person'", hint: "3 syllables: chair + per + son" },
+              { word: "bedtime", chunks: ["bed", "time"], pattern: "Compound: closed 'bed' + VCe 'time'", hint: "2 syllables: bed + time" },
+              { word: "gallon", chunks: ["gal", "lon"], pattern: "VCCV double consonant l/l", hint: "2 syllables: gal + lon" },
+              { word: "sunburn", chunks: ["sun", "burn"], pattern: "Compound: closed 'sun' + r-controlled 'burn'", hint: "2 syllables: sun + burn" },
+              { word: "cowboy", chunks: ["cow", "boy"], pattern: "Compound: diphthongs 'ow' + 'oy'", hint: "2 syllables: cow + boy" }
+            ]
+          },
+          {
+            id: "silent_letters",
+            name: "🤫 Silent-Letter Heart Words",
+            rule: "Train your brain on the silent partner letters: kn-, wh-, -mb, wr-, and -gh!",
+            badge: "HEART WORDS",
+            words: [
+              { word: "know", chunks: ["kn", "ow"], pattern: "Silent 'k' before 'n' + vowel team 'ow'", hint: "Only say /n/ /ō/!" },
+              { word: "knob", chunks: ["kn", "ob"], pattern: "Silent 'k' before 'n' + short /o/", hint: "Only say /n/ /ŏ/ /b/!" },
+              { word: "whole", chunks: ["wh", "ole"], pattern: "Silent 'w' in 'wh' + VCe long /o/", hint: "Sounds just like 'hole'!" },
+              { word: "thumb", chunks: ["th", "um", "b"], pattern: "Digraph 'th' + silent final 'b'", hint: "Final 'b' after 'm' is silent!" },
+              { word: "wrist", chunks: ["wr", "ist"], pattern: "Silent 'w' before 'r' + short /i/", hint: "Only say /r/ /ĭ/ /s/ /t/!" },
+              { word: "high", chunks: ["h", "igh"], pattern: "Long /i/ spelled 'igh' (silent 'gh')", hint: "3 letters 'igh' make one long /ī/ sound!" }
+            ]
+          },
+          {
+            id: "science_weather",
+            name: "🌦️ Science & Weather",
+            rule: "Key Dec 11 Wild Weather vocabulary!",
+            badge: "SCIENCE • WEATHER",
+            words: [
+              { word: "weather", chunks: ["wea", "ther"], pattern: "Vowel team 'ea' (short /e/) + 'ther'", hint: "2 syllables: wea + ther" },
+              { word: "forecast", chunks: ["fore", "cast"], pattern: "Compound: 'fore' (before) + 'cast'", hint: "2 syllables: fore + cast" },
+              { word: "thermal", chunks: ["ther", "mal"], pattern: "R-controlled 'er' + VCCV r/m", hint: "2 syllables: ther + mal" },
+              { word: "climate", chunks: ["cli", "mate"], pattern: "Open long /i/ 'cli' + VCe 'mate'", hint: "2 syllables: cli + mate" },
+              { word: "energy", chunks: ["en", "er", "gy"], pattern: "Closed 'en' + 'er' + soft 'g' as /j/", hint: "3 syllables: en + er + gy" },
+              { word: "wind", chunks: ["wind"], pattern: "Closed syllable short /i/ + blend '-nd'", hint: "1 syllable: wind" },
+              { word: "thunder", chunks: ["thun", "der"], pattern: "Digraph 'th' + VCCV n/d + '-er'", hint: "2 syllables: thun + der" }
+            ]
+          },
+          {
+            id: "research_culture",
+            name: "🐾 Research & Culture",
+            rule: "Key words for Animal Research & Impactful People!",
+            badge: "ELAR • SS",
+            words: [
+              { word: "habitat", chunks: ["hab", "i", "tat"], pattern: "Closed 'hab' + 'i' + closed 'tat'", hint: "3 syllables: hab + i + tat" },
+              { word: "predator", chunks: ["pred", "a", "tor"], pattern: "Closed 'pred' + schwa 'a' + '-tor'", hint: "3 syllables: pred + a + tor" },
+              { word: "defense", chunks: ["de", "fense"], pattern: "Open 'de' + closed '-fense'", hint: "2 syllables: de + fense" },
+              { word: "compare", chunks: ["com", "pare"], pattern: "VCCV m/p + r-controlled VCe 'pare'", hint: "2 syllables: com + pare" },
+              { word: "culture", chunks: ["cul", "ture"], pattern: "Closed 'cul' + final stable '-ture'", hint: "2 syllables: cul + ture" },
+              { word: "heritage", chunks: ["her", "i", "tage"], pattern: "R-controlled 'her' + 'i' + '-tage'", hint: "3 syllables: her + i + tage" }
+            ]
+          }
+        ],
+        contextSentences: [
+          {
+            text: "Before bedtime, the rabbit and raccoon stayed warm under thick blankets while high winds and thunder roared in the weather forecast.",
+            focusWords: ["bedtime", "rabbit", "raccoon", "blankets", "high", "thunder", "weather", "forecast"]
+          },
+          {
+            text: "Do you know how to compare a predator's clever defense, its habitat, and the cultural heritage of impactful leaders around the whole world?",
+            focusWords: ["know", "compare", "predator", "defense", "habitat", "heritage", "whole"]
+          }
+        ],
+        sentences: [
+          {
+            id: 0,
+            text: "Before bedtime, the rabbit and raccoon stayed warm under thick blankets while high winds and thunder roared in the weather forecast.",
+            targetWords: ["bedtime", "rabbit", "raccoon", "blankets", "high", "thunder", "weather", "forecast"],
+            tip: "💡 Spotlight: Split the VCCV bridges in 'rab·bit', 'rac·coon', 'blan·kets', and 'thun·der', plus spot the silent 'gh' in 'high'!"
+          },
+          {
+            id: 1,
+            text: "Do you know how to compare a predator's clever defense, its habitat, and the cultural heritage of impactful leaders around the whole world?",
+            targetWords: ["know", "compare", "predator", "defense", "habitat", "heritage", "whole"],
+            tip: "💡 Spotlight: Watch silent 'k' in 'know' and silent 'w' in 'whole', plus chunk 'pred·a·tor', 'hab·i·tat', and 'her·i·tage'!"
+          }
+        ]
+      },
       {
         id: "powerful_patterns_cle",
         unitTitle: "Powerful Patterns • Final Stable Syllables (-le)",
@@ -6695,6 +7218,7 @@
       switchProfile('sanav');
       renderBookShelf();
       selectBook(0);
+      generateUnit2ReteachQuestion();
       generatePerimeterQuestion();
       generateElapsedTimeQuestion();
       generateDataIntervalsQuestion();

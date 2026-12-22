@@ -1,7 +1,7 @@
 # 🌟 Sanav & Sanha's 3rd Grade Learning Hub
 
-**Live Web Application:** [https://janar23.github.io/3rdgrade_1/](https://janar23.github.io/3rdgrade_1/)  
-**School:** Somtherman Elementary School • Prosper Independent School District (Prosper, TX)  
+**Live Web Application:** <https://janar23.github.io/3rdgrade_1/>\
+**School:** Somtherman Elementary School • Prosper Independent School District (Prosper, TX)\
 **Grade Level:** 3rd Grade (Foundational Math & Literacy Curriculum)
 
 ---
@@ -11,7 +11,9 @@
 This lightweight, zero-dependency, tablet-friendly HTML/JS/CSS application is designed for Sanav and Sanha to practice and master their 3rd-grade school curriculum at home on their Android tablets and laptops.
 
 ### 1. 🔢 Targeted Math Power-Ups (Perimeter, Elapsed Time, Data Intervals & Place Value to 100,000)
+
 Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
+
 * **This Week's Focus (Nov 2–6):**
   * *Perimeter Architect:* Polygon outer-side addition, opposite equal sides of rectangles, and Missing Side Mysteries.
   * *Elapsed Time Navigator:* Solving start time, end time, and elapsed time interval problems using number-line jumps and clock intervals (TX TEKS 3.7C).
@@ -24,6 +26,7 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
   * *5-Digit "Roll-It" Sandbox:* Real-time translation between Standard Form, Expanded Form, Expanded Notation, and Word Form.
 
 ### 2. 📖 Built-in Book Reader & Comprehension Quests
+
 * **Integrated e-Reader:** Full page-by-page readable text with paragraph chunking and browser speech synthesis.
 * **Animated Video Mode:** Embedded read-aloud players.
 * **Evaluation Quizzes:** Tailored higher-order thinking questions on:
@@ -44,6 +47,7 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
   * *Earthquakes & Volcanoes* (Level P Non-Fiction Science)
 
 ### 3. ✍️ Weekly School Literacy Support (Monday – Friday)
+
 * **Weekly Phonics & Dictation Hub (Multi-Week Selector):**
   * **Nov 2–6 • Print Features & Energy:** Print Features, Everyday Energy (M.E.L.T.S.), Elapsed Time & Perimeter, Prefixes & Suffixes, Culture & Veterans Day (42 target words + 2 decodable sentences).
   * **Oct 26–30 • Poetry & Word Study:** Poetry Elements, Rhyming Families, Sound Words (Onomatopoeia), Academic Vocab (42 target words + 2 decodable sentences).
@@ -55,6 +59,7 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
 * **Tuesday Vocabulary Detective:** Digital word exploration and personal word vault saved in `localStorage`.
 
 ### 4. 🤖 Antigravity AI Detective & Co-Pilot Academy
+
 * **Core Philosophy:** "You are the Captain, AI is your Co-Pilot!"
 * **Traffic Light Challenge (When to Use AI):** Interactive scenarios teaching 3rd graders when AI is great (🟢 Green Light), when to think first and verify (🟡 Yellow Light), and when to use brain-only or protect privacy (🔴 Red Light).
 * **Catch the Robot Glitch (Hallucination Detective):** Fun error-spotting cases where kids audit confident AI statements to find sneaky place-value, story, or science mistakes.
@@ -64,6 +69,7 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
 ---
 
 ## 🛠️ Tech Stack & Deployment
+
 * **Client-Side:** Pure HTML5, CSS3, ES6 JavaScript (No backend or framework needed, runs 100% offline).
 * **Audio:** Web Audio API synthesizer for sound effects + Web SpeechSynthesis for reading text aloud.
 * **AI Integration:** Direct browser-to-API Gemini 1.5 Flash client-side integration + fallback offline simulation engine.
@@ -74,8 +80,26 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
 
 ## 📅 Weekly Smore Curriculum Updates & Changelog
 
+### December 4 & 11, 2026 — Catch-Up Update (Animal Research, Wild Weather, Culture & Unit 2 Math Reteach)
+
+* **Non-Destructive Prepend:** All prior weeks and standalone studios (`multiplication-division.html`, Powerful Patterns `-le` Studio, `typing-powerup.html`, `sanav/`, `sanha/`, Nov 16–20, Nov 2–6, Oct 26–30, and Unit 1 Place Value) are preserved.
+* **Modules Added / Updated:**
+  1. **Welcome Banner & Quick-Jump Pills (`#welcomeSubtext`, `#profilePills`, `switchProfile()`):** Updated active focus label to **Dec 4–11 • Animal Research, Weather & Unit 2 Reteach** for both Sanav and Sanha profiles.
+  2. **Tab 2: Math Power-Ups (`#cardUnit2Reteach` & `filterMathWeek()`):**
+     * Added the **Dec Reteach & ×/÷** filter button (`#mathFilterBtnDecReteach`).
+     * Added **Unit 2 Math Reteach Gauntlet (`#cardUnit2Reteach`)** featuring Ms. Otankis's 5 Dec 2 Canva review word problems (peach trees subtraction `822 − 457 = 365`, 3 posters estimation `47 + 86 + 112 ≈ 250`, flag missing-side perimeter `P = 50, w = 5 → l = 20`, hot dogs regrouping `292 − 96 = 196`, and Wanda's flights 2-step `194 + 546 − 734 = 6`) with bar-model hints reminding students to circle numbers, draw a bar model, and double-check Step 2.
+  3. **Tab 1: Reading & Quests (`inAppBooks`):**
+     * Prepended 3 new curriculum-aligned books (4 pages + 5 comprehension quiz questions with explanations each):
+       * *ELAR (Dec 11):* **"Who Would Win?" Animal Research Battle Book** (fact vs. opinion, habitats, defenses, comparison argument).
+       * *Science (Dec 11):* **Wild Weather Watchers** (temperature, wind, precipitation, weather tools & patterns).
+       * *Social Studies (Dec 4 & 11):* **Impactful People & Culture** (community traditions, heritage, and inspiring leaders).
+     * Re-badged Nov 2–6 books as `REVIEW`.
+  4. **Tab 3: Weekly Literacy (`weeklyPhonicsUnits`):**
+     * Prepended **`Dec 4–11 • VCCV, Weather & Research`** as index `0` with **42 words** across 6 categories (*VCCV Patterns Set 1 & 2*, *Compound & R-Controlled VCCV*, *Silent-Letter Heart Words*, *Science & Weather*, and *Research & Culture*) plus 2 decodable context sentences.
+
 ### November 16–20, 2026 — Dedicated Multiplication & Division Studio (`multiplication-division.html`)
-* **Live Studio Link:** [`multiplication-division.html`](./multiplication-division.html)
+
+* **Live Studio Link:** [multiplication-division.html](https://www.google.com/search?q=.%2Fmultiplication-division.html)
 * **Design Philosophy:** Standalone zero-dependency, Apple/tablet-friendly design with frosted glass header, touch-friendly tap targets, custom sound effects, and persistent twin profiles for Sanav & Sanha.
 * **Core Curriculum Modules:**
   1. **🔢 Math: Multiplication & Division Launchpad (Focus on 2s Facts):**
@@ -103,6 +127,7 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
      * Star rewards persistently synchronized with `stars_sanav` and `stars_sanha` in `localStorage`.
 
 ### November 17, 2026 — Apple-Style Powerful Patterns Studio (`-le` Final Stable Syllables)
+
 * **Source:** Classroom *Powerful Patterns Practice* Phonics & Fluency Sheet
 * **Modules Added / Updated:**
   1. **🍎 Dedicated Apple-Style Powerful Patterns Studio (`#applePatternsStudioOverlay`):**
@@ -116,7 +141,8 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
      * Prepended `Powerful Patterns • Final Stable Syllables (-le)` as the active unit in the main Literacy Tools tab as well.
 
 ### Week of November 2–6, 2026
-* **Smore Newsletter Source:** [`https://app.smore.com/n/gsh1e`](https://app.smore.com/n/gsh1e)
+
+* **Smore Newsletter Source:** [https://app.smore.com/n/gsh1e](https://www.google.com/search?q=https%3A%2F%2Fapp.smore.com%2Fn%2Fgsh1e)
 * **Important November Dates:**
   * **Nov 6:** Veterans Day Program
   * **Nov 13:** World Kindness Day
@@ -135,7 +161,8 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
      * Added **`Nov 2–6 • Print Features & Energy`** as the default active unit with **42 words** across 6 categories (*Print Features*, *Everyday Energy*, *Time & Perimeter*, *Prefixes & Suffixes*, *Culture & Veterans Day*, and *High-Frequency Heart Words*) plus 2 decodable context sentences.
 
 ### Week of October 26–30, 2026
-* **Smore Newsletter Source:** [`https://app.smore.com/n/w326z`](https://app.smore.com/n/w326z)
+
+* **Smore Newsletter Source:** [https://app.smore.com/n/w326z](https://www.google.com/search?q=https%3A%2F%2Fapp.smore.com%2Fn%2Fw326z)
 * **Modules Added:**
   * **Math:** *Perimeter Architect* (`#cardPerimeter`) & *Data Intervals Detective* (`#cardDataIntervals`).
   * **Reading & Quests:** *Poetry Power: Rhythm, Rhyme & Stanzas*, *Magnetic Forces: Push, Pull & Poles*, and *Reflections of Culture in Our Community*.
@@ -156,4 +183,4 @@ To update the application for a new school week using the reusable agent skill (
      * Adds a new weekly Math filter pill & interactive game card while keeping prior weeks accessible.
      * Prepends new ELAR/Science/Social Studies books & 5-question quizzes to `inAppBooks` and re-badges prior weeks as review.
      * Prepends a new 42-word weekly Phonics, Dictation & Word Study unit at index `0` of `weeklyPhonicsUnits`.
-   * **Step 4 (Verification & Deployment):** Validates `<script>` syntax via `node`, updates `README.md`, commits, and pushes directly to `origin/main` so [https://janar23.github.io/3rdgrade_1/](https://janar23.github.io/3rdgrade_1/) updates automatically.
+   * **Step 4 (Verification & Deployment):** Validates `<script>` syntax via `node`, updates `README.md`, commits, and pushes directly to `origin/main` so <https://janar23.github.io/3rdgrade_1/> updates automatically.
