@@ -1051,6 +1051,296 @@
       white-space: pre-line;
     }
 
+    /* AI Hero Quick-Jump Pills */
+    .ai-jump-pill {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .ai-jump-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    }
+
+    .ai-jump-pill:active {
+      transform: translateY(0);
+    }
+
+    /* Guided Gemini Canvas Game-Building Card */
+    .gemini-canvas-intro {
+      background: linear-gradient(135deg, #F0F9FF 0%, #EEF2FF 55%, #F5F3FF 100%);
+      border: 2px solid #C7D2FE;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .gemini-canvas-intro p {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .gemini-checklist-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #4338CA;
+      margin-bottom: 8px;
+    }
+
+    .gemini-checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .gemini-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 2px solid #E0E7FF;
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-height: 46px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .gemini-check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #10B981;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .gemini-check-item.checked {
+      background: #ECFDF5;
+      border-color: #6EE7B7;
+      color: #065F46;
+    }
+
+    .gemini-week-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #F9FAFB;
+      border: 2px dashed #DDD6FE;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .gemini-week-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gemini-week-pill {
+      background: #FFFFFF;
+      color: #4338CA;
+      border: 2px solid #C7D2FE;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .gemini-week-pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.22);
+    }
+
+    .gemini-week-note {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .gemini-prompts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .gemini-prompt-card {
+      background: #FFFFFF;
+      border: 2px solid #E5E7EB;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gemini-prompt-card:hover {
+      border-color: #C7D2FE;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.1);
+    }
+
+    .gemini-prompt-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .gemini-subject-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+    }
+
+    .gemini-badge-math {
+      background: #DBEAFE;
+      color: #1D4ED8;
+      border-color: #93C5FD;
+    }
+
+    .gemini-badge-elar {
+      background: #FCE7F3;
+      color: #BE185D;
+      border-color: #F9A8D4;
+    }
+
+    .gemini-badge-science {
+      background: #DCFCE7;
+      color: #15803D;
+      border-color: #86EFAC;
+    }
+
+    .gemini-badge-phonics {
+      background: #FEF3C7;
+      color: #B45309;
+      border-color: #FCD34D;
+    }
+
+    .gemini-prompt-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .gemini-prompt-source {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .gemini-prompt-text {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #1E293B;
+      font-weight: 600;
+    }
+
+    .gemini-prompt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .gemini-action-btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .gemini-btn-copy {
+      background: var(--primary);
+      color: #FFFFFF;
+      flex: 1 1 120px;
+    }
+
+    .gemini-btn-copy:hover {
+      background: var(--primary-hover);
+    }
+
+    .gemini-btn-copy.copied {
+      background: #10B981;
+      border-color: #059669;
+      color: #FFFFFF;
+    }
+
+    .gemini-btn-speak {
+      background: #F3F4F6;
+      color: var(--text-main);
+      border-color: #E5E7EB;
+      flex: 1 1 110px;
+    }
+
+    .gemini-btn-speak:hover {
+      background: #E5E7EB;
+    }
+
+    .gemini-btn-open {
+      background: #EEF2FF;
+      color: #4338CA;
+      border-color: #C7D2FE;
+      flex: 1 1 125px;
+    }
+
+    .gemini-btn-open:hover {
+      background: #E0E7FF;
+      border-color: #818CF8;
+    }
+
+    @media (max-width: 640px) {
+      .gemini-prompts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Parent Modal */
     .modal-overlay {
       display: none;
@@ -1800,7 +2090,7 @@
       <div class="brand-icon" id="profileEmoji">🚀</div>
       <div class="brand-text">
         <h1 id="hubTitle">Sanav's 3rd Grade Hub</h1>
-        <p>Somtherman Elementary • Prosper ISD</p>
+        <p>Smotherman Elementary • Prosper ISD</p>
       </div>
     </div>
 
@@ -2303,7 +2593,7 @@
             </div>
           </div>
           <div style="color:var(--text-muted); font-size:0.85rem; font-weight:700;">
-            🏫 Somtherman Elementary (Prosper ISD)
+            🏫 Smotherman Elementary (Prosper ISD)
           </div>
         </div>
 
@@ -2515,9 +2805,10 @@
             </p>
           </div>
           <div class="target-boost-tags">
-            <div class="boost-pill">🚦 Traffic Lights</div>
-            <div class="boost-pill">🕵️ Glitch Detective</div>
-            <div class="boost-pill">🧩 Prompt Builder</div>
+            <button type="button" class="boost-pill ai-jump-pill" onclick="scrollToAiCard('cardTrafficLight')">🚦 Traffic Lights</button>
+            <button type="button" class="boost-pill ai-jump-pill" onclick="scrollToAiCard('cardGlitchDetective')">🕵️ Glitch Detective</button>
+            <button type="button" class="boost-pill ai-jump-pill" onclick="scrollToAiCard('cardGeminiCanvas')">🎮 Gemini Canvas</button>
+            <button type="button" class="boost-pill ai-jump-pill" onclick="scrollToAiCard('cardPromptBuilder')">🧩 Prompt Builder</button>
           </div>
         </div>
       </div>
@@ -2597,7 +2888,48 @@
           <button class="action-btn" onclick="nextGlitchCase()">Next Detective Case 🔍</button>
         </div>
 
-        <!-- CARD 3: THE CAPTAIN'S PROMPT BUILDER -->
+        <!-- CARD 3: GUIDED GEMINI CANVAS GAME-BUILDING -->
+        <div class="card" style="grid-column: 1 / -1;" id="cardGeminiCanvas">
+          <div>
+            <div class="card-header">
+              <div class="card-icon" style="background:#DBEAFE; color:#1D4ED8;">🎮</div>
+              <div class="card-title">
+                <h3>Guided Gemini Canvas Game-Building</h3>
+                <span>Captain + Co-Pilot Method • Android Tablet Friendly</span>
+              </div>
+            </div>
+
+            <div class="gemini-canvas-intro">
+              <p>
+                <strong>🧑‍✈️ Captain + Co-Pilot Workflow:</strong> Pick one of this week's 6 curriculum game prompts below, tap <strong>📋 Copy Prompt</strong>, tap <strong>🚀 Open Gemini</strong> (turn on <strong>Canvas</strong>), and build your own playable 3rd-grade review game! Remember: <em>you</em> are the game designer &amp; tester—Gemini is your coding co-pilot.
+              </p>
+              <div class="gemini-checklist-title">✅ Captain's Glitch Checklist (Tap as you play-test!):</div>
+              <div class="gemini-checklist">
+                <label class="gemini-check-item">
+                  <input type="checkbox" onchange="toggleGeminiCheckItem(this)" />
+                  <span>🎯 Design &amp; check the math / game rules first</span>
+                </label>
+                <label class="gemini-check-item">
+                  <input type="checkbox" onchange="toggleGeminiCheckItem(this)" />
+                  <span>🕵️ Test for "robot glitches" (wrong math or hallucinated answers)</span>
+                </label>
+                <label class="gemini-check-item">
+                  <input type="checkbox" onchange="toggleGeminiCheckItem(this)" />
+                  <span>📝 Check answers on paper or in your head</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="gemini-week-bar">
+              <div class="gemini-week-pills" id="geminiCanvasWeekSelector"></div>
+              <div class="gemini-week-note">📅 Next swap: fresh weekly prompts arrive after Tuesday, Jan 5 when the next Smore arrives.</div>
+            </div>
+
+            <div class="gemini-prompts-grid" id="geminiCanvasPromptsGrid"></div>
+          </div>
+        </div>
+
+        <!-- CARD 4: THE CAPTAIN'S PROMPT BUILDER -->
         <div class="card" style="grid-column: 1 / -1;" id="cardPromptBuilder">
           <div>
             <div class="card-header">
@@ -6328,7 +6660,7 @@
 
     async function callGeminiApi(key, prompt) {
       const childName = currentChild === 'sanav' ? 'Sanav' : 'Sanha';
-      const systemInstruction = `You are Antigravity, a positive, enthusiastic 3rd-grade AI tutor for 8-year-old twin students Sanav and Sanha at Somtherman Elementary in Prosper, Texas. Keep responses under 90 words, kid-safe, friendly, and educational. Always encourage their math and reading skills. Current student: ${childName}.`;
+      const systemInstruction = `You are Antigravity, a positive, enthusiastic 3rd-grade AI tutor for 8-year-old twin students Sanav and Sanha at Smotherman Elementary in Prosper, Texas. Keep responses under 90 words, kid-safe, friendly, and educational. Always encourage their math and reading skills. Current student: ${childName}.`;
 
       const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`, {
         method: 'POST',
@@ -6348,6 +6680,250 @@
     function speakAiResponse() {
       const text = document.getElementById('aiResponseText').textContent;
       if (text) speakText(text);
+    }
+
+    // --- C2. GUIDED GEMINI CANVAS GAME-BUILDING DECK ---
+    function scrollToAiCard(cardId) {
+      const target = document.getElementById(cardId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        playSound('pop');
+      }
+    }
+
+    function toggleGeminiCheckItem(checkboxEl) {
+      if (!checkboxEl || !checkboxEl.parentElement) return;
+      checkboxEl.parentElement.classList.toggle('checked', checkboxEl.checked);
+      playSound('pop');
+    }
+
+    const geminiCanvasPromptWeeks = [
+      {
+        id: 'dec4_11',
+        label: 'Dec 4–11 • Multiplication, Unit 2, Research & VCCV',
+        badge: '🌟 ACTIVE WEEK',
+        prompts: [
+          {
+            number: 1,
+            subject: 'Math',
+            subjectKey: 'math',
+            title: 'Division Equal-Sharing Rescue',
+            source: 'Dec 4 & Dec 11 Smores — Multiplication & Division Strategies',
+            text: 'Make a bright, kid-friendly 3rd grade game called Division Equal-Sharing Rescue. We share crystals or snacks fairly across alien pods. Show visual dots moving into equal groups, include a quick check for leftovers (remainders), and give a friendly hint if I guess wrong.'
+          },
+          {
+            number: 2,
+            subject: 'Math',
+            subjectKey: 'math',
+            title: 'Fact-Family Ninja / Array Builder',
+            source: 'Dec 4 & Dec 11 Smores — Multiplication & Division Strategies',
+            text: 'Build a 3rd grade Fact-Family Ninja game. Show a colorful grid array first, then ask me to unlock both the multiplication door and the division door using the exact same 3 numbers (including missing-factor puzzles like 2 × ? = 14). Celebrate when I unlock a full fact family.'
+          },
+          {
+            number: 3,
+            subject: 'Math',
+            subjectKey: 'math',
+            title: 'Unit 2 Boss Battle / Perimeter Detective',
+            source: 'Dec 2 Ms. Otankis Canva Unit 2 Math Reteach',
+            text: "Create a 3rd grade Perimeter & Boss Battle Detective mini-game with missing-side rectangle perimeter and 2-step word problems. Include one 'Step-1 Trap' answer choice—if I pick it, don't make me lose! Give a friendly hint reminding me to check Step 2 or label the unmarked opposite sides."
+          },
+          {
+            number: 4,
+            subject: 'ELAR',
+            subjectKey: 'elar',
+            title: '"Who Would Win?" Animal Research Battle Book',
+            source: 'Dec 11 Smore — Animal Research',
+            text: 'Build a 3rd grade "Who Would Win?" book-builder game. Let me pick 2 animals, sort 3 real facts vs. opinions about each animal (habitat, diet, and defense/speed), and then write a 1-sentence argument picking the winner using at least one real fact.'
+          },
+          {
+            number: 5,
+            subject: 'Science & Social Studies',
+            subjectKey: 'science',
+            title: 'Everyday Energy & Weather Explorer',
+            source: 'Dec 4 & Dec 11 Smores — Everyday Energy, Weather, Culture & Impactful People',
+            text: 'Build a 3rd grade Energy & Weather Explorer quiz game where I match everyday household objects to M.E.L.T.S. energy types (Mechanical, Electrical, Light, Thermal, Sound). Include a quick daily weather forecast mini-round covering temperature, wind, and precipitation.'
+          },
+          {
+            number: 6,
+            subject: 'Phonics',
+            subjectKey: 'phonics',
+            title: 'VCCV Syllable Chopper & Spelling Check',
+            source: 'G3 U1&2 Phonics Take-Home Support Doc',
+            text: 'Build a 3rd grade VCCV Syllable Chopper word-splitter game using words like plastic, elastic, mitten, rabbit, butter, cowboy, embark, disembark plus silent-letter words (know, knob, whole, thumb, wrist). Show each word, let me chop the syllables (VC/CV), and include a quick spell-check round that reminds me to write the word on paper first before checking.'
+          }
+        ]
+      }
+    ];
+
+    let currentGeminiCanvasWeekIdx = 0;
+
+    function selectGeminiCanvasWeek(weekIdx) {
+      if (weekIdx < 0 || weekIdx >= geminiCanvasPromptWeeks.length) return;
+      currentGeminiCanvasWeekIdx = weekIdx;
+      renderGeminiCanvasPrompts();
+      playSound('pop');
+    }
+
+    function copyTextWithFallback(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).catch(() => fallbackExecCopy(text));
+      }
+      return fallbackExecCopy(text);
+    }
+
+    function fallbackExecCopy(text) {
+      return new Promise((resolve, reject) => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) resolve();
+          else reject(new Error('execCommand copy returned false'));
+        } catch (err) {
+          document.body.removeChild(ta);
+          reject(err);
+        }
+      });
+    }
+
+    function copyGeminiCanvasPrompt(promptIdx, btnEl) {
+      const week = geminiCanvasPromptWeeks[currentGeminiCanvasWeekIdx];
+      if (!week || !week.prompts[promptIdx]) return;
+      const promptObj = week.prompts[promptIdx];
+
+      copyTextWithFallback(promptObj.text)
+        .then(() => {
+          playSound('pop');
+          if (btnEl) {
+            btnEl.classList.add('copied');
+            btnEl.textContent = '✅ Copied!';
+            if (btnEl._copyResetTimer) clearTimeout(btnEl._copyResetTimer);
+            btnEl._copyResetTimer = setTimeout(() => {
+              btnEl.classList.remove('copied');
+              btnEl.textContent = '📋 Copy Prompt';
+            }, 2200);
+          }
+        })
+        .catch(() => {
+          if (btnEl) {
+            btnEl.textContent = '⚠️ Tap & Hold Text';
+            if (btnEl._copyResetTimer) clearTimeout(btnEl._copyResetTimer);
+            btnEl._copyResetTimer = setTimeout(() => {
+              btnEl.textContent = '📋 Copy Prompt';
+            }, 2400);
+          }
+        });
+    }
+
+    function speakGeminiCanvasPrompt(promptIdx) {
+      const week = geminiCanvasPromptWeeks[currentGeminiCanvasWeekIdx];
+      if (!week || !week.prompts[promptIdx]) return;
+      const promptObj = week.prompts[promptIdx];
+      speakText(`${promptObj.title}. ${promptObj.text}`);
+    }
+
+    function renderGeminiCanvasPrompts() {
+      const selectorEl = document.getElementById('geminiCanvasWeekSelector');
+      const gridEl = document.getElementById('geminiCanvasPromptsGrid');
+      if (!selectorEl || !gridEl) return;
+
+      const activeWeek = geminiCanvasPromptWeeks[currentGeminiCanvasWeekIdx] || geminiCanvasPromptWeeks[0];
+      if (!activeWeek) return;
+
+      selectorEl.innerHTML = '';
+      if (geminiCanvasPromptWeeks.length > 1) {
+        geminiCanvasPromptWeeks.forEach((wk, idx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `gemini-week-pill${idx === currentGeminiCanvasWeekIdx ? ' active' : ''}`;
+          pill.textContent = `${wk.badge ? wk.badge + ' · ' : ''}${wk.label}`;
+          pill.addEventListener('click', () => selectGeminiCanvasWeek(idx));
+          selectorEl.appendChild(pill);
+        });
+      } else {
+        const activePill = document.createElement('span');
+        activePill.className = 'gemini-week-pill active';
+        activePill.style.cursor = 'default';
+        activePill.textContent = `${activeWeek.badge} · ${activeWeek.label}`;
+        selectorEl.appendChild(activePill);
+      }
+
+      gridEl.innerHTML = '';
+      const subjectIconMap = {
+        math: '🔢',
+        elar: '📖',
+        science: '⚡',
+        phonics: '✂️'
+      };
+
+      activeWeek.prompts.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'gemini-prompt-card';
+
+        const topWrap = document.createElement('div');
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'gemini-prompt-meta';
+
+        const badge = document.createElement('span');
+        badge.className = `gemini-subject-badge gemini-badge-${p.subjectKey || 'math'}`;
+        badge.textContent = `${subjectIconMap[p.subjectKey] || '🎮'} Prompt ${p.number} · ${p.subject}`;
+        metaRow.appendChild(badge);
+        topWrap.appendChild(metaRow);
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'gemini-prompt-title';
+        titleEl.textContent = p.title;
+        topWrap.appendChild(titleEl);
+
+        const sourceEl = document.createElement('div');
+        sourceEl.className = 'gemini-prompt-source';
+        sourceEl.textContent = `Source: ${p.source}`;
+        topWrap.appendChild(sourceEl);
+
+        const textEl = document.createElement('div');
+        textEl.className = 'gemini-prompt-text';
+        textEl.textContent = p.text;
+        topWrap.appendChild(textEl);
+
+        card.appendChild(topWrap);
+
+        const actionsRow = document.createElement('div');
+        actionsRow.className = 'gemini-prompt-actions';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'gemini-action-btn gemini-btn-copy';
+        copyBtn.textContent = '📋 Copy Prompt';
+        copyBtn.addEventListener('click', () => copyGeminiCanvasPrompt(idx, copyBtn));
+        actionsRow.appendChild(copyBtn);
+
+        const speakBtn = document.createElement('button');
+        speakBtn.type = 'button';
+        speakBtn.className = 'gemini-action-btn gemini-btn-speak';
+        speakBtn.textContent = '🔊 Read Aloud';
+        speakBtn.addEventListener('click', () => speakGeminiCanvasPrompt(idx));
+        actionsRow.appendChild(speakBtn);
+
+        const openLink = document.createElement('a');
+        openLink.className = 'gemini-action-btn gemini-btn-open';
+        openLink.href = 'https://gemini.google.com/';
+        openLink.target = '_blank';
+        openLink.rel = 'noopener noreferrer';
+        openLink.textContent = '🚀 Open Gemini';
+        actionsRow.appendChild(openLink);
+
+        card.appendChild(actionsRow);
+        gridEl.appendChild(card);
+      });
     }
 
     // --- D. PARENT SETTINGS MODAL ---
@@ -7233,6 +7809,7 @@
       // Initialize AI Lab
       renderTrafficScenario();
       renderGlitchCase();
+      renderGeminiCanvasPrompts();
       renderPromptChips();
       updatePromptPreview();
       updateAiEngineBadge();

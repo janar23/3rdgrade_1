@@ -78,6 +78,7 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
 * **Core Philosophy:** "You are the Captain, AI is your Co-Pilot!"
 * **Traffic Light Challenge (When to Use AI):** Interactive scenarios teaching 3rd graders when AI is great (🟢 Green Light), when to think first and verify (🟡 Yellow Light), and when to use brain-only or protect privacy (🔴 Red Light).
 * **Catch the Robot Glitch (Hallucination Detective):** Fun error-spotting cases where kids audit confident AI statements to find sneaky place-value, story, or science mistakes.
+* **Guided Gemini Canvas Game-Building (`#cardGeminiCanvas`):** Tablet-friendly 6-prompt deck (`geminiCanvasPromptWeeks`, ready for weekly prepends) using the Captain + Co-Pilot method and interactive Captain's Glitch Checklist, with one-tap **Copy Prompt** (clipboard + Android WebView fallback), **Read Aloud**, and **Open Gemini** actions.
 * **The Captain's Prompt Builder:** Visual 3-part prompt engineering (`[WHO]` Persona + `[WHAT]` Creative Task + `[GUARDRAIL]` Rules) with audio read-aloud.
 * **Dual Engine Architecture:** Works 100% offline out-of-the-box with a built-in combinatorial engine, or connects to live Google Gemini 1.5 Flash via a discreet parent settings panel.
 
@@ -111,6 +112,8 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
      * Re-badged Nov 2–6 books as `REVIEW`.
   4. **Tab 3: Weekly Literacy (`weeklyPhonicsUnits`):**
      * Prepended **`Dec 4–11 • VCCV, Weather & Research`** as index `0` with **42 words** across 6 categories (*VCCV Patterns Set 1 & 2*, *Compound & R-Controlled VCCV*, *Silent-Letter Heart Words*, *Science & Weather*, and *Research & Culture*) plus 2 decodable context sentences.
+  5. **Tab 4: AI Detective & Co-Pilot Lab (`#cardGeminiCanvas` & `geminiCanvasPromptWeeks`):**
+     * Added the full-width **Guided Gemini Canvas Game-Building** 6-prompt deck right above `#cardPromptBuilder` (with clickable hero quick-jump pills, Captain's Glitch Checklist, Copy Prompt + fallback, Read Aloud, and Open Gemini links) aligned to Dec 4–11 Math (Division Equal-Sharing, Fact-Family Ninja, Unit 2 Boss Battle / Perimeter), ELAR ("Who Would Win?"), Science & Social Studies (M.E.L.T.S. Energy & Weather), and Phonics (VCCV Syllable Chopper).
 
 ### November 16–20, 2026 — Dedicated Multiplication & Division Studio (`multiplication-division.html`)
 
