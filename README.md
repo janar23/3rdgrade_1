@@ -1,7 +1,7 @@
 # 🌟 Sanav & Sanha's 3rd Grade Learning Hub
 
 **Live Web Application:** <https://janar23.github.io/3rdgrade_1/>\
-**School:** Somtherman Elementary School • Prosper Independent School District (Prosper, TX)\
+**School:** Smotherman Elementary School • Prosper Independent School District (Prosper, TX)\
 **Grade Level:** 3rd Grade (Foundational Math & Literacy Curriculum)
 
 ---
@@ -10,53 +10,68 @@
 
 This lightweight, zero-dependency, tablet-friendly HTML/JS/CSS application is designed for Sanav and Sanha to practice and master their 3rd-grade school curriculum at home on their Android tablets and laptops.
 
-### 1. 🔢 Targeted Math Power-Ups (Perimeter, Elapsed Time, Data Intervals & Place Value to 100,000)
+### 1. 🔢 Targeted Math Power-Ups (Unit 2 Reteach, ×/÷, Perimeter, Elapsed Time, Data Intervals & Place Value to 100,000)
 
 Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
 
-* **This Week's Focus (Nov 2–6):**
-  * *Perimeter Architect:* Polygon outer-side addition, opposite equal sides of rectangles, and Missing Side Mysteries.
-  * *Elapsed Time Navigator:* Solving start time, end time, and elapsed time interval problems using number-line jumps and clock intervals (TX TEKS 3.7C).
-* **Prior Week Review (Oct 26–30):**
-  * *Data Intervals Detective:* Scaled bar graphs (counting by `2s`, `4s`, `5s`, and `10s`), reading half-interval bars, and "how many more/fewer" comparisons.
+* **This Week's Focus (Dec 4–11 Catch-Up):**
+  * *Unit 2 Math Reteach Gauntlet (`#cardUnit2Reteach`):* Ms. Otankis's 5 Dec 2 Canva review word problems covering subtraction with regrouping, rounding/estimation to the nearest ten, missing-side perimeter, and 2-step problem solving with bar-model/strip-diagram hints. Accessible via the **Dec Reteach & ×/÷** (`#mathFilterBtnDecReteach`) filter alongside Perimeter & Elapsed Time.
+* **Prior Week Reviews (Nov 2–6 & Oct 26–30):**
+  * *Nov 2–6 — Perimeter Architect & Elapsed Time Navigator:* Polygon outer-side addition, opposite equal sides of rectangles, Missing Side Mysteries, and start/end/elapsed time intervals using number-line jumps (TX TEKS 3.7C).
+  * *Oct 26–30 — Data Intervals Detective:* Scaled bar graphs (counting by `2s`, `4s`, `5s`, and `10s`), reading half-interval bars, and "how many more/fewer" comparisons.
 * **Sanav's Booster:** Multiplicative $10\times$ Place-Value Relationships (e.g., in $5,441$, digit in hundreds is $10\times$ greater than tens) and Regrouping whole numbers ($20\text{ tens} = 2\text{ hundreds}$).
 * **Sanha's Booster:** Visual Base-10 Blocks identification ($1,000$ Cubes, $100$ Flats, $10$ Rods, $1$ Units).
 * **Interactive Games:**
   * *Flyswatter Number Zap:* Identify and swat place value digits up to $100,000$.
   * *5-Digit "Roll-It" Sandbox:* Real-time translation between Standard Form, Expanded Form, Expanded Notation, and Word Form.
+* **Standalone Math Studios:**
+  * **[Multiplication & Division Studio (`multiplication-division.html`)](./multiplication-division.html):** Dedicated 2s fact fluency arena, conceptual models (Equal Groups, Arrays, Area Grid, Number Line Hops), and TEKS-aligned word problems with shared star rewards.
+  * **[Sanav Math Studio (`sanav/index.html`)](./sanav/index.html):** Personalized studio targeting Perimeter Architect, finding missing lengths, and 2-step addition/subtraction problem solving.
+  * **[Sanha Math Studio (`sanha/index.html`)](./sanha/index.html):** Personalized studio targeting Missing Sides Detective, scaled graphs & pictographs, and perimeter/multi-step stamina.
 
 ### 2. 📖 Built-in Book Reader & Comprehension Quests
 
 * **Integrated e-Reader:** Full page-by-page readable text with paragraph chunking and browser speech synthesis.
 * **Animated Video Mode:** Embedded read-aloud players.
 * **Evaluation Quizzes:** Tailored higher-order thinking questions on:
+  * Animal Research & Comparison Arguments (Fact vs. Opinion, Habitats, Defenses)
+  * Wild Weather Patterns & Weather Tools (Temperature, Wind, Precipitation)
+  * Impactful People, Community Traditions & Culture
   * Non-Fiction Print Features (Table of Contents, Headings, Subheadings, Bold/Italics, Captions, Diagrams, Glossary vs. Index)
   * Everyday Energy (M.E.L.T.S. — Mechanical, Electrical, Light, Thermal, Sound)
   * Poetry Elements (Lines, Stanzas, Rhyme Scheme, Alliteration, Onomatopoeia, Free Verse)
-  * Central Lesson & Theme
-  * Cause & Effect / Character Motivations
-  * Vocabulary in Context
+  * Central Lesson & Theme, Cause & Effect, Character Motivations, and Vocabulary in Context
 * **Curated Stories & Weekly Units:**
-  * *Print Features Detective: Navigating Non-Fiction* (Nov 2–6 ELAR Print Features Focus)
-  * *Everyday Energy: M.E.L.T.S. in Action!* (Nov 2–6 Science Energy Focus)
-  * *Reflections of Culture in Our Community* (Nov 2–6 Social Studies & Veterans Day Focus)
-  * *Poetry Power: Rhythm, Rhyme & Stanzas* (Oct 26–30 ELAR Poetry Review)
-  * *Magnetic Forces: Push, Pull & Poles* (Oct 26–30 Science Magnetism Review)
-  * *The Empty Pot* by Demi (Honesty Fable)
-  * *Enemy Pie* by Derek Munson (Friendship & Empathy)
-  * *Earthquakes & Volcanoes* (Level P Non-Fiction Science)
+  * **Active Focus (Dec 4–11):**
+    * *“Who Would Win?” Animal Research Battle Book* (Dec 4–11 ELAR Focus — 4 pages, 5-question quiz)
+    * *Wild Weather Watchers* (Dec 4–11 Science Focus — 4 pages, 5-question quiz)
+    * *Impactful People & Culture* (Dec 4–11 Social Studies Focus — 4 pages, 5-question quiz)
+  * **Prior Weeks (Review):**
+    * *Print Features Detective: Navigating Non-Fiction* (Nov 2–6 ELAR Review)
+    * *Everyday Energy: M.E.L.T.S. in Action!* (Nov 2–6 Science Review)
+    * *Reflections of Culture in Our Community* (Nov 2–6 Social Studies & Veterans Day Review)
+    * *Poetry Power: Rhythm, Rhyme & Stanzas* (Oct 26–30 ELAR Poetry Review)
+    * *Magnetic Forces: Push, Pull & Poles* (Oct 26–30 Science Magnetism Review)
+  * **Classic Stories & Science:**
+    * *The Empty Pot* by Demi (Honesty Fable)
+    * *Enemy Pie* by Derek Munson (Friendship & Empathy)
+    * *Earthquakes & Volcanoes* (Level P Non-Fiction Science)
 
-### 3. ✍️ Weekly School Literacy Support (Monday – Friday)
+### 3. ✍️ Weekly School Literacy Support & Standalone Studios
 
 * **Weekly Phonics & Dictation Hub (Multi-Week Selector):**
-  * **Nov 2–6 • Print Features & Energy:** Print Features, Everyday Energy (M.E.L.T.S.), Elapsed Time & Perimeter, Prefixes & Suffixes, Culture & Veterans Day (42 target words + 2 decodable sentences).
-  * **Oct 26–30 • Poetry & Word Study:** Poetry Elements, Rhyming Families, Sound Words (Onomatopoeia), Academic Vocab (42 target words + 2 decodable sentences).
-  * **Unit 1 • Week 3:** Short `/e/`, Short `/o/`, Blends & Digraphs, Multisyllabic Chunking (56 target words + 2 decodable sentences).
+  * **Dec 4–11 • VCCV, Weather & Research (Active Default):** VCCV syllable division patterns, compound & R-controlled VCCV, silent-letter heart words, science & weather, and research & culture (42 target words + 2 decodable sentences).
+  * **Powerful Patterns • Final Stable Syllables (`-le`):** Count Back 3 rule for 2-syllable (`-ble`, `-ple`, `-dle`, `-fle`, `-tle`, `-gle`) and 3-syllable (`-ble`, `-cle`) words (35 target words + 2 decodable sentences), paired with the in-app **🍎 Powerful Patterns Studio (`#applePatternsStudioOverlay`)** featuring a 5-stage pattern grid, syllable builder, meaning detective, audio spelling studio, and live WPM timed read tracker.
+  * **Nov 2–6 • Print Features & Energy (Review):** Print Features, Everyday Energy (M.E.L.T.S.), Elapsed Time & Perimeter, Prefixes & Suffixes, Culture & Veterans Day (42 target words + 2 decodable sentences).
+  * **Oct 26–30 • Poetry & Word Study (Review):** Poetry Elements, Rhyming Families, Sound Words (Onomatopoeia), Academic Vocab (42 target words + 2 decodable sentences).
+  * **Unit 1 • Week 3:** Short `/e/`, Short `/o/`, Blends & Digraphs, Multisyllabic Chunking (59 target words + 2 decodable sentences).
   * **Unit 1 • Week 2:** Short `/a/`, Short `/i/`, Plural `-s` & Endings (`-ed`, `-ing`), Multisyllabic Chunking (48 target words + 2 decodable sentences).
 * **Wednesday Phonics & Blending Lines Decoder:** Interactive tactile syllable chunk buttons (`[back]` `[pack]`), speech synthesis blending, and phonics rule breakdowns.
 * **Thursday Dictation Arena:** Audio-prompted spelling challenge preparing for Friday's Independent Dictation with spelling hints and star rewards.
 * **Friday Reading in Context (Decodable Sentences):** Interactive sentence reader where kids can tap individual words to hear them sounded out and practice fluency.
 * **Tuesday Vocabulary Detective:** Digital word exploration and personal word vault saved in `localStorage`.
+* **Standalone Typing Studio:**
+  * **[Typing Power-Up Studio (`typing-powerup.html`)](./typing-powerup.html) + [`vocabulary-data.js`](./vocabulary-data.js):** Daily 10-minute launcher, Home Row Finger Chart, Finger School, Free Practice, Weak-Spot Map, Coach's Practice, 1-Minute Speed Check, Goal Badges, Weekly Tracker, and Parent View. Loads shared hub vocabulary lists via `window.HUB_VOCAB_LISTS` from `vocabulary-data.js`.
 
 ### 4. 🤖 Antigravity AI Detective & Co-Pilot Academy
 
@@ -99,7 +114,7 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
 
 ### November 16–20, 2026 — Dedicated Multiplication & Division Studio (`multiplication-division.html`)
 
-* **Live Studio Link:** [multiplication-division.html](https://www.google.com/search?q=.%2Fmultiplication-division.html)
+* **Live Studio Link:** [multiplication-division.html](./multiplication-division.html)
 * **Design Philosophy:** Standalone zero-dependency, Apple/tablet-friendly design with frosted glass header, touch-friendly tap targets, custom sound effects, and persistent twin profiles for Sanav & Sanha.
 * **Core Curriculum Modules:**
   1. **🔢 Math: Multiplication & Division Launchpad (Focus on 2s Facts):**
@@ -142,7 +157,7 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
 
 ### Week of November 2–6, 2026
 
-* **Smore Newsletter Source:** [https://app.smore.com/n/gsh1e](https://www.google.com/search?q=https%3A%2F%2Fapp.smore.com%2Fn%2Fgsh1e)
+* **Smore Newsletter Source:** <https://app.smore.com/n/gsh1e>
 * **Important November Dates:**
   * **Nov 6:** Veterans Day Program
   * **Nov 13:** World Kindness Day
@@ -162,7 +177,7 @@ Based on 3rd Grade TX TEKS & Weekly Classroom Focus:
 
 ### Week of October 26–30, 2026
 
-* **Smore Newsletter Source:** [https://app.smore.com/n/w326z](https://www.google.com/search?q=https%3A%2F%2Fapp.smore.com%2Fn%2Fw326z)
+* **Smore Newsletter Source:** <https://app.smore.com/n/w326z>
 * **Modules Added:**
   * **Math:** *Perimeter Architect* (`#cardPerimeter`) & *Data Intervals Detective* (`#cardDataIntervals`).
   * **Reading & Quests:** *Poetry Power: Rhythm, Rhyme & Stanzas*, *Magnetic Forces: Push, Pull & Poles*, and *Reflections of Culture in Our Community*.
